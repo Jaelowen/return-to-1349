@@ -291,3 +291,10 @@
 - 新增根 README、`.gitignore` 和 `.gitattributes`；忽略 `config.txt`、旧名 `ssh.txt`、开发者工具私有配置、环境／密钥文件、node_modules、dist、miniprogram_npm、缓存、日志和系统文件。保留项目源码、package-lock、模型与 Blender 源文件、验证报告、素材署名、旧适配库源码及其 LICENSE。
 - 首次暂存 97 个文件，约 98.39 MiB；逐项 `git check-ignore -v` 确认 config.txt 等被排除。暂存区无 gitlink，无大于 100 MiB 的文件；在本机以配置中的实际密码检查全部暂存 blob，无密码副本，另未发现私钥／GitHub 令牌模式。检查不输出凭据值。
 - 本次仅整理版本控制与文档，没有修改小程序运行源码或依赖，无需重跑此前已通过的构建。远端提交与推送结果在完成后另记。
+
+
+## 2026-11-16 00:35:29 CST · 首次 GitHub 推送完成
+
+- 初始提交 `96f3d236229233274e057426cb30d204fde46e02`（`Initialize WeChat 3D character validation project`）已通过 `git push -u origin main` 成功推送到用户指定的私有仓库 `Jaelowen/wechat`，退出码 0，新建远端 main 并建立跟踪关系，未使用 force。
+- 远端接收完整源码、角色与 Walk GLB、Blender 可编辑源文件、锁文件、文档和验证记录，共 97 个文件；Git 实际传输压缩包约 35.29 MiB。
+- 已复核提交树不含 config.txt，配置文件仍保留在本机；两个原子目录 Git 历史备份可读取其原 HEAD。此条成功记录作为后续文档提交同步。
