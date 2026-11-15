@@ -38,8 +38,4 @@ Three.js / 类型 0.172.0、`@minisheep/three-platform-adapter` 2.0.4、polyfill
 
 生产构建通过；测试 GLB 有 200 根骨骼和 2 秒 `Walk` 循环，glTF Validator 为 0 错误、0 警告。用户已确认模拟器测试通过；自动取证限制及尚未验证的真机加载、性能、前后台行为见验证说明和开发日志。
 
-## 本地文件与来源
-
-`config.txt`（包含本机连接信息）、旧名 `ssh.txt`、开发者工具私有配置、依赖、构建产物和缓存均不提交。首次克隆后按自己的环境配置 AppID 和资源地址。
-
 角色为同人制作；模型、贴图和参考图来源及许可见 [素材署名](art-source/SOURCES.md)。当前小程序基于 [微羊 weapp-vite 模板](https://github.com/minisheeep/threejs-miniprogram-template/tree/weapp-vite)，上游提交 `169b4e5247df8144dec205f548fbe9c8315f8aac`；旧适配库源自 [wechat-miniprogram/threejs-miniprogram](https://github.com/wechat-miniprogram/threejs-miniprogram)，保留其 LICENSE。
