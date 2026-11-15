@@ -1,0 +1,203 @@
+---
+# 微信小程序 3D 项目：Ubuntu 建模服务器初始化。
+# 此文件只描述配置；创建文件不会连接或修改任何服务器。
+# 控制端需要 Ansible，服务器需要 SSH、Python 3、sudo 权限和互联网连接。
+# 用法（将 IP、用户和私钥路径替换为实际值）：
+# ansible-playbook -i '服务器IP,' -u ubuntu --private-key ~/.ssh/你的私钥 server_setup.yaml -K
+# 若为免密码 sudo，省略 -K；root 用户也可运行。
+# 仅适用于 Ubuntu 22.04 / 24.04、x86-64。
+# 保留平台驱动和原有 Blender；不安装 Docker、桌面服务或完整 CUDA Toolkit。
+# 不执行 GPU 渲染、骨骼蒙皮或 GLB 导出验收。
+# 资料：https://three.minisheep.cn/  https://www.blender.org/download/
+
+- name: 配置 Blender headless 建模服务器
+  hosts: all
+  become: true
+  gather_facts: true
+
+  vars:
+    # 修改 Blender 版本时，必须同时更新版本系列和该 Linux 包的校验值。
+    # 官方来源：https://download.blender.org/release/Blender4.5/blender-4.5.16.sha256
+    blender_series: "4.5"
+    blender_version: "4.5.16"
+    blender_sha256: "23432b064977908beb1ab4b7f32f024e7331105c875c187dce002aff84b10c11"
+    blender_archive_name: "blender-{{ blender_version }}-linux-x64.tar.xz"
+    blender_download_url: "https://download.blender.org/release/Blender{{ blender_series }}/{{ blender_archive_name }}"
+    blender_install_root: /opt/wechat-modeling/blender
+    blender_install_dir: "{{ blender_install_root }}/blender-{{ blender_version }}-linux-x64"
+    blender_cache_dir: /var/cache/wechat-modeling
+    blender_command: /usr/local/bin/wechat-blender
+
+    # 默认使用 SSH 登录用户，在其家目录下创建工作区。
+    # 可用 -e workspace_owner=用户名 覆盖；用户必须已存在。
+    workspace_owner: "{{ ansible_user | default(ansible_facts['user_id']) }}"
+    install_ffmpeg: true
+    install_python_venv: true
+
+    # state: present 保留已安装的软件，不执行全系统升级。
+    # 系统包随 Ubuntu 软件源维护；Blender 安装包单独锁定版本和 SHA-256。
+    base_packages:
+      - ca-certificates
+      - curl
+      - git
+      - tar
+      - xz-utils
+      - unzip
+      - tmux
+    # headless 不需要完整桌面，但官方 Blender 二进制仍需要部分图形运行库。
+    blender_runtime_packages:
+      - libgl1
+      - libegl1
+      - libx11-6
+      - libxi6
+      - libxrender1
+      - libxfixes3
+      - libxxf86vm1
+      - libxkbcommon0
+      - libsm6
+      - libice6
+      - libxcursor1
+      - libxrandr2
+      - libxinerama1
+      - libxcb1
+      - libgomp1
+      - libpulse0
+
+  pre_tasks:
+    - name: 确认目标系统与架构
+      ansible.builtin.assert:
+        that:
+          - ansible_facts['distribution'] == 'Ubuntu'
+          - ansible_facts['distribution_version'] in ['22.04', '24.04']
+          - ansible_facts['architecture'] == 'x86_64'
+          - blender_sha256 is match('^[0-9a-f]{64}$')
+        fail_msg: 本配置要求 Ubuntu 22.04/24.04 x86-64 和有效的 Blender SHA-256。
+
+    - name: 读取工作区用户的信息
+      ansible.builtin.getent:
+        database: passwd
+        key: "{{ workspace_owner }}"
+        fail_key: true
+
+    - name: 确定工作区路径与用户组
+      ansible.builtin.set_fact:
+        workspace_dir: "{{ ansible_facts['getent_passwd'][workspace_owner][4] }}/wechat-modeling"
+        workspace_group: "{{ ansible_facts['getent_passwd'][workspace_owner][2] }}"
+
+  tasks:
+    - name: 补齐基础工具与 Blender 运行库
+      ansible.builtin.apt:
+        name: "{{ base_packages + blender_runtime_packages }}"
+        state: present
+        update_cache: true
+        cache_valid_time: 3600
+        install_recommends: false
+
+    - name: 按需安装 Python 虚拟环境工具
+      ansible.builtin.apt:
+        name: python3-venv
+        state: present
+        install_recommends: false
+      when: install_python_venv | bool
+
+    - name: 按需安装动画预览视频工具
+      ansible.builtin.apt:
+        name: ffmpeg
+        state: present
+        install_recommends: false
+      when: install_ffmpeg | bool
+
+    - name: 确保 Blender 安装和缓存目录存在
+      ansible.builtin.file:
+        path: "{{ item }}"
+        state: directory
+        owner: root
+        group: root
+        mode: "0755"
+      loop:
+        - "{{ blender_install_root }}"
+        - "{{ blender_cache_dir }}"
+
+    - name: 检查固定版本的安装完成标记
+      ansible.builtin.stat:
+        path: "{{ blender_install_dir }}/.ansible-installed-{{ blender_sha256 }}"
+      register: blender_install_marker
+
+    - name: 检查固定版本的 Blender 程序是否存在
+      ansible.builtin.stat:
+        path: "{{ blender_install_dir }}/blender"
+      register: blender_binary
+
+    - name: 记录是否需要安装 Blender
+      ansible.builtin.set_fact:
+        blender_install_needed: "{{ not blender_install_marker.stat.exists or not blender_binary.stat.exists }}"
+
+    # 下载或解压不在 check 模式执行：新机器上目录和压缩包尚未实际创建。
+    # 重复运行时，安装标记及程序均存在即跳过；下载文件还会校验 SHA-256。
+    - name: 安装固定版本 Blender
+      when:
+        - blender_install_needed | bool
+        - not ansible_check_mode
+      block:
+        - name: 从官方源下载并校验 Blender
+          ansible.builtin.get_url:
+            url: "{{ blender_download_url }}"
+            dest: "{{ blender_cache_dir }}/{{ blender_archive_name }}"
+            checksum: "sha256:{{ blender_sha256 }}"
+            owner: root
+            group: root
+            mode: "0644"
+            timeout: 120
+          register: blender_download
+          retries: 3
+          delay: 5
+          until: blender_download is succeeded
+
+        - name: 解压 Blender 到项目独立目录
+          ansible.builtin.unarchive:
+            src: "{{ blender_cache_dir }}/{{ blender_archive_name }}"
+            dest: "{{ blender_install_root }}"
+            remote_src: true
+            owner: root
+            group: root
+
+        - name: 写入安装完成标记
+          ansible.builtin.copy:
+            dest: "{{ blender_install_dir }}/.ansible-installed-{{ blender_sha256 }}"
+            content: "{{ blender_sha256 }}  {{ blender_archive_name }}\n"
+            owner: root
+            group: root
+            mode: "0644"
+
+    - name: 创建项目专用 Blender 命令入口
+      ansible.builtin.file:
+        src: "{{ blender_install_dir }}/blender"
+        dest: "{{ blender_command }}"
+        state: link
+        owner: root
+        group: root
+        force: false
+      when: not ansible_check_mode or blender_binary.stat.exists
+
+    - name: 确保用户工作区及子目录存在
+      ansible.builtin.file:
+        path: "{{ workspace_dir }}/{{ item }}"
+        state: directory
+        owner: "{{ workspace_owner }}"
+        group: "{{ workspace_group }}"
+        mode: "0755"
+      loop:
+        - scripts
+        - models
+        - renders
+        - logs
+
+    - name: 显示初始化配置摘要
+      ansible.builtin.debug:
+        msg:
+          - "Blender：{{ blender_version }}；命令：{{ blender_command }}"
+          - "工作区：{{ workspace_dir }}；所有者：{{ workspace_owner }}"
+          - "NVIDIA 驱动沿用平台预装配置；本文件不更改驱动、不重启系统。"
+          - "Blender CLI 自带 Python/bpy，不额外安装系统 bpy。"
+          - "未执行 GPU、建模、骨骼蒙皮、GLB 或图形桌面验收。"
+          - "check 模式仅预测部分配置变更，下载/解压和实际兼容性仍需后续验证。"

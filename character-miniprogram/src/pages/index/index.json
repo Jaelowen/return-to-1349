@@ -1,0 +1,8 @@
+{
+  "$schema": "https://vite.icebreaker.top/page.json",
+  "usingComponents": {},
+  "navigationBarTitleText": "奥黛丽行走验证",
+  "navigationStyle": "custom",
+  "pageOrientation": "landscape",
+  "disableScroll": true
+}

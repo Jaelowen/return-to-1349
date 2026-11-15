@@ -1,0 +1,39 @@
+{
+  "recorded_at": "2026-11-16 00:10:28 CST",
+  "page": "pages/index/index",
+  "native_miniprogram": true,
+  "build": {
+    "command": "npm run build",
+    "exit_code": 0,
+    "target": "es2015"
+  },
+  "model_http": {
+    "url": "http://127.0.0.1:8766/audrey-walk.glb",
+    "status": 200,
+    "bytes": 17437144,
+    "sha256": "1bbb5dfa7277138ecc14cd14625cda45510dc50d929c48157e3dfe4a2347e414",
+    "other_paths_status": 404
+  },
+  "gltf_validator": {
+    "errors": 0,
+    "warnings": 0,
+    "infos": 26
+  },
+  "simulator": {
+    "user_confirmation": "完美！测试通过",
+    "independent_two_loop_capture": false,
+    "automatic_evidence_error": "MCP_INIT_ERROR: This operation was aborted; MCP_TOOL_ERROR: terminated",
+    "final_export_after_confirmation_retested": false
+  },
+  "real_device": {
+    "verified": false
+  },
+  "typescript": {
+    "full_check_passed": false,
+    "existing_errors": [
+      "particles/core/settings.ts: @/helpers/three-setup.ts alias",
+      "particles/index.ts: @/helpers/three-setup alias",
+      "particles/index.ts: OrbitControls extensionless import"
+    ]
+  }
+}

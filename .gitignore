@@ -1,0 +1,34 @@
+# Local credentials and private configuration
+config.txt
+ssh.txt
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+project.private.config.json
+
+# Dependencies and generated output
+node_modules/
+dist/
+miniprogram_npm/
+coverage/
+*.tsbuildinfo
+__pycache__/
+*.py[cod]
+.cache/
+.vite/
+
+# Local logs, editor settings, OS files and Blender backups
+logs/
+*.log
+.idea/
+.vscode/
+.DS_Store
+._*
+Thumbs.db
+*.swp
+*.swo
+*~
+*.blend1
+*.blend2

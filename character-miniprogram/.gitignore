@@ -1,0 +1,10 @@
+.idea
+
+dist
+
+node_modules
+
+pnpm-lock.yaml
+
+project.private.config.json
+*.log

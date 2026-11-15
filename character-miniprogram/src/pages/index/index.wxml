@@ -1,0 +1,11 @@
+<view class="preview">
+  <canvas id="audrey-canvas" type="webgl2" class="canvas" disable-scroll
+    bindtouchstart="forwardCanvasEvent" bindtouchmove="forwardCanvasEvent"
+    bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" bindtap="forwardCanvasEvent" />
+  <view class="heading"><text class="title">奥黛丽 · 原地行走</text><text class="subtitle">{{stage}}</text></view>
+  <view class="status">
+    <text>{{detail}}</text>
+    <text>Walk {{duration}} s · 已循环 {{loops}} 次 · {{fps}} FPS</text>
+    <text>{{skinMeshes}} 个蒙皮子网格 · {{bones}} 根骨骼 · 蒙皮位移 {{skinMotion}}</text>
+  </view>
+</view>
