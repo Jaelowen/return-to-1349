@@ -1,0 +1,15 @@
+{
+  "blender": "4.5.16 LTS",
+  "source_blend_sha256": "d44aeee6c5ee97405b25e56ea38ea0617bff28be1b615a7d8183e8ad1921d165",
+  "umbrella_source_sha256": "df9f5daa304816a22ffee58a3fd89fe57706fecfe5162cbd4d218e1cfe11a14a",
+  "output_sha256": "41b9b7b3a2b21fee46e3e9888f142338521933dcaf81b2b500278dc904c2f223",
+  "umbrella_triangles": 9608,
+  "umbrella_added_images": 0,
+  "bone_parent": "UmbrellaSocket_R",
+  "bone_count": 200,
+  "actions": [
+    "Idle",
+    "Walk"
+  ],
+  "forward": "Blender -Y; glTF +Z"
+}

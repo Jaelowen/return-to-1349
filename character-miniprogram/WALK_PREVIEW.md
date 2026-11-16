@@ -1,3 +1,7 @@
+> **三段持伞行走更新（2026-11-16）**：当前默认 GLB 为 `art-source/audrey-walk-variants/audrey-walk-variants.glb`，行走按 Swing → Lift → Outward 每完整周期轮换，停止回原 Idle，再起步从 Swing 开始。第一段后摆伸肘，第二段已按反馈放慢并贴身前摆。当前制作、运行和最终报告见 [三段行走说明](../art-source/audrey-walk-variants/README.md)。以下保留前阶段记录。
+
+> **2026-11-16 持伞版更新**：默认预览现在加载 `../art-source/audrey-umbrella/audrey-umbrella.glb`，提供 `Idle` / `Walk` 两段动作及 0.4 秒双向混合按钮；原 `assets/audrey-walk.blend` / `.glb` 保留。运行 `npm run model:serve` 后，可在微信开发者工具查看当前默认页，或打开 `http://127.0.0.1:8766/review` 使用相同 Three.js r172 检查。制作命令、验收报告和最新边界见 [持伞资产说明](../art-source/audrey-umbrella/README.md)。以下是原始 Walk 阶段的历史验证记录。
+
 # 奥黛丽原地行走最小验证页
 
 默认入口 `pages/index/index`，原生微信小程序 WXML + WebGL2 Canvas；固定横屏、四分之三视角，角色居中，只有简单地面和基础灯光。模型载入后自动用 `AnimationMixer` / `LoopRepeat` 播放 `Walk`。

@@ -1,0 +1,36 @@
+{
+  "observed_at": "2026-11-16 14:21:01 CST",
+  "final_glb_sha256": "41b9b7b3a2b21fee46e3e9888f142338521933dcaf81b2b500278dc904c2f223",
+  "environment": "WeChat DevTools 2.02.2609240 Stable; Pixel 9 simulator; base library 2.32.3",
+  "evidence": "Agent observed CUA accessibility states and screenshots; final asset recompiled from current local server",
+  "model_url": "http://127.0.0.1:8766/audrey-umbrella.glb",
+  "idle": {
+    "status": "observed",
+    "loops_before_switch": 17,
+    "shaft": "near vertical; front and three-quarter views inspected"
+  },
+  "walk": {
+    "status": "observed",
+    "cumulative_loops_at_switch": 21,
+    "cumulative_loops_before_return": 33,
+    "minimum_observed_walk_loops": 12,
+    "in_place": true,
+    "forward_tilt_visible": true,
+    "side_view_inspected": true
+  },
+  "transitions": {
+    "idle_to_walk": "observed",
+    "walk_to_idle": "observed; shaft returned upright",
+    "duration_seconds": 0.4
+  },
+  "displayed_fps_range": [
+    59.9,
+    60.1
+  ],
+  "bones": 200,
+  "skinned_primitives": 17,
+  "final_preview_left_on": "Idle / front",
+  "final_page_error": "",
+  "console_warning": "Existing development URL validation bypass warning; no settings changed",
+  "real_device_tested": false
+}

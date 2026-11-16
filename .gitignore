@@ -32,3 +32,11 @@ Thumbs.db
 *~
 *.blend1
 *.blend2
+
+# Local instructions and development journals
+cofig.txt
+agents.md
+log.md
+LOG.md
+AGENTS.md
+DEVELOPMENT_LOG.md

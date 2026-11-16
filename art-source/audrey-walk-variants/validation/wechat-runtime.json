@@ -1,0 +1,26 @@
+{
+  "observed_at": "2026-11-16 15:17:30 CST",
+  "final_glb_sha256": "6153975afb69f4daee038e6aa0e0880c13efad158c2e4af154e2a078a5931205",
+  "environment": "WeChat DevTools 2.02.2609240 Stable / base library 2.32.3; Mac simulator",
+  "evidence": "Agent CUA observations after recompiling final model; clips and order visible in app and console",
+  "observed_order": [
+    "Walk_Swing",
+    "Walk_Lift",
+    "Walk_Outward",
+    "Walk_Swing",
+    "Walk_Lift"
+  ],
+  "completed_gait_cycles_before_stop": 43,
+  "stop_result": "Idle",
+  "restart_result": "Walk_Swing",
+  "phase_zero_restart": "Verified separately with the identical production scheduler in Three.js test",
+  "displayed_fps_range": [
+    59.9,
+    60.2
+  ],
+  "body_and_umbrella_preserved": true,
+  "view_inspected": "side",
+  "real_device_tested": false,
+  "page_error": "",
+  "remaining_warning": "Existing developer URL validation warning; settings unchanged"
+}

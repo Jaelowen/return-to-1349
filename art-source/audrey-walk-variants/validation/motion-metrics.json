@@ -1,0 +1,14 @@
+{
+  "glb_sha256": "6153975afb69f4daee038e6aa0e0880c13efad158c2e4af154e2a078a5931205",
+  "wrist_peak_speed_m_s": {
+    "Walk_Swing": 0.5235077977506377,
+    "Walk_Lift": 0.6881360073587156,
+    "Walk_Outward": 0.6028865150424025
+  },
+  "lift_upperarm_peak_deg_s_before_joint_easing": 137.32886341646187,
+  "lift_upperarm_peak_deg_s_after_joint_easing": 40.11824077201066,
+  "swing_rear_elbow_degrees": 0.24248520557838255,
+  "swing_front_elbow_degrees": 57.999986745518484,
+  "swing_rear_reach_m": 0.4459618755759607,
+  "swing_front_reach_m": 0.3901662779532587
+}

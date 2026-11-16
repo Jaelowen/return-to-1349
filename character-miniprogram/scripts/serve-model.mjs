@@ -1,21 +1,43 @@
-// Development-only asset server. It serves a single GLB, never the project tree.
+// Local verification server: only GLBs, the review page, and installed Three.js modules.
 import { createServer } from 'node:http';
-import { createReadStream, statSync } from 'node:fs';
+import { createReadStream, statSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
+import { resolve, sep } from 'node:path';
 import { parseArgs } from 'node:util';
-
+import ts from 'typescript';
 const { values } = parseArgs({ options: { host: { type: 'string', default: '127.0.0.1' }, port: { type: 'string', default: '8766' } } });
-const model = fileURLToPath(new URL('../assets/audrey-walk.glb', import.meta.url));
+const root = fileURLToPath(new URL('..', import.meta.url));
+const three = resolve(root, 'node_modules/three');
+const files = new Map([
+  ['/audrey-walk.glb', resolve(root, 'assets/audrey-walk.glb')],
+  ['/audrey-umbrella.glb', resolve(root, '../art-source/audrey-umbrella/audrey-umbrella.glb')],
+  ['/audrey-walk-variants.glb', resolve(root, '../art-source/audrey-walk-variants/audrey-walk-variants.glb')],
+  ['/review', resolve(root, 'scripts/umbrella-review.html')],
+]);
 const server = createServer((req, res) => {
-  res.setHeader('Access-Control-Allow-Origin', '*');
-  res.setHeader('Cache-Control', 'no-store');
+  res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Cache-Control', 'no-store');
   if (req.method === 'OPTIONS') { res.writeHead(204); res.end(); return; }
-  if (req.url !== '/audrey-walk.glb' || !['GET', 'HEAD'].includes(req.method)) {
-    res.writeHead(404); res.end('Not found'); return;
+  if (!['GET', 'HEAD'].includes(req.method)) { res.writeHead(405); res.end(); return; }
+  let pathname;
+  try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
+  catch { res.writeHead(400); res.end(); return; }
+  if (pathname === '/walk-cycle.js') {
+    const source = readFileSync(resolve(root, 'src/helpers/walk-cycle.ts'), 'utf8');
+    const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2015, module: ts.ModuleKind.ES2020 } }).outputText;
+    res.writeHead(200, { 'Content-Type': 'application/javascript' }); res.end(req.method === 'HEAD' ? undefined : js); return;
   }
-  res.writeHead(200, { 'Content-Type': 'model/gltf-binary', 'Content-Length': statSync(model).size });
-  if (req.method === 'HEAD') res.end();
-  else createReadStream(model).pipe(res);
+  let file = files.get(pathname);
+  if (pathname.startsWith('/three/')) {
+    const candidate = resolve(three, pathname.slice(7));
+    if (candidate.startsWith(three + sep) && candidate.endsWith('.js')) file = candidate;
+  }
+  if (!file) { res.writeHead(404); res.end('Not found'); return; }
+  try {
+    const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
+    const type = file.endsWith('.glb') ? 'model/gltf-binary' : file.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/javascript';
+    res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size });
+    if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
+  } catch { res.writeHead(404); res.end('Not found'); }
 });
 server.on('error', error => { console.error(error); process.exitCode = 1; });
-server.listen(Number(values.port), values.host, () => console.log(`Audrey GLB: http://${values.host}:${values.port}/audrey-walk.glb (${statSync(model).size} bytes)`));
+server.listen(Number(values.port), values.host, () => console.log(`Audrey review: http://${values.host}:${values.port}/review`));

@@ -1,6 +1,7 @@
 import { adapter, type UseCanvasResult } from '@minisheep/three-platform-adapter';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import * as THREE from './three-setup';
+import { WalkCycle, WALK_ORDER } from './walk-cycle';
 
 declare const __WALK_MODEL_URL__: string;
 type Probe = { mesh: THREE.SkinnedMesh; index: number; initial: THREE.Vector3; max: number };
@@ -14,6 +15,10 @@ export class WalkPreview {
   private model?: THREE.Object3D;
   private mixer?: THREE.AnimationMixer;
   private action?: THREE.AnimationAction;
+  private actions: Record<string, THREE.AnimationAction> = {};
+  private activeClip = '';
+  private cycle?: WalkCycle;
+  private view: 'threeQuarter' | 'front' | 'side' = 'threeQuarter';
   private frame?: { cancel: () => void };
   private request?: WechatMiniprogram.RequestTask;
   private disposed = false;
@@ -83,7 +88,7 @@ export class WalkPreview {
       const gltf = await this.withTimeout(pending, 'GLB 解析超时（请检查内嵌贴图加载）', 45000);
       if (this.disposed) return;
       this.model = gltf.scene;
-      this.setStage('骨骼与蒙皮检查', '检查 JOINTS、WEIGHTS 和 Walk');
+      this.setStage('骨骼与蒙皮检查', '检查蒙皮、雨伞和三段持伞行走');
       gltf.scene.traverse(object => {
         if ((object as THREE.SkinnedMesh).isSkinnedMesh) {
           const mesh = object as THREE.SkinnedMesh;
@@ -93,8 +98,12 @@ export class WalkPreview {
         }
       });
       if (!this.skinMeshes.length) throw new Error('GLB 没有 SkinnedMesh');
-      const clip = THREE.AnimationClip.findByName(gltf.animations, 'Walk');
-      if (!clip || clip.duration <= 0) throw new Error(`未找到有效 Walk；已有片段: ${gltf.animations.map(c => c.name).join(', ')}`);
+      const clip = THREE.AnimationClip.findByName(gltf.animations, 'Idle');
+      for (const name of ['Idle', ...WALK_ORDER]) {
+        if (!THREE.AnimationClip.findByName(gltf.animations, name)) throw new Error(`缺少 ${name} 动作`);
+      }
+      if (!gltf.scene.getObjectByName('Umbrella_Open')) throw new Error('GLB 缺少独立雨伞物体');
+      if (!clip || clip.duration <= 0) throw new Error(`未找到有效 Idle；已有片段: ${gltf.animations.map(c => c.name).join(', ')}`);
       const box = new THREE.Box3().setFromObject(gltf.scene, true);
       const center = box.getCenter(new THREE.Vector3());
       this.height = box.max.y - box.min.y;
@@ -102,8 +111,13 @@ export class WalkPreview {
       gltf.scene.position.set(-center.x, -box.min.y, -center.z);
       this.scene.add(gltf.scene);
       this.mixer = new THREE.AnimationMixer(gltf.scene);
-      this.action = this.mixer.clipAction(clip);
-      this.action.setLoop(THREE.LoopRepeat, Infinity).reset().play();
+      for (const c of gltf.animations) this.actions[c.name] = this.mixer.clipAction(c).setLoop(THREE.LoopRepeat, Infinity);
+      this.cycle = new WalkCycle(this.mixer, this.actions, name => {
+        this.action = this.actions[name]; this.activeClip = name;
+        this.update({ activeClip: name });
+        this.setStage(`${name} 播放中`, name === 'Idle' ? '站立撑伞' : (({ Walk_Swing: '轻快摆臂', Walk_Lift: '腰前轻提', Walk_Outward: '身侧弧摆' } as Record<string, string>)[name] || name));
+      });
+      this.cycle.stop(0);
       this.mixer.addEventListener('loop', () => {
         this.loops++;
         if (this.loops <= 2 || this.loops % 10 === 0) console.info('[Audrey Walk] loop', this.loops, JSON.stringify(this.report()));
@@ -111,15 +125,29 @@ export class WalkPreview {
       this.mixer.update(0);
       this.scene.updateMatrixWorld(true);
       this.skinMeshes.forEach(mesh => mesh.skeleton.update());
+      // Fit the evaluated Idle pose: the raised umbrella exceeds the bind-pose bounds.
+      const posedBox = new THREE.Box3().setFromObject(gltf.scene, true);
+      const posedCenter = posedBox.getCenter(new THREE.Vector3());
+      gltf.scene.position.sub(new THREE.Vector3(posedCenter.x, posedBox.min.y, posedCenter.z));
+      this.height = posedBox.max.y - posedBox.min.y;
+      this.width = posedBox.max.x - posedBox.min.x;
       this.createProbes();
-      this.stats = { modelUrl: __WALK_MODEL_URL__, clip: clip.name, duration: clip.duration, tracks: clip.tracks.length,
+      this.stats = { modelUrl: __WALK_MODEL_URL__, clips: gltf.animations.map(c => c.name), duration: clip.duration, tracks: clip.tracks.length,
         skinMeshes: this.skinMeshes.length, bones: Math.max(...this.skinMeshes.map(m => m.skeleton.bones.length)) };
       this.update({ duration: clip.duration.toFixed(2), skinMeshes: this.stats.skinMeshes, bones: this.stats.bones });
       await this.resize();
-      this.setStage('Walk 播放中', '自动循环 · 固定四分之三视角');
+      this.update({ activeClip: 'Idle' });
+      this.setStage('Idle 播放中', '站立撑伞 · 点击持伞行走开始轮换');
       if (this.visible) this.resume();
     } catch (error) { this.fail(error); }
   }
+
+  playClip(name: 'Idle' | 'Walk') {
+    if (!this.cycle || this.disposed) return;
+    if (name === 'Walk') this.cycle.start(); else this.cycle.stop();
+  }
+
+  setView(view: 'threeQuarter' | 'front' | 'side') { this.view = view; void this.resize(); }
 
   private loadModel(): Promise<ArrayBuffer> {
     return new Promise((resolve, reject) => {
@@ -166,7 +194,7 @@ export class WalkPreview {
     if (!this.visible || this.disposed || !this.mixer || !this.renderer) return;
     try {
       // Adapter useFrame reports milliseconds; AnimationMixer expects seconds.
-      this.mixer.update(Math.min(milliseconds / 1000, .1));
+      this.cycle!.update(Math.min(milliseconds / 1000, .1));
       this.renderer.render(this.scene, this.camera);
       this.frames++;
       for (const probe of Object.values(this.probes)) {
@@ -175,7 +203,7 @@ export class WalkPreview {
       const now = Date.now();
       if (now - this.lastStats >= 1000) {
         const seconds = (now - this.lastStats) / 1000;
-        this.update({ loops: this.loops, fps: (this.frames / seconds).toFixed(1), skinMotion: `${(Math.max(0, ...Object.values(this.probes).map(p => p.max)) * 100).toFixed(1)} cm` });
+        this.update({ loops: this.cycle?.report().completedCycles || 0, fps: (this.frames / seconds).toFixed(1), skinMotion: `${(Math.max(0, ...Object.values(this.probes).map(p => p.max)) * 100).toFixed(1)} cm` });
         this.lastStats = now;
         this.frames = 0;
       }
@@ -206,7 +234,9 @@ export class WalkPreview {
       this.camera.right = span * aspect / 2;
       this.camera.top = span / 2;
       this.camera.bottom = -span / 2;
-      this.camera.position.set(this.height * 1.8, this.height * 1.15, this.height * 2.8);
+      if (this.view === 'front') this.camera.position.set(0, this.height * .67, this.height * 3);
+      else if (this.view === 'side') this.camera.position.set(this.height * 3, this.height * .67, 0);
+      else this.camera.position.set(this.height * 1.8, this.height * 1.0, this.height * 2.8);
       this.camera.lookAt(0, this.height * .51, 0);
       this.camera.updateProjectionMatrix();
       this.renderer.setSize(width, height, false);
@@ -219,7 +249,7 @@ export class WalkPreview {
   report() {
     const bones = this.skinMeshes[0]?.skeleton.bones || [];
     const position = (name: string) => bones.find(b => b.name === name)?.getWorldPosition(new THREE.Vector3()).toArray();
-    return { ...this.stats, stage: this.stage, error: this.error, loops: this.loops, time: this.action?.time,
+    return { ...this.stats, cycle: this.cycle?.report(), activeClip: this.activeClip, view: this.view, umbrellaParent: this.model?.getObjectByName('Umbrella_Open')?.parent?.name, stage: this.stage, error: this.error, loops: this.loops, time: this.action?.time,
       mixerTime: this.mixer?.time, visible: this.visible, running: !!this.frame, disposed: this.disposed,
       canvas: this.canvas && [this.canvas.canvas.clientWidth, this.canvas.canvas.clientHeight],
       leftFoot: position('footL') || position('foot.L'), rightFoot: position('footR') || position('foot.R'),
@@ -263,6 +293,8 @@ export class WalkPreview {
     this.model = undefined;
     this.mixer = undefined;
     this.action = undefined;
+    this.actions = {};
+    this.cycle = undefined;
     this.renderer = undefined;
     this.canvas = undefined;
   }
