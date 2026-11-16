@@ -1,0 +1,14 @@
+import { readFileSync,writeFileSync } from 'node:fs';
+import { createRequire } from 'node:module';
+import { createHash } from 'node:crypto';
+import { resolve,dirname } from 'node:path';
+const require=createRequire(import.meta.url);
+const validator=require(process.env.GLTF_VALIDATOR_MODULE || 'gltf-validator');
+const file=resolve(process.argv[2]);const bytes=readFileSync(file);
+const report=await validator.validateBytes(new Uint8Array(bytes),{uri:'backlund-street.glb',maxIssues:200});
+const json=JSON.parse(bytes.subarray(20,20+bytes.readUInt32LE(12)).toString());
+const inventory={sha256:createHash('sha256').update(bytes).digest('hex'),bytes:bytes.length,meshGroups:json.nodes.map(n=>n.name),meshes:json.meshes.length,materials:json.materials.length,images:json.images?.length||0,embeddedImages:json.images?.every(i=>Number.isInteger(i.bufferView))??true,externalImageUris:json.images?.filter(i=>i.uri).map(i=>i.uri)||[],externalBuffers:json.buffers?.filter(b=>b.uri)||[],animations:json.animations?.length||0,skins:json.skins?.length||0,cameras:json.cameras?.length||0,extensionsUsed:json.extensionsUsed||[],triangles:json.meshes.reduce((sum,m)=>sum+m.primitives.reduce((s,p)=>s+(json.accessors[p.indices??p.attributes.POSITION].count/3),0),0)};
+writeFileSync(resolve(dirname(file),'validation/gltf-validator.json'),JSON.stringify(report,null,2));
+writeFileSync(resolve(dirname(file),'validation/glb-inventory.json'),JSON.stringify(inventory,null,2));
+console.log(JSON.stringify({errors:report.issues.numErrors,warnings:report.issues.numWarnings,infos:report.issues.numInfos,...inventory},null,2));
+if(report.issues.numErrors||!inventory.embeddedImages||inventory.externalBuffers.length||inventory.animations||inventory.skins)process.exitCode=1;

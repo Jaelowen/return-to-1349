@@ -1,0 +1,299 @@
+{
+  "blender_axes": "X east, Y north, Z up; glTF X east, Y up, Z south",
+  "main_carriageway_m": 6.5,
+  "main_sidewalk_m": 1.6,
+  "lane_carriageway_m": 4.5,
+  "lane_sidewalk_m": 1.2,
+  "foundation_entrance_recess_m": 0.65,
+  "shop_chamfer_m": 1.4,
+  "lamp_positions_blender": [
+    [
+      -21,
+      3.75
+    ],
+    [
+      -10.55,
+      3.75
+    ],
+    [
+      12,
+      3.75
+    ],
+    [
+      -5.2,
+      -3.94
+    ],
+    [
+      7.8,
+      -3.94
+    ]
+  ],
+  "terraces": [
+    {
+      "name": "C southeast main",
+      "origin": [
+        12.0,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C southeast extension",
+      "origin": [
+        27.35,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C southwest main",
+      "origin": [
+        -20.3,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C northeast main",
+      "origin": [
+        12.0,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C northeast extension",
+      "origin": [
+        27.35,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C northwest roof screen",
+      "origin": [
+        -27.0,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C east main north 42.7",
+      "origin": [
+        42.7,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C east main south 42.7",
+      "origin": [
+        42.7,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C east main north 58.05",
+      "origin": [
+        58.05,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C east main south 58.05",
+      "origin": [
+        58.05,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C west main north -42.35",
+      "origin": [
+        -42.35,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C west main north -57.7",
+      "origin": [
+        -57.7,
+        11.95,
+        0.16
+      ],
+      "rotation_z": 0,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C west main south -35.65",
+      "origin": [
+        -35.65,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C west main south -51.0",
+      "origin": [
+        -51.0,
+        -11.95,
+        0.16
+      ],
+      "rotation_z": 3.141592653589793,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south west lane -27.0",
+      "origin": [
+        -10.54,
+        -27.0,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south east lane -27.0",
+      "origin": [
+        10.54,
+        -27.0,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south west lane -42.35",
+      "origin": [
+        -10.54,
+        -42.35,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south east lane -42.35",
+      "origin": [
+        10.54,
+        -42.35,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south west lane -57.7",
+      "origin": [
+        -10.54,
+        -57.7,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C south east lane -57.7",
+      "origin": [
+        10.54,
+        -57.7,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north west lane 27",
+      "origin": [
+        -10.54,
+        27,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north east lane 27",
+      "origin": [
+        10.54,
+        27,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north west lane 42.35",
+      "origin": [
+        -10.54,
+        42.35,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north east lane 42.35",
+      "origin": [
+        10.54,
+        42.35,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north west lane 57.7",
+      "origin": [
+        -10.54,
+        57.7,
+        0.16
+      ],
+      "rotation_z": 1.5707963267948966,
+      "module_width_m": 15.37
+    },
+    {
+      "name": "C north east lane 57.7",
+      "origin": [
+        10.54,
+        57.7,
+        0.16
+      ],
+      "rotation_z": -1.5707963267948966,
+      "module_width_m": 15.37
+    }
+  ],
+  "church_uniform_scale": 0.42,
+  "church_origin": [
+    -32,
+    44,
+    0.16
+  ]
+}

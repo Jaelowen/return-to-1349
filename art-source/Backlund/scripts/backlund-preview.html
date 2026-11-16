@@ -1,0 +1,34 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="icon" href="data:,"><title>Backlund · Phelps Street</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#172128;color:#f5e8c9;font:13px system-ui}canvas{display:block}aside{position:fixed;top:18px;left:18px;background:#102026dc;padding:16px 18px;border:1px solid #83908066;border-radius:8px;max-width:385px}h1{margin:0;font:24px Georgia}p{margin:7px 0 12px;color:#bac8c9}button{background:#253c42;color:#f3e5c4;border:1px solid #758486;border-radius:4px;padding:8px;margin:3px;cursor:pointer}button:hover{background:#3e5b62}#status{font:11px ui-monospace,monospace;white-space:pre-line;color:#cedcda;margin-top:8px}</style>
+<aside><h1>Backlund · Phelps Street</h1><p>Rain at the crossroads · 22 Phelps Street</p><nav id="views"></nav><button id="rain">Rain on/off</button><button id="fog">Fog on/off</button><div id="status">Loading the static street…</div></aside>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import * as T from 'three';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+const renderer=new T.WebGLRenderer({antialias:true,preserveDrawingBuffer:true});renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.setSize(innerWidth,innerHeight);renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;document.body.append(renderer.domElement);
+const scene=new T.Scene();scene.background=new T.Color(0x344550);const mist=new T.FogExp2(0x344550,.012);scene.fog=mist;
+scene.add(new T.HemisphereLight(0xa6c9e5,0x46413c,1.65));const key=new T.DirectionalLight(0xc3dbf7,2.3);key.position.set(-10,25,10);scene.add(key);
+for(const [x,z] of [[-21,-3.75],[-10.55,-3.75],[12,-3.75],[-5.2,3.94],[7.8,3.94]]){const l=new T.PointLight(0xffa447,45,15,2);l.position.set(x,3.5,z);scene.add(l)}
+const camera=new T.PerspectiveCamera(60,innerWidth/innerHeight,.08,250);const controls=new OrbitControls(camera,renderer.domElement);controls.maxDistance=180;controls.maxPolarAngle=Math.PI*.9;controls.enableDamping=true;
+let environment,audrey,mixer,active='',route,loaded=false,rainEnabled=true;const b2t=p=>new T.Vector3(p[0],p[2],-p[1]);
+const rainPositions=new Float32Array(900*6);let seed=22;const random=()=>((seed=(seed*1664525+1013904223)>>>0)/4294967296);
+for(let i=0;i<900;i++){let x=(random()-.5)*65,y=random()*16,z=(random()-.5)*65;rainPositions.set([x,y,z,x-.06,y-.35,z+.02],i*6)}
+const rainGeometry=new T.BufferGeometry();rainGeometry.setAttribute('position',new T.BufferAttribute(rainPositions,3));const rain=new T.LineSegments(rainGeometry,new T.LineBasicMaterial({color:0xaac8d8,transparent:true,opacity:.22,depthWrite:false}));scene.add(rain);
+function setView(name){const spec=route[name];active=name;controls.enableDamping=false;controls.update();camera.position.copy(b2t(spec.position));if(spec.ortho)camera.fov=2*Math.atan(spec.ortho/(2*camera.position.distanceTo(b2t(spec.target))))/Math.PI*180;else camera.setFocalLength(spec.lens||24);camera.updateProjectionMatrix();controls.target.copy(b2t(spec.target));controls.update();controls.enableDamping=true;if(audrey){audrey.position.copy(b2t(spec.audrey));audrey.rotation.y=spec.heading}renderer.render(scene,camera)}
+document.querySelector('#rain').onclick=()=>rain.visible=rainEnabled=!rainEnabled;document.querySelector('#fog').onclick=()=>scene.fog=scene.fog?null:mist;
+try{
+ route=await(await fetch('/backlund-cameras.json')).json();
+ const [street,person]=await Promise.all([new GLTFLoader().loadAsync('/backlund-street.glb'),new GLTFLoader().loadAsync('/audrey-walk-variants.glb')]);
+ environment=street.scene;scene.add(environment);audrey=person.scene;scene.add(audrey);mixer=new T.AnimationMixer(audrey);const idle=T.AnimationClip.findByName(person.animations,'Idle');if(idle)mixer.clipAction(idle).play();mixer.update(0);
+ let meshes=0,triangles=0;environment.traverse(o=>{if(o.isMesh){meshes++;triangles+=(o.geometry.index?.count||o.geometry.attributes.position.count)/3}});
+ const labels={'01-overview':'Overview','02-south-alley':'1 · South alley','03-shop-turn':'2 · Shop corner','04-foundation-towers':'3 · No.22 & towers','05-reverse-alley':'Reverse alley','06-number-22':'Read No.22'};
+ for(const [name,label] of Object.entries(labels)){const b=document.createElement('button');b.textContent=label;b.onclick=()=>setView(name);document.querySelector('#views').append(b)}
+ const bytes=await(await fetch('/backlund-street.glb')).arrayBuffer();const hash=[...new Uint8Array(await crypto.subtle.digest('SHA-256',bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ loaded=true;setView('04-foundation-towers');
+ window.backlund={scene,camera,renderer,environment,audrey,controls,setView,report:()=>({loaded,three:T.REVISION,active,meshes,triangles,bytes:bytes.byteLength,sha256:hash,calls:renderer.info.render.calls,renderTriangles:renderer.info.render.triangles,environmentBounds:new T.Box3().setFromObject(environment).getSize(new T.Vector3()).toArray(),camera:camera.position.toArray(),textures:renderer.info.memory.textures})};
+ document.querySelector('#status').textContent=`Street loaded · Three.js r${T.REVISION}\n${triangles.toLocaleString()} static triangles · ${meshes} primitives\nDrag to orbit · scroll to move closer`;
+}catch(e){document.querySelector('#status').textContent=String(e);window.backlundError=String(e);console.error(e)}
+let last=performance.now();function tick(now){requestAnimationFrame(tick);const dt=Math.min(.05,(now-last)/1000);last=now;controls.update();if(mixer)mixer.update(dt);if(rainEnabled){for(let i=0;i<rainPositions.length;i+=6){rainPositions[i+1]-=dt*7;rainPositions[i+4]-=dt*7;if(rainPositions[i+1]<0){rainPositions[i+1]+=16;rainPositions[i+4]+=16}}rainGeometry.attributes.position.needsUpdate=true}renderer.render(scene,camera)}requestAnimationFrame(tick);
+onresize=()=>{renderer.setSize(innerWidth,innerHeight);camera.aspect=innerWidth/innerHeight;if(route?.[active]&&!route[active].ortho)camera.setFocalLength(route[active].lens||24);camera.updateProjectionMatrix()};
+</script></html>

@@ -1,0 +1,26 @@
+{
+  "sha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+  "bytes": 61850244,
+  "meshGroups": [
+    "01_Roads",
+    "02_Foundation_22",
+    "03_Corner_Shop",
+    "04_Terrace_Houses",
+    "05_Saint_Samuel",
+    "06_Street_Props"
+  ],
+  "meshes": 6,
+  "materials": 26,
+  "images": 17,
+  "embeddedImages": true,
+  "externalImageUris": [],
+  "externalBuffers": [],
+  "animations": 0,
+  "skins": 0,
+  "cameras": 0,
+  "extensionsUsed": [
+    "KHR_materials_transmission",
+    "KHR_materials_emissive_strength"
+  ],
+  "triangles": 379722
+}

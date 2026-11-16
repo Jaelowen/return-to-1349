@@ -13,6 +13,9 @@ const files = new Map([
   ['/audrey-umbrella.glb', resolve(root, '../art-source/audrey-umbrella/audrey-umbrella.glb')],
   ['/audrey-walk-variants.glb', resolve(root, '../art-source/audrey-walk-variants/audrey-walk-variants.glb')],
   ['/review', resolve(root, 'scripts/umbrella-review.html')],
+  ['/backlund', resolve(root, '../art-source/Backlund/scripts/backlund-preview.html')],
+  ['/backlund-street.glb', resolve(root, '../art-source/Backlund/backlund-street.glb')],
+  ['/backlund-cameras.json', resolve(root, '../art-source/Backlund/validation/camera-route.json')],
 ]);
 const server = createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Cache-Control', 'no-store');
@@ -34,7 +37,7 @@ const server = createServer((req, res) => {
   if (!file) { res.writeHead(404); res.end('Not found'); return; }
   try {
     const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
-    const type = file.endsWith('.glb') ? 'model/gltf-binary' : file.endsWith('.html') ? 'text/html; charset=utf-8' : 'application/javascript';
+    const type = file.endsWith('.glb') ? 'model/gltf-binary' : file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.json') ? 'application/json' : 'application/javascript';
     res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size });
     if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
   } catch { res.writeHead(404); res.end('Not found'); }

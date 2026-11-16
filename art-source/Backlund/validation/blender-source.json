@@ -1,0 +1,162 @@
+{
+  "blender": "4.5.16 LTS",
+  "images": 31,
+  "packed_images": 31,
+  "fonts": 2,
+  "packed_fonts": 2,
+  "unpacked_file_images": [],
+  "editable_texts": {
+    "Foundation institutional sign EDITABLE": "LOEN CHARITY BURSARY FOUNDATION",
+    "22 address EDITABLE": "22",
+    "Shop diagonal OPEN editable": "OPEN",
+    "Shop fascia MAIN editable": "PHELPS  \u2022  TEA MERCHANT",
+    "Shop fascia SIDE editable": "TEAS  \u2022  COFFEE  \u2022  SPICES",
+    "Tea sign face EDITABLE": "TEA",
+    "Tea sign face EDITABLE.001": "TEA",
+    "C southeast main house number": "27",
+    "C southeast main house number.001": "28",
+    "C southeast main house number.002": "29",
+    "C southeast extension house number": "30",
+    "C southeast extension house number.001": "31",
+    "C southeast extension house number.002": "32",
+    "C southwest main house number": "33",
+    "C southwest main house number.001": "34",
+    "C southwest main house number.002": "35",
+    "C northeast main house number": "36",
+    "C northeast main house number.001": "37",
+    "C northeast main house number.002": "38",
+    "C northeast extension house number": "39",
+    "C northeast extension house number.001": "40",
+    "C northeast extension house number.002": "41",
+    "C northwest roof screen house number": "42",
+    "C northwest roof screen house number.001": "43",
+    "C northwest roof screen house number.002": "44",
+    "C east main north 42.7 house number": "45",
+    "C east main north 42.7 house number.001": "46",
+    "C east main north 42.7 house number.002": "47",
+    "C east main south 42.7 house number": "48",
+    "C east main south 42.7 house number.001": "49",
+    "C east main south 42.7 house number.002": "50",
+    "C east main north 58.05 house number": "51",
+    "C east main north 58.05 house number.001": "52",
+    "C east main north 58.05 house number.002": "53",
+    "C east main south 58.05 house number": "54",
+    "C east main south 58.05 house number.001": "55",
+    "C east main south 58.05 house number.002": "56",
+    "C west main north -42.35 house number": "57",
+    "C west main north -42.35 house number.001": "58",
+    "C west main north -42.35 house number.002": "59",
+    "C west main north -57.7 house number": "60",
+    "C west main north -57.7 house number.001": "61",
+    "C west main north -57.7 house number.002": "62",
+    "C west main south -35.65 house number": "63",
+    "C west main south -35.65 house number.001": "64",
+    "C west main south -35.65 house number.002": "65",
+    "C west main south -51.0 house number": "66",
+    "C west main south -51.0 house number.001": "67",
+    "C west main south -51.0 house number.002": "68",
+    "C south west lane -27.0 house number": "69",
+    "C south west lane -27.0 house number.001": "70",
+    "C south west lane -27.0 house number.002": "71",
+    "C south east lane -27.0 house number": "72",
+    "C south east lane -27.0 house number.001": "73",
+    "C south east lane -27.0 house number.002": "74",
+    "C south west lane -42.35 house number": "75",
+    "C south west lane -42.35 house number.001": "76",
+    "C south west lane -42.35 house number.002": "77",
+    "C south east lane -42.35 house number": "78",
+    "C south east lane -42.35 house number.001": "79",
+    "C south east lane -42.35 house number.002": "80",
+    "C south west lane -57.7 house number": "81",
+    "C south west lane -57.7 house number.001": "82",
+    "C south west lane -57.7 house number.002": "83",
+    "C south east lane -57.7 house number": "84",
+    "C south east lane -57.7 house number.001": "85",
+    "C south east lane -57.7 house number.002": "86",
+    "C north west lane 27 house number": "87",
+    "C north west lane 27 house number.001": "88",
+    "C north west lane 27 house number.002": "89",
+    "C north east lane 27 house number": "90",
+    "C north east lane 27 house number.001": "91",
+    "C north east lane 27 house number.002": "92",
+    "C north west lane 42.35 house number": "93",
+    "C north west lane 42.35 house number.001": "94",
+    "C north west lane 42.35 house number.002": "95",
+    "C north east lane 42.35 house number": "96",
+    "C north east lane 42.35 house number.001": "97",
+    "C north east lane 42.35 house number.002": "98",
+    "C north west lane 57.7 house number": "99",
+    "C north west lane 57.7 house number.001": "100",
+    "C north west lane 57.7 house number.002": "101",
+    "C north east lane 57.7 house number": "102",
+    "C north east lane 57.7 house number.001": "103",
+    "C north east lane 57.7 house number.002": "104",
+    "PHELPS STREET EDITABLE": "PHELPS STREET",
+    "PHELPS STREET EDITABLE.001": "PHELPS STREET"
+  },
+  "lamp_objects": [
+    "GasLamp_01",
+    "GasLamp_02",
+    "GasLamp_03",
+    "GasLamp_04",
+    "GasLamp_05"
+  ],
+  "lamp_count": 5,
+  "main_road_object_width_m": 6.5,
+  "lane_road_object_width_m": 4.5,
+  "projection_after_turn": {
+    "number_22": {
+      "ndc": [
+        0.6228446960449219,
+        0.3457116186618805,
+        11.655170440673828
+      ],
+      "in_frame": true
+    },
+    "left_tower": {
+      "ndc": [
+        0.4865488111972809,
+        0.7455452680587769,
+        46.251060485839844
+      ],
+      "in_frame": true
+    },
+    "right_tower": {
+      "ndc": [
+        0.5671783089637756,
+        0.8318397998809814,
+        38.203250885009766
+      ],
+      "in_frame": true
+    },
+    "left_tower_tip": {
+      "ndc": [
+        0.48681238293647766,
+        0.8171500563621521,
+        47.175376892089844
+      ],
+      "in_frame": true
+    },
+    "right_tower_tip": {
+      "ndc": [
+        0.5655913949012756,
+        0.9161337614059448,
+        39.127567291259766
+      ],
+      "in_frame": true
+    }
+  },
+  "number_22_approx_glyph_height_pixels_at_1440x900": 37.717410922050476,
+  "audrey_body_evaluated_height_m": 1.5949263870716095,
+  "source_collections": [
+    "01_Roads",
+    "02_Foundation_22",
+    "03_Corner_Shop",
+    "04_Terrace_Houses",
+    "05_Saint_Samuel",
+    "06_Street_Props",
+    "90_Audrey_Scale_Reference",
+    "91_Preview_Rig",
+    "glTF_not_exported"
+  ]
+}

@@ -1,0 +1,117 @@
+{
+  "blender": "4.5.16 LTS",
+  "sha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+  "triangles": 379722,
+  "vertices": 905984,
+  "all_vertices_finite": true,
+  "objects": 6,
+  "surface_probes": {
+    "main_road_south": {
+      "hit": true,
+      "z": 0.0,
+      "group": "01_Roads",
+      "expected_z": 0,
+      "passed": true
+    },
+    "main_road_north": {
+      "hit": true,
+      "z": 0.0,
+      "group": "01_Roads",
+      "expected_z": 0,
+      "passed": true
+    },
+    "main_sidewalk_south": {
+      "hit": true,
+      "z": 0.16,
+      "group": "01_Roads",
+      "expected_z": 0.16,
+      "passed": true
+    },
+    "main_sidewalk_north": {
+      "hit": true,
+      "z": 0.16,
+      "group": "01_Roads",
+      "expected_z": 0.16,
+      "passed": true
+    },
+    "lane_road_west": {
+      "hit": true,
+      "z": 0.0,
+      "group": "01_Roads",
+      "expected_z": 0,
+      "passed": true
+    },
+    "lane_road_east": {
+      "hit": true,
+      "z": 0.0,
+      "group": "01_Roads",
+      "expected_z": 0,
+      "passed": true
+    },
+    "lane_walk_west": {
+      "hit": true,
+      "z": 0.16,
+      "group": "01_Roads",
+      "expected_z": 0.16,
+      "passed": true
+    },
+    "lane_walk_east": {
+      "hit": true,
+      "z": 0.16,
+      "group": "01_Roads",
+      "expected_z": 0.16,
+      "passed": true
+    }
+  },
+  "measurements": {
+    "main_clear_carriageway_m": 6.4999998092651365,
+    "lane_clear_carriageway_m": 4.499999785423279,
+    "specified_main_m": 6.5,
+    "specified_lane_m": 4.5,
+    "main_kerb_thickness_m": 0.19,
+    "lane_kerb_thickness_m": 0.19
+  },
+  "sightlines": {
+    "03-shop-turn": {
+      "number_22": {
+        "unoccluded": false,
+        "first_group": "03_Corner_Shop",
+        "hit_distance_m": 6.670816991674836,
+        "target_distance_m": 19.252249273136986
+      },
+      "left_tower": {
+        "unoccluded": false,
+        "first_group": "03_Corner_Shop",
+        "hit_distance_m": 5.11504383176517,
+        "target_distance_m": 54.104204019448666
+      },
+      "right_tower": {
+        "unoccluded": true,
+        "first_group": "05_Saint_Samuel",
+        "hit_distance_m": 47.32915732717815,
+        "target_distance_m": 47.48036382264218
+      }
+    },
+    "04-foundation-towers": {
+      "number_22": {
+        "unoccluded": true,
+        "first_group": null,
+        "hit_distance_m": null,
+        "target_distance_m": 12.210471082573148
+      },
+      "left_tower": {
+        "unoccluded": true,
+        "first_group": "05_Saint_Samuel",
+        "hit_distance_m": 48.2034288888314,
+        "target_distance_m": 48.39661644071987
+      },
+      "right_tower": {
+        "unoccluded": true,
+        "first_group": "05_Saint_Samuel",
+        "hit_distance_m": 41.510398940685256,
+        "target_distance_m": 41.67676155381175
+      }
+    }
+  },
+  "reimport_success": true
+}

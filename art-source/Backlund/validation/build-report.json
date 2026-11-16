@@ -1,0 +1,16 @@
+{
+  "blender": "4.5.16 LTS",
+  "environment_objects": 2267,
+  "editable_text_objects": 87,
+  "gas_lamps": 5,
+  "export_groups": [
+    "01_Roads",
+    "02_Foundation_22",
+    "03_Corner_Shop",
+    "04_Terrace_Houses",
+    "05_Saint_Samuel",
+    "06_Street_Props"
+  ],
+  "sha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+  "glb_bytes": 61850244
+}

@@ -1,0 +1,32 @@
+[
+  {
+    "file": "sources/terrace.glb",
+    "url": "https://assets.stoicsoft.com/1designtool/3d/models/victorian-street-terrace-houses/883cb41fb3/model.glb",
+    "bytes": 349860,
+    "sha256": "03875521c6a5ae1708cbafbfbf2de2e3435909c34dd02fdaa692e4a6929b69e2"
+  },
+  {
+    "file": "sources/cathedral.glb",
+    "url": "https://files.innerscene.com/library/generic-gothic-cathedral-89717f0f/ed8fd2af87dba8c0134f/generic-gothic-cathedral.glb",
+    "bytes": 17860912,
+    "sha256": "d611e2c6f3e87e7566e50a919302cd1fefeaf3bd11f8c10c51b2a995bdbb11f5"
+  },
+  {
+    "file": "sources/street-lamp.glb",
+    "url": "https://files.innerscene.com/library/cast-iron-street-lamp-53b9650f/11b501fdb5a5ea923dfe/polyhaven-street-lamp-01.glb",
+    "bytes": 6900232,
+    "sha256": "d3b133b0acda723dbda2510f0ddaa27ad3e0b7d25a33bf558d9347b53dce7350"
+  },
+  {
+    "file": "sources/Bricks001_1K-JPG.zip",
+    "url": "https://ambientcg.com/get?file=Bricks001_1K-JPG.zip",
+    "bytes": 5019484,
+    "sha256": "d4e4109f305b7d1094e1c18b2f7f6a3468c62477de915ff66975fd0155b6873c"
+  },
+  {
+    "file": "sources/PavingStones001_1K-JPG.zip",
+    "url": "https://ambientcg.com/get?file=PavingStones001_1K-JPG.zip",
+    "bytes": 7188000,
+    "sha256": "af117d1c7bcd8c0d73ab92bf04719fa0b8c237c4062a6a09dfd795ab4e3575c7"
+  }
+]

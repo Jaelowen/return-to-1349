@@ -1,0 +1,34 @@
+{
+  "backlund.blend": {
+    "bytes": 66220635,
+    "sha256": "4024dcf7c5dc7a0359d875e883c6391c09f530ff4b0a55b2d723d6e96fac5d34"
+  },
+  "backlund-street.glb": {
+    "bytes": 61850244,
+    "sha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632"
+  },
+  "previews/01-overview.png": {
+    "bytes": 1632878,
+    "sha256": "2ffa8b06bebf45e240ddc4d0f422d5ca963f008bfb29249af738ff634f5cfb8e"
+  },
+  "previews/02-south-alley.png": {
+    "bytes": 1763619,
+    "sha256": "3b6ce1353f608d8db1adaa0b55196818aefe477a9914f3bb655c75714dbd3e2d"
+  },
+  "previews/03-shop-turn.png": {
+    "bytes": 1870178,
+    "sha256": "42adc2334caea83a376788c2ffea0803b48b7341d2e3eff972990fe7fdf585dc"
+  },
+  "previews/04-foundation-towers.png": {
+    "bytes": 1879125,
+    "sha256": "8b11917abdf6a36f5a0c1aa029c51af753047e35ba28a222784a85da81a03b01"
+  },
+  "previews/05-reverse-alley.png": {
+    "bytes": 1972242,
+    "sha256": "1ab409d69ab5d5e2bfb9678c7958c92f062883bd68d4bb993f4a228a8a2b49be"
+  },
+  "previews/06-number-22.png": {
+    "bytes": 1516723,
+    "sha256": "b453fa7913091fade80e1bf1586e8718c449db7b82fb4b531902d71f5145e8b4"
+  }
+}
