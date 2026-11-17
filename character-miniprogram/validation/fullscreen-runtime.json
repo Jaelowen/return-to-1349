@@ -1,0 +1,469 @@
+{
+  "samples": [
+    {
+      "report": {
+        "position": [
+          -36.29636834183635,
+          0,
+          -0.1592039350032478
+        ],
+        "heading": -8.303513888567705,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -32.13743366707472,
+          0.8654729759677251,
+          -0.11932249519315008
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 204.18432661798713,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 206.1843266179874,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 208.1843266179876,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 209.41672080671697,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 482,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      },
+      "pageData": {
+        "stage": "南巷 → 街角 → 22 号",
+        "detail": "左侧摇杆移动 · 右侧拖动视角",
+        "loading": false,
+        "error": "",
+        "fps": "60",
+        "__webviewId__": 19
+      }
+    },
+    {
+      "report": {
+        "position": [
+          -36.29636834183635,
+          0,
+          -0.1592039350032478
+        ],
+        "heading": -8.303513888567705,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -32.13743366707472,
+          0.8654729759677251,
+          -0.11932249519315008
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 204.18432661798713,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 206.1843266179874,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 208.1843266179876,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 209.41672080671697,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 483,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      },
+      "pageData": {
+        "stage": "南巷 → 街角 → 22 号",
+        "detail": "左侧摇杆移动 · 右侧拖动视角",
+        "loading": false,
+        "error": "",
+        "fps": "60",
+        "__webviewId__": 19
+      }
+    },
+    {
+      "report": {
+        "position": [
+          -36.29636834183635,
+          0,
+          -0.1592039350032478
+        ],
+        "heading": -8.303513888567705,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -32.13743366707472,
+          0.8654729759677251,
+          -0.11932249519315008
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 204.18432661798713,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 206.1843266179874,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 208.1843266179876,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 209.41672080671697,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 484,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      },
+      "pageData": {
+        "stage": "南巷 → 街角 → 22 号",
+        "detail": "左侧摇杆移动 · 右侧拖动视角",
+        "loading": false,
+        "error": "",
+        "fps": "60",
+        "__webviewId__": 19
+      }
+    }
+  ]
+}

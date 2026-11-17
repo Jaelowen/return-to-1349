@@ -1,0 +1,24 @@
+{
+  "source": "art-source/return-to-1349/logo-return-to-1349.png",
+  "sourceSize": [
+    2172,
+    724
+  ],
+  "sourceSha256": "0dde5f78e6d0b13171acf2a83bf7acc403da52ebd413493d1af4b700b72396eb",
+  "crop": [
+    9,
+    187,
+    2162,
+    553
+  ],
+  "packed": "character-miniprogram/src/static/return-to-1349-logo.png",
+  "packedSize": [
+    2153,
+    366
+  ],
+  "packedSha256": "cb5d5e60b5f54376a5f5537c72c03f22d7be9ab29dbb182781e7a6c402f40a32",
+  "allAlphaAtLeast2PixelsRGBAPreserved": true,
+  "backgroundAlphaAtMost1Cleared": true,
+  "maxDiscardedAlpha": 1,
+  "paddingPixels": 4
+}

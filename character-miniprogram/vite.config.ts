@@ -7,8 +7,8 @@ import createMpChunkSplitterPlugin from "@minisheep/vite-plugin-mp-chunk-splitte
 
 export default defineConfig({
   define: {
-    __WALK_MODEL_URL__: JSON.stringify(process.env.WALK_MODEL_URL || 'http://127.0.0.1:8766/audrey-walk-variants.glb'),
-    __STREET_MODEL_URL__: JSON.stringify(process.env.STREET_MODEL_URL || 'http://127.0.0.1:8766/backlund-street.glb'),
+    __WALK_MODEL_URL__: JSON.stringify(process.env.WALK_MODEL_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb'),
+    __STREET_MODEL_URL__: JSON.stringify(process.env.STREET_MODEL_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb'),
   },
   weapp: {
     srcRoot: 'src',

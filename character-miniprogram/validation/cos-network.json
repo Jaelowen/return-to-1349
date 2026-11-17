@@ -1,0 +1,54 @@
+[
+  {
+    "type": "HTTP_REQUEST",
+    "detail": {
+      "method": "GET",
+      "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "data": ""
+    }
+  },
+  {
+    "type": "HTTP_RESPONSE",
+    "detail": {
+      "method": "GET",
+      "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "status": 200,
+      "statusText": "OK",
+      "headers": "accept-ranges: bytes\r\ncontent-disposition: attachment\r\ncontent-length: 61850244\r\ncontent-type: model/gltf-binary\r\ndate: Tue, 17 Nov 2026 08:43:32 GMT\r\netag: \"bdc8171c2ff54816e83446c37a3be3b1-8\"\r\nfor-weapp-devtools: {\"Accept-Ranges\":[\"bytes\"],\"Content-Disposition\":[\"attachment\"],\"Content-Length\":[\"61850244\"],\"Content-Type\":[\"model/gltf-binary\"],\"Date\":[\"Tue, 17 Nov 2026 08:43:32 GMT\"],\"ETag\":[\"\\\"bdc8171c2ff54816e83446c37a3be3b1-8\\\"\"],\"Last-Modified\":[\"Tue, 17 Nov 2026 08:12:43 GMT\"],\"Server\":[\"tencent-cos\"],\"x-cos-force-download\":[\"true\"],\"x-cos-hash-crc64ecma\":[\"13094484083983178891\"],\"x-cos-request-id\":[\"NmFmYzEzYjRfMTIyOTY1MDlfOGUzN19mYjI2M2Zm\"],\"appservice-request-id\":\"195\"}\r\nlast-modified: Tue, 17 Nov 2026 08:12:43 GMT\r\nserver: tencent-cos\r\nx-cos-force-download: true\r\nx-cos-hash-crc64ecma: 13094484083983178891\r\nx-cos-request-id: NmFmYzEzYjRfMTIyOTY1MDlfOGUzN19mYjI2M2Zm\r\n",
+      "response": {
+        "type": "ArrayBuffer",
+        "byteLength": 61850244
+      },
+      "duration": "1895ms"
+    }
+  },
+  {
+    "type": "HTTP_REQUEST",
+    "detail": {
+      "method": "GET",
+      "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "headers": {
+        "content-type": "application/json"
+      },
+      "data": ""
+    }
+  },
+  {
+    "type": "HTTP_RESPONSE",
+    "detail": {
+      "method": "GET",
+      "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "status": 200,
+      "statusText": "OK",
+      "headers": "accept-ranges: bytes\r\ncontent-disposition: attachment\r\ncontent-length: 18073824\r\ncontent-type: model/gltf-binary\r\ndate: Tue, 17 Nov 2026 08:43:33 GMT\r\netag: \"89559aa86b26a7e3b92c6897884796c4-3\"\r\nfor-weapp-devtools: {\"Accept-Ranges\":[\"bytes\"],\"Content-Disposition\":[\"attachment\"],\"Content-Length\":[\"18073824\"],\"Content-Type\":[\"model/gltf-binary\"],\"Date\":[\"Tue, 17 Nov 2026 08:43:33 GMT\"],\"ETag\":[\"\\\"89559aa86b26a7e3b92c6897884796c4-3\\\"\"],\"Last-Modified\":[\"Tue, 17 Nov 2026 08:12:43 GMT\"],\"Server\":[\"tencent-cos\"],\"x-cos-force-download\":[\"true\"],\"x-cos-hash-crc64ecma\":[\"18386936210086338259\"],\"x-cos-request-id\":[\"NmFmYzEzYjVfMTIyOTY1MDlfOGUyZl9mYzcxMjgy\"],\"appservice-request-id\":\"218\"}\r\nlast-modified: Tue, 17 Nov 2026 08:12:43 GMT\r\nserver: tencent-cos\r\nx-cos-force-download: true\r\nx-cos-hash-crc64ecma: 18386936210086338259\r\nx-cos-request-id: NmFmYzEzYjVfMTIyOTY1MDlfOGUyZl9mYzcxMjgy\r\n",
+      "response": {
+        "type": "ArrayBuffer",
+        "byteLength": 18073824
+      },
+      "duration": "140ms"
+    }
+  }
+]

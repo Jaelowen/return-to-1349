@@ -2,8 +2,5 @@
   <canvas id="audrey-canvas" type="webgl2" class="canvas" disable-scroll
     bindtouchstart="forwardCanvasEvent" catchtouchmove="forwardCanvasEvent"
     bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" />
-  <view class="heading"><view class="title">贝克兰德 · 雨中漫步</view><view class="subtitle">{{stage}}</view></view>
-  <view class="loading" wx:if="{{loading}}">{{detail}}</view>
-  <view class="look-hint">右侧拖动 · 环绕视角</view>
-  <view class="status"><view>{{detail}}</view><view>{{motion}} {{blocked}} · {{fps}} FPS · {{position}}</view></view>
+  <view class="loading" wx:if="{{loading || error}}">{{detail}}</view>
 </view>

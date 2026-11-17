@@ -9,6 +9,7 @@ ssh.txt
 project.private.config.json
 
 # Dependencies and generated output
+/tmp/
 node_modules/
 dist/
 miniprogram_npm/

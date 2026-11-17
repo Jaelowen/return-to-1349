@@ -2,7 +2,15 @@
 
 默认入口仍为 `pages/index/index`，原生横屏小程序 WebGL2 Canvas。奥黛丽从贝克兰德南巷出生，左侧摇杆移动，右侧拖动环绕镜头。角色走动与转身时，镜头只跟随位置，保留玩家选定的水平角与俯仰角。
 
-## 本机运行
+当前 Canvas 铺满横屏，不再保留上下介绍栏。左上角为透明暖象牙色 `Return to 1349` Logo，宽 120 逻辑像素；右下角为约 12px 的实时 FPS，每半秒更新。两者与摇杆一起绘制在 WebGL HUD 中，不增加可拦截触摸的覆盖元素；按 `wx.getWindowInfo().safeArea` 留边距。源 Logo 保留于 `../art-source/return-to-1349/logo-return-to-1349.png`，裁边和透明背景清理后的打包副本为 `src/static/return-to-1349-logo.png`。
+
+本轮全屏布局的构建、模拟器画面和页面触控入口样本检查已通过，证据见 [全屏验收报告](validation/fullscreen-validation.json) 与 [模拟器预览](validation/fullscreen-preview.jpg)。触点样本通过既有 `Page.forwardCanvasEvent` 输入实际运行场景；不将其等同于手机物理触摸。本轮全屏 UI 的真机安全区和实际双指操作待验证，此前 COS 跨网验收成功记录保持独立。
+
+## 小程序运行（默认 COS）
+
+在本目录执行 `npm run build`，然后在微信开发者工具编译首页。角色与街景默认从腾讯云 COS 加载，无需本机模型服务。微信 request 合法域名、实际 URL 和跨网验收见 [COS 接入说明](COS_DEPLOYMENT.md)。
+
+## 本机浏览器预览与局域网资源联调
 
 在 `character-miniprogram/` 中，分别在两个终端运行：
 
@@ -62,11 +70,13 @@ node scripts/test-roam.mjs
 getCurrentPages()[0].preview.report()
 ```
 
-报告包含角色位置/朝向、镜头 yaw/pitch、触点 ID、实际速度、碰撞状态、动画片段/周期、加载状态和渲染计数。页面隐藏停止循环并清空输入；恢复后等待新触控。卸载中止请求并释放几何、材质、贴图、骨架、Mixer 和渲染器；迟到的解析结果也会释放。
+报告包含角色位置/朝向、镜头 yaw/pitch、触点 ID、实际速度、碰撞状态、动画片段/周期、加载状态和渲染计数；`viewport` 给出真实 Canvas 矩形和相机宽高比，`hud` 给出安全区排版、FPS 文字及更新次数。触点继续使用 Canvas 实际矩形换算，不依赖原有顶部 44px 栏位。页面隐藏停止循环并清空输入；恢复后等待新触控。卸载中止请求并释放几何、材质、贴图、骨架、Mixer、HUD 和渲染器；迟到的解析结果也会释放。
 
 ## 用户真机验收
 
-用户已反馈“局域网验证成功”。手机型号、双指/碰撞各项操作与性能数据尚未单独提供。两份 GLB 仅在本机，手机和电脑同一 Wi-Fi 下联调，无需云端：
+COS 接入后的本次跨网验收，用户已反馈「验收成功」。这一结果与此前局域网验收分别记录，详见 [COS 接入说明](COS_DEPLOYMENT.md)；手机型号、具体 4G/5G 类型及性能数据尚未提供。
+
+用户此前已反馈“局域网验证成功”。手机型号、双指/碰撞各项操作与性能数据尚未单独提供。当前两份 GLB 已由用户上传 COS，普通构建使用云端地址。若需临时改为手机和电脑同一 Wi-Fi 下的本机资源联调：
 
 ```bash
 npm run roam:lan
@@ -84,7 +94,7 @@ npm run roam:lan -- --host 你的电脑网卡IP
 ELECTRON_RUN_AS_NODE=1 /Applications/wechatwebdevtools.app/Contents/MacOS/Electron scripts/preview-lan.mjs
 ```
 
-部署正式资源时，把两份 GLB 放到可访问的 HTTPS 资源域名并配置小程序合法域名后，重新构建：
+默认 COS 地址配置在 vite.config.ts；需要切换其他资源域名时，可同时覆盖两份模型 URL 后重新构建：
 
 ```bash
 WALK_MODEL_URL='https://你的资源域名/audrey-walk-variants.glb' \
@@ -92,6 +102,6 @@ STREET_MODEL_URL='https://你的资源域名/backlund-street.glb' \
 npm run build
 ```
 
-本次未发布小程序，未部署云端模型服务。完整街景仍约 59 MiB、无 LOD；手机下载、显存、温升和帧率须实际测量。
+尚未发布小程序；COS 已由用户上传，接入与验证记录见 COS 接入说明。完整街景仍约 59 MiB、无 LOD；手机下载、显存、温升和帧率须实际测量。
 
 验收路线：南巷北行，绕过店铺斜角及街角路灯，向西到 22 号对面，再穿过道路靠近门牌。重点检查持续推上并同时转镜头、分别松开任一指、触控取消、正面挡停、斜向贴墙、绕角后的行走恢复与镜头遮挡。用户反馈后再追加真实设备、结果与问题记录。

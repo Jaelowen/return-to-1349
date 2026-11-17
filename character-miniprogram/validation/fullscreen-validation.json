@@ -1,0 +1,889 @@
+{
+  "observedAt": "2026-11-17T17:12:19+08:00",
+  "kind": "Native WeChat simulator; synthetic touch samples sent through the existing Page.forwardCanvasEvent via official automation_evaluate; no physical phone gestures",
+  "nativePointerAutomationLimit": "automation_element_action touchstart produced the default right-side pointer even with explicit x/y; these attempts are not counted as passed coordinate checks",
+  "checks": [
+    "canvas_fills_window",
+    "camera_aspect_matches_canvas",
+    "logo_region_canvas_touch",
+    "left_stick_moves_character_and_animation",
+    "fps_region_canvas_touch_rotates_camera",
+    "independent_two_finger_input",
+    "release_fingers_independently_and_return_idle",
+    "fps_texture_keeps_updating"
+  ],
+  "samples": {
+    "before": {
+      "report": {
+        "position": [
+          -36.29636834183635,
+          0,
+          -0.1592039350032478
+        ],
+        "heading": -8.303513888567705,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -32.13743366707472,
+          0.8654729759677251,
+          -0.11932249519315008
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 204.18432661798713,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 206.1843266179874,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 208.1843266179876,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 209.41672080671697,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "59 FPS",
+          "updates": 1011,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    },
+    "logoTouch": {
+      "report": {
+        "position": [
+          -36.28781459512436,
+          0,
+          -1.0512096892863307
+        ],
+        "heading": -9.43429580784535,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": true,
+        "blocked": false,
+        "actualSpeed": 0.9222027972027987,
+        "camera": [
+          -32.12887992036273,
+          0.8654729759677251,
+          -1.011328249476233
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": 901,
+          "right": null,
+          "move": {
+            "x": 0.7377622377622378,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": true,
+          "active": "Walk_Swing",
+          "phaseSeconds": 0.7136374125874041,
+          "completedCycles": 0,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 510.255720806775,
+              "phase": 0,
+              "completedCycles": 0
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 1017,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    },
+    "leftMoving": {
+      "report": {
+        "position": [
+          -37.73362809630427,
+          0,
+          -1.8791399223382586
+        ],
+        "heading": -7.863578896423164,
+        "yaw": 1.5612072804266022,
+        "pitch": -0.13962634015954636,
+        "moving": true,
+        "blocked": false,
+        "actualSpeed": 1.1953671328672644,
+        "camera": [
+          -33.57469342154264,
+          0.8654729759677251,
+          -1.8392584825281608
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": 903,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0.9562937062937064
+          }
+        },
+        "cycle": {
+          "walking": true,
+          "active": "Walk_Swing",
+          "phaseSeconds": 1.162948776223835,
+          "completedCycles": 0,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 513.5553809466363,
+              "phase": 0,
+              "completedCycles": 0
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 1025,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 47,
+          "triangles": 461471
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    },
+    "bothMoving": {
+      "report": {
+        "position": [
+          -42.465373977300175,
+          0,
+          -1.4581843154151357
+        ],
+        "heading": -7.455825480052408,
+        "yaw": 1.9689742707178646,
+        "pitch": -0.13962634015954636,
+        "moving": true,
+        "blocked": false,
+        "actualSpeed": 1.1953671328673094,
+        "camera": [
+          -38.631620637878285,
+          0.8654729759677251,
+          -3.0708415916668166
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": 903,
+          "right": 904,
+          "move": {
+            "x": 0,
+            "y": 0.9562937062937064
+          }
+        },
+        "cycle": {
+          "walking": true,
+          "active": "Walk_Outward",
+          "phaseSeconds": 1.0220720279721525,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 513.5553809466363,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 515.5553809466354,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 517.5553809466334,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 1033,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 44,
+          "triangles": 402479
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    },
+    "rightReleased": {
+      "report": {
+        "position": [
+          -44.66962965303586,
+          0,
+          -0.5309705279130886
+        ],
+        "heading": -7.455803690051591,
+        "yaw": 1.9689742707178646,
+        "pitch": -0.13962634015954636,
+        "moving": true,
+        "blocked": false,
+        "actualSpeed": 1.1953671328672322,
+        "camera": [
+          -40.83587631361397,
+          0.8654729759677251,
+          -2.1436278041647694
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": 903,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0.9562937062937064
+          }
+        },
+        "cycle": {
+          "walking": true,
+          "active": "Walk_Swing",
+          "phaseSeconds": 0.9351375874128137,
+          "completedCycles": 3,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 513.5553809466363,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 515.5553809466354,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 517.5553809466334,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 519.5553809466315,
+              "phase": 0,
+              "completedCycles": 3
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 1037,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 44,
+          "triangles": 402479
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    },
+    "released": {
+      "report": {
+        "position": [
+          -45.84541632215745,
+          0,
+          -0.03637925940845288
+        ],
+        "heading": -7.455803690051523,
+        "yaw": 1.9689742707178646,
+        "pitch": -0.13962634015954636,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -42.01166298273556,
+          0.8654729759677251,
+          -1.6490365356601338
+        ],
+        "cameraDistance": 4.2,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 3,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 513.5553809466363,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 515.5553809466354,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 517.5553809466334,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 519.5553809466315,
+              "phase": 0,
+              "completedCycles": 3
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 521.5109795480289,
+              "phase": 0,
+              "completedCycles": 3
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 1966,
+            "bytes": 61850244
+          },
+          {
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "state": "success",
+            "statusCode": 200,
+            "elapsedMs": 96,
+            "bytes": 18073824
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 1042,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 44,
+          "triangles": 402479
+        }
+      },
+      "window": {
+        "pixelRatio": 2.625,
+        "safeArea": {
+          "top": 0,
+          "left": 0,
+          "right": 923,
+          "bottom": 412,
+          "width": 923,
+          "height": 412
+        },
+        "screenWidth": 923,
+        "screenHeight": 412,
+        "screenTop": 0,
+        "windowWidth": 923,
+        "windowHeight": 412,
+        "statusBarHeight": 0
+      }
+    }
+  },
+  "logo": {
+    "source": "art-source/return-to-1349/logo-return-to-1349.png",
+    "sourceSize": [
+      2172,
+      724
+    ],
+    "sourceSha256": "0dde5f78e6d0b13171acf2a83bf7acc403da52ebd413493d1af4b700b72396eb",
+    "crop": [
+      9,
+      187,
+      2162,
+      553
+    ],
+    "packed": "character-miniprogram/src/static/return-to-1349-logo.png",
+    "packedSize": [
+      2153,
+      366
+    ],
+    "packedSha256": "cb5d5e60b5f54376a5f5537c72c03f22d7be9ab29dbb182781e7a6c402f40a32",
+    "allAlphaAtLeast2PixelsRGBAPreserved": true,
+    "backgroundAlphaAtMost1Cleared": true,
+    "maxDiscardedAlpha": 1,
+    "paddingPixels": 4
+  },
+  "screenshot": "fullscreen-preview.jpg",
+  "phoneValidation": "pending: this fullscreen layout and safe areas have not been checked on a physical phone"
+}

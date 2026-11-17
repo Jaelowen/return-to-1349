@@ -35,6 +35,7 @@ export class RoamScene {
     this.stickBase.add(disk,rim,this.stickKnob);this.hud.add(this.stickBase);this.sync();
   }
   addStreet(gltf: GLTF) { this.street=gltf.scene;this.scene.add(gltf.scene); }
+  addHud(object: THREE.Object3D) { this.hud.add(object); }
   addCharacter(gltf: GLTF) {
     this.character=gltf.scene;
     this.mixer=new THREE.AnimationMixer(gltf.scene);
