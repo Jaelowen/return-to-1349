@@ -41,7 +41,7 @@ npm run build
 
 在微信开发者工具中导入 `character-miniprogram/` 根目录，默认打开 `pages/index/index`。`project.config.json` 已设置 `miniprogramRoot: "dist/"`。
 
-默认构建从腾讯云 COS 加载角色与街景，不依赖本机模型服务，GLB 不打入小程序代码包。微信后台须将 `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com` 加入 **request 合法域名**。下载流程、缓存边界和 4G/5G 验收见 [COS 接入说明](character-miniprogram/COS_DEPLOYMENT.md)。
+默认构建首次从腾讯云 COS 下载角色与街景，校验后保存版本化本地文件，后续冷启动优先复用；不依赖本机模型服务，GLB 不打入小程序代码包。微信后台须将 `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com` 加入 **downloadFile 合法域名**。下载流程、缓存与历史 4G/5G 验收见 [COS 接入说明](character-miniprogram/COS_DEPLOYMENT.md)。
 
 需要临时切回同 Wi-Fi 局域网模型联调时，在 `character-miniprogram/` 运行：
 

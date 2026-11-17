@@ -1,0 +1,38 @@
+{
+  "testedAt": "2026-11-17T13:22:59.329Z",
+  "environment": "Node wx filesystem/download mock; native simulator verified separately",
+  "results": [
+    {
+      "name": "Configured sizes, MD5 and versions match both delivered GLBs",
+      "passed": true
+    },
+    {
+      "name": "First launch saves both; new loader with retained disk makes zero downloads",
+      "passed": true
+    },
+    {
+      "name": "Unreadable or corrupt cached files redownload and replace",
+      "passed": true
+    },
+    {
+      "name": "DevTools cross-realm file buffers become local ArrayBuffers for GLTFLoader",
+      "passed": true
+    },
+    {
+      "name": "Failed, non-200, truncated and same-size corrupt downloads never become cache hits",
+      "passed": true
+    },
+    {
+      "name": "Cache mkdir/copy/rename failures and corrupted staging preserve downloaded bytes",
+      "passed": true
+    },
+    {
+      "name": "Versions use separate paths; abandoned part files cannot be hits",
+      "passed": true
+    },
+    {
+      "name": "Unload while reading or downloading aborts without a successful load or cache file",
+      "passed": true
+    }
+  ]
+}

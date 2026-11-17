@@ -1,0 +1,5167 @@
+{
+  "observedAt": "2026-11-17T22:49:03+08:00",
+  "method": "Native WechatIDE, actual GLBs and production renderer. Route uses synthetic Page touch samples with the real-time frame loop (no accelerated ticks). Inspection zenith camera is labelled separately. Not a physical-phone test.",
+  "checks": [
+    "Native sky loaded; original GLB cache/200 bones/audio intact",
+    "Real-time south alley → corner → No.22 route completed through production Page input/collision/mixer",
+    "360° Page-touch orbit leaves actor/world fog coverage stationary",
+    "Production upward drag reaches -65° pitch without runtime errors",
+    "All native GPU programs linked with empty program logs",
+    "Shared fog time advances continuously while stationary",
+    "Both authored church tower points in frame at south-exit route viewpoint; twin silhouettes visually inspected in church-route image",
+    "Page hide freezes fog time and show resumes the same scene"
+  ],
+  "samples": {
+    "initial": {
+      "position": [
+        -2.9,
+        0.16,
+        14
+      ],
+      "heading": 3.141592653589793,
+      "yaw": 0,
+      "pitch": 0.3141592653589793,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -2.9,
+        2.907871376374779,
+        17.994437368439645
+      ],
+      "cameraDistance": 4.2,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 0,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Idle",
+            "mixerTime": 0,
+            "phase": 0,
+            "completedCycles": 0
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 58134,
+        "time": 92.56070000000396,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999997,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-1",
+              "intensity": 6.999999999999997,
+              "position": [
+                -5.4270000000000005,
+                1.91,
+                22.095
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 6.999999999999997,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.717199319597864,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 92.56070000000396,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 0,
+        "lastFoot": ""
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 0,
+        "footstepVolume": 0.5,
+        "history": [],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 92.34575963718821,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 183,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    },
+    "southAlley": {
+      "position": [
+        -2.9,
+        0.16,
+        14
+      ],
+      "heading": 3.141592653589793,
+      "yaw": 0,
+      "pitch": 0.18,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -2.9,
+        2.3619242083884613,
+        18.13214350971011
+      ],
+      "cameraDistance": 4.2,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 0,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Idle",
+            "mixerTime": 0,
+            "phase": 0,
+            "completedCycles": 0
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 60989,
+        "time": 97.1953000000044,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999997,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-1",
+              "intensity": 6.999999999999997,
+              "position": [
+                -5.4270000000000005,
+                1.91,
+                22.095
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 6.999999999999997,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.717199319597864,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 97.1953000000044,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 0,
+        "lastFoot": ""
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 0,
+        "footstepVolume": 0.5,
+        "history": [],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 96.9839455782313,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 193,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    },
+    "corner": {
+      "route": {
+        "done": true,
+        "index": 2,
+        "samples": 416,
+        "elapsed": 14917
+      },
+      "report": {
+        "position": [
+          -8.005616373790202,
+          0.21,
+          3.2999896757834732
+        ],
+        "heading": 4.710550747161097,
+        "yaw": 0,
+        "pitch": 0.18,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -8.005616373790202,
+          1.8561682786478138,
+          4.378017847216937
+        ],
+        "cameraDistance": 1.095731140358722,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 6,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 98.27900000000446,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 100.27900000000473,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 102.27900000000483,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 104.279000000005,
+              "phase": 0,
+              "completedCycles": 3
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 106.27900000000517,
+              "phase": 0,
+              "completedCycles": 4
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 108.27900000000535,
+              "phase": 0,
+              "completedCycles": 5
+            },
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 110.27900000000547,
+              "phase": 0,
+              "completedCycles": 6
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 110.91600000000548,
+              "phase": 0,
+              "completedCycles": 6
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "atmosphere": {
+          "rainCount": 1350,
+          "recycled": 71535,
+          "time": 113.93360000000573,
+          "localLights": 9,
+          "streetLights": 5,
+          "residential": {
+            "addedLitWindows": 32,
+            "windowSources": 34,
+            "maxWindowLights": 4,
+            "zones": {
+              "south": 8,
+              "north": 8,
+              "east": 8,
+              "west": 8
+            },
+            "activeWindows": [
+              {
+                "id": "existing-south-shop",
+                "intensity": 6.999999999999999,
+                "position": [
+                  -3.1,
+                  2.05,
+                  10.08
+                ]
+              },
+              {
+                "id": "resident-west-25",
+                "intensity": 1.6201663690130035,
+                "position": [
+                  -21.185,
+                  2.21,
+                  -5.777
+                ]
+              },
+              {
+                "id": "existing-west-ground",
+                "intensity": 1.513133048227171,
+                "position": [
+                  -20.9,
+                  1.95,
+                  -6.35
+                ]
+              },
+              {
+                "id": "resident-west-29",
+                "intensity": 6.999999999999999,
+                "position": [
+                  -14.135,
+                  2.16,
+                  8.366999999999999
+                ]
+              }
+            ]
+          },
+          "fogEnabled": true,
+          "rainBufferBytes": 16200,
+          "groundFog": {
+            "enabled": true,
+            "materials": 48,
+            "compiled": 48,
+            "time": 113.93360000000573,
+            "height": 2.1,
+            "worldAnchored": true
+          },
+          "sky": {
+            "loaded": true,
+            "error": "",
+            "url": "/static/sky/backlund-overcast-night.jpg",
+            "brightness": 1,
+            "translationInvariant": true
+          }
+        },
+        "footsteps": {
+          "contacts": 12,
+          "lastFoot": "right"
+        },
+        "audio": {
+          "active": true,
+          "disposed": false,
+          "contexts": 5,
+          "loopStarts": 1,
+          "stepPlays": 12,
+          "footstepVolume": 0.5,
+          "history": [
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            },
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            },
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            }
+          ],
+          "volumes": {
+            "street": 0.55,
+            "umbrella": 0.23
+          },
+          "state": {
+            "sfx-footstep-wet-stone-01.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.3
+            },
+            "sfx-footstep-wet-stone-02.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.330023
+            },
+            "sfx-footstep-wet-stone-03.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.330023
+            },
+            "sfx-footstep-wet-stone-04.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.32
+            }
+          },
+          "rain": {
+            "backend": "WebAudio PCM",
+            "active": true,
+            "started": true,
+            "disposed": false,
+            "state": "running",
+            "time": 113.74875283446713,
+            "tracks": [
+              {
+                "name": "sfx-rain-light-ambience-loop.wav",
+                "duration": 12,
+                "loop": true,
+                "volume": 0.550000011920929
+              },
+              {
+                "name": "sfx-rain-on-umbrella-loop.wav",
+                "duration": 4,
+                "loop": true,
+                "volume": 0.23000000417232513
+              }
+            ]
+          },
+          "errors": []
+        },
+        "audioError": "",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "id": "backlund-street",
+            "version": "4327384ec2b6cd4b",
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "byteLength": 61850244,
+            "md5": "5e77499375658949451fa45ab995e6cb",
+            "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+            "state": "success",
+            "source": "cache",
+            "cacheStatus": "hit",
+            "bytes": 61850244,
+            "elapsedMs": 1247
+          },
+          {
+            "id": "audrey-walk-variants",
+            "version": "6153975afb69f4da",
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "byteLength": 18073824,
+            "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+            "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+            "state": "success",
+            "source": "cache",
+            "cacheStatus": "hit",
+            "bytes": 18073824,
+            "elapsedMs": 399
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "60 FPS",
+          "updates": 226,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 103,
+          "triangles": 670347
+        }
+      }
+    },
+    "number22": {
+      "route": {
+        "done": true,
+        "index": 2,
+        "samples": 158,
+        "elapsed": 5069
+      },
+      "report": {
+        "position": [
+          -10.000149724127185,
+          0,
+          -1.0021021897377456
+        ],
+        "heading": 3.2126955247560813,
+        "yaw": 0,
+        "pitch": 0.18,
+        "moving": false,
+        "blocked": false,
+        "actualSpeed": 0,
+        "camera": [
+          -10.000149724127185,
+          2.201922960374608,
+          3.1300344616051436
+        ],
+        "cameraDistance": 4.1999930290072784,
+        "input": {
+          "left": null,
+          "right": null,
+          "move": {
+            "x": 0,
+            "y": 0
+          }
+        },
+        "cycle": {
+          "walking": false,
+          "active": "Idle",
+          "phaseSeconds": 0,
+          "completedCycles": 2,
+          "period": 2,
+          "order": [
+            "Walk_Swing",
+            "Walk_Lift",
+            "Walk_Outward"
+          ],
+          "history": [
+            {
+              "clip": "Walk_Swing",
+              "mixerTime": 117.23450000000608,
+              "phase": 0,
+              "completedCycles": 0
+            },
+            {
+              "clip": "Walk_Lift",
+              "mixerTime": 119.23450000000624,
+              "phase": 0,
+              "completedCycles": 1
+            },
+            {
+              "clip": "Walk_Outward",
+              "mixerTime": 121.2345000000065,
+              "phase": 0,
+              "completedCycles": 2
+            },
+            {
+              "clip": "Idle",
+              "mixerTime": 122.03540000000653,
+              "phase": 0,
+              "completedCycles": 2
+            }
+          ]
+        },
+        "bones": 200,
+        "streetLoaded": true,
+        "characterLoaded": true,
+        "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+        "atmosphere": {
+          "rainCount": 1350,
+          "recycled": 77173,
+          "time": 123.11960000000664,
+          "localLights": 9,
+          "streetLights": 5,
+          "residential": {
+            "addedLitWindows": 32,
+            "windowSources": 34,
+            "maxWindowLights": 4,
+            "zones": {
+              "south": 8,
+              "north": 8,
+              "east": 8,
+              "west": 8
+            },
+            "activeWindows": [
+              {
+                "id": "existing-south-shop",
+                "intensity": 6.255492259904971,
+                "position": [
+                  -3.1,
+                  2.05,
+                  10.08
+                ]
+              },
+              {
+                "id": "resident-west-25",
+                "intensity": 6.927183857229184,
+                "position": [
+                  -21.185,
+                  2.21,
+                  -5.777
+                ]
+              },
+              {
+                "id": "existing-west-ground",
+                "intensity": 6.950335962835363,
+                "position": [
+                  -20.9,
+                  1.95,
+                  -6.35
+                ]
+              },
+              {
+                "id": "resident-west-29",
+                "intensity": 6.999999999999999,
+                "position": [
+                  -14.135,
+                  2.16,
+                  8.366999999999999
+                ]
+              }
+            ]
+          },
+          "fogEnabled": true,
+          "rainBufferBytes": 16200,
+          "groundFog": {
+            "enabled": true,
+            "materials": 48,
+            "compiled": 48,
+            "time": 123.11960000000664,
+            "height": 2.1,
+            "worldAnchored": true
+          },
+          "sky": {
+            "loaded": true,
+            "error": "",
+            "url": "/static/sky/backlund-overcast-night.jpg",
+            "brightness": 1,
+            "translationInvariant": true
+          }
+        },
+        "footsteps": {
+          "contacts": 16,
+          "lastFoot": "right"
+        },
+        "audio": {
+          "active": true,
+          "disposed": false,
+          "contexts": 5,
+          "loopStarts": 1,
+          "stepPlays": 16,
+          "footstepVolume": 0.5,
+          "history": [
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            },
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            },
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            },
+            {
+              "sample": 1,
+              "foot": "left"
+            },
+            {
+              "sample": 2,
+              "foot": "right"
+            },
+            {
+              "sample": 3,
+              "foot": "left"
+            },
+            {
+              "sample": 4,
+              "foot": "right"
+            }
+          ],
+          "volumes": {
+            "street": 0.55,
+            "umbrella": 0.23
+          },
+          "state": {
+            "sfx-footstep-wet-stone-01.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.3
+            },
+            "sfx-footstep-wet-stone-02.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.330023
+            },
+            "sfx-footstep-wet-stone-03.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.330023
+            },
+            "sfx-footstep-wet-stone-04.wav": {
+              "playing": false,
+              "ready": true,
+              "duration": 0.32
+            }
+          },
+          "rain": {
+            "backend": "WebAudio PCM",
+            "active": true,
+            "started": true,
+            "disposed": false,
+            "state": "running",
+            "time": 122.93804988662131,
+            "tracks": [
+              {
+                "name": "sfx-rain-light-ambience-loop.wav",
+                "duration": 12,
+                "loop": true,
+                "volume": 0.550000011920929
+              },
+              {
+                "name": "sfx-rain-on-umbrella-loop.wav",
+                "duration": 4,
+                "loop": true,
+                "volume": 0.23000000417232513
+              }
+            ]
+          },
+          "errors": []
+        },
+        "audioError": "",
+        "error": "",
+        "ready": true,
+        "visible": true,
+        "running": true,
+        "disposed": false,
+        "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+        "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+        "modelRequests": [
+          {
+            "id": "backlund-street",
+            "version": "4327384ec2b6cd4b",
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+            "byteLength": 61850244,
+            "md5": "5e77499375658949451fa45ab995e6cb",
+            "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+            "state": "success",
+            "source": "cache",
+            "cacheStatus": "hit",
+            "bytes": 61850244,
+            "elapsedMs": 1247
+          },
+          {
+            "id": "audrey-walk-variants",
+            "version": "6153975afb69f4da",
+            "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+            "byteLength": 18073824,
+            "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+            "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+            "state": "success",
+            "source": "cache",
+            "cacheStatus": "hit",
+            "bytes": 18073824,
+            "elapsedMs": 399
+          }
+        ],
+        "hud": {
+          "layout": {
+            "logo": {
+              "x": 16,
+              "y": 14,
+              "width": 120,
+              "height": 20.399442638179284
+            },
+            "fps": {
+              "right": 12,
+              "bottom": 12,
+              "width": 64,
+              "height": 16
+            }
+          },
+          "text": "57 FPS",
+          "updates": 244,
+          "touchBlockingElements": 0
+        },
+        "viewport": {
+          "rect": {
+            "top": 0,
+            "left": 0,
+            "width": 923,
+            "height": 412,
+            "right": 923,
+            "bottom": 412
+          },
+          "width": 923,
+          "height": 412,
+          "cameraAspect": 2.2402912621359223
+        },
+        "render": {
+          "calls": 77,
+          "triangles": 525524
+        }
+      }
+    },
+    "orbitBefore": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0,
+      "pitch": 0.12,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127185,
+        1.9527912706134607,
+        3.167694080848488
+      ],
+      "cameraDistance": 4.199999999999995,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 79744,
+        "time": 127.30330000000703,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229184,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835363,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 127.30330000000703,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 127.12344671201814,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 252,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 77,
+        "triangles": 525524
+      }
+    },
+    "orbitAfter": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": -1.5543122344752192e-15,
+      "pitch": 0.12,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127192,
+        1.952791270613461,
+        3.167694080848489
+      ],
+      "cameraDistance": 4.199999999999996,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 90933,
+        "time": 145.57580000000857,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229184,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835363,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 145.57580000000857,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 145.3685260770975,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 288,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 77,
+        "triangles": 525524
+      }
+    },
+    "lookUp": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": -1.5543122344752192e-15,
+      "pitch": -1.1344640137963142,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127189,
+        0.2,
+        0.7728945095731901
+      ],
+      "cameraDistance": 4.199999999999996,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 93606,
+        "time": 149.94420000000892,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229184,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835363,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 149.94420000000892,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 149.73968253968255,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 297,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 72,
+        "triangles": 518052
+      }
+    },
+    "church": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0.78,
+      "pitch": -0.18,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -7.094098236565516,
+        0.6980757916115389,
+        1.9354945723247365
+      ],
+      "cameraDistance": 4.1999999999999975,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 96764,
+        "time": 155.02840000000936,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229185,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835364,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 155.02840000000936,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 1,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 154.82485260770974,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 307,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 75,
+        "triangles": 524968
+      }
+    },
+    "gpuPrograms": [
+      {
+        "name": "",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Aged Portland stone",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Rain wet stone setts | ambientCG PavingStones001",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Dark interior",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Oak boarded door",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Geometric stained glass",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Porcelain warm skin",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 emerald satin ribbons",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Ivory woven silk",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Honey blonde silk strands",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 dark emerald floral brocade",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 ivory scalloped lace edges",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 ivory scalloped lace edges",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Emerald floral brocade",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Emerald floral brocade",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Umbrella | Polished walnut",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Umbrella | Polished walnut",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Porcelain warm skin",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Porcelain warm skin",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 emerald satin ribbons",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "V2 emerald satin ribbons",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Honey blonde silk strands",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      },
+      {
+        "name": "Honey blonde silk strands",
+        "linked": true,
+        "log": "",
+        "diagnostics": null
+      }
+    ],
+    "driftBefore": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0,
+      "pitch": 0.18,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127185,
+        2.201924208388461,
+        3.1300413199723636
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 98497,
+        "time": 157.73070000000968,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229186,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835365,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 157.73070000000968,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 157.3209977324263,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 312,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 77,
+        "triangles": 525524
+      }
+    },
+    "driftAfter": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0,
+      "pitch": 0.18,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127185,
+        2.201924208388461,
+        3.1300413199723636
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 100186,
+        "time": 160.66410000001008,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229186,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835365,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 160.66410000001008,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 160.25832199546485,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 317,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 77,
+        "triangles": 525524
+      }
+    },
+    "console": "1:[\"[info]\",\"[system]\",\"WeChatLib: 2.32.3 (2024.3.17 23:34:59)\"]\n--\n3:[\"[log]\",\"autoTestInfo..\",{}]\n4:[\"[info]\",\"[system]\",\"No. of subpackages: 1\"]\n--\n7:[\"[info]\",\"[Backlund model load]\",{\"id\":\"backlund-street\",\"version\":\"4327384ec2b6cd4b\",\"url\":\"https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb\",\"byteLength\":61850244,\"md5\":\"5e77499375658949451fa45ab995e6cb\",\"path\":\"http://usr/assets/backlund-street-4327384ec2b6cd4b.glb\",\"state\":\"success\",\"source\":\"cache\",\"cacheStatus\":\"hit\",\"bytes\":61850244,\"elapsedMs\":1247}]\n8:[\"[info]\",\"[Backlund model load]\",{\"id\":\"backlund-street\",\"version\":\"4327384ec2b6cd4b\",\"url\":\"https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb\",\"byteLength\":61850244,\"md5\":\"5e77499375658949451fa45ab995e6cb\",\"path\":\"http://usr/assets/backlund-street-4327384ec2b6cd4b.glb\",\"state\":\"success\",\"source\":\"cache\",\"cacheStatus\":\"hit\",\"bytes\":61850244,\"elapsedMs\":1247}]\n9:[\"[info]\",\"[Backlund model load]\",{\"id\":\"audrey-walk-variants\",\"version\":\"6153975afb69f4da\",\"url\":\"https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb\",\"byteLength\":18073824,\"md5\":\"0cf9e7ed1ca910e16ef69d37cfee9f8a\",\"path\":\"http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb\",\"state\":\"success\",\"source\":\"cache\",\"cacheStatus\":\"hit\",\"bytes\":18073824,\"elapsedMs\":399}]\n10:[\"[info]\",\"[Backlund model load]\",{\"id\":\"audrey-walk-variants\",\"version\":\"6153975afb69f4da\",\"url\":\"https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb\",\"byteLength\":18073824,\"md5\":\"0cf9e7ed1ca910e16ef69d37cfee9f8a\",\"path\":\"http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb\",\"state\":\"success\",\"source\":\"cache\",\"cacheStatus\":\"hit\",\"bytes\":18073824,\"elapsedMs\":399}]",
+    "final": {
+      "position": [
+        -10.000149724127185,
+        0,
+        -1.0021021897377456
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0,
+      "pitch": 0.18,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        -10.000149724127185,
+        2.201924208388461,
+        3.1300413199723636
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 101374,
+        "time": 162.5488000000103,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.255492259904971,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-west-25",
+              "intensity": 6.927183857229186,
+              "position": [
+                -21.185,
+                2.21,
+                -5.777
+              ]
+            },
+            {
+              "id": "existing-west-ground",
+              "intensity": 6.950335962835365,
+              "position": [
+                -20.9,
+                1.95,
+                -6.35
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.999999999999999,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 162.5488000000103,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 162.1449433106576,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "61 FPS",
+        "updates": 321,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 77,
+        "triangles": 525524
+      }
+    },
+    "churchRoute": {
+      "position": [
+        -2.9,
+        0.16,
+        4.1
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0.91,
+      "pitch": -0.38,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        0.17937365136293026,
+        0.2,
+        6.493848685699768
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 191640,
+        "time": 309.3923000000312,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999999,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 5.543452512869638,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-north-13",
+              "intensity": 2.0729326014898257,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                -9.135
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.980802244818057,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 309.3923000000312,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 308.9821315192744,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 611,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    },
+    "towerProjection": [
+      [
+        -0.02027659745387219,
+        0.2951306338740829,
+        0.9983016849940133
+      ],
+      [
+        0.09919273611767306,
+        0.46683611703628464,
+        0.9979028609955136
+      ]
+    ],
+    "hidden": {
+      "position": [
+        -2.9,
+        0.16,
+        4.1
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0.91,
+      "pitch": -0.38,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        0.17937365136293026,
+        0.2,
+        6.493848685699768
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 192835,
+        "time": 311.2595000000316,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999999,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 5.543452512869638,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-north-13",
+              "intensity": 2.0729326014898257,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                -9.135
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.980802244818057,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 311.2595000000316,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": false,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": false,
+          "started": true,
+          "disposed": false,
+          "state": "suspended",
+          "time": 310.85714285714283,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": false,
+      "running": false,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 615,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    },
+    "hiddenLater": {
+      "position": [
+        -2.9,
+        0.16,
+        4.1
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0.91,
+      "pitch": -0.38,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        0.17937365136293026,
+        0.2,
+        6.493848685699768
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 192835,
+        "time": 311.2595000000316,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999999,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 5.543452512869638,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-north-13",
+              "intensity": 2.0729326014898257,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                -9.135
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.980802244818057,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 311.2595000000316,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": false,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 2,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": false,
+          "started": true,
+          "disposed": false,
+          "state": "suspended",
+          "time": 310.85714285714283,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": false,
+      "running": false,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 615,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    },
+    "shown": {
+      "position": [
+        -2.9,
+        0.16,
+        4.1
+      ],
+      "heading": 3.2126955247560813,
+      "yaw": 0.91,
+      "pitch": -0.38,
+      "moving": false,
+      "blocked": false,
+      "actualSpeed": 0,
+      "camera": [
+        0.17937365136293026,
+        0.2,
+        6.493848685699768
+      ],
+      "cameraDistance": 4.199999999999998,
+      "input": {
+        "left": null,
+        "right": null,
+        "move": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "cycle": {
+        "walking": false,
+        "active": "Idle",
+        "phaseSeconds": 0,
+        "completedCycles": 2,
+        "period": 2,
+        "order": [
+          "Walk_Swing",
+          "Walk_Lift",
+          "Walk_Outward"
+        ],
+        "history": [
+          {
+            "clip": "Walk_Swing",
+            "mixerTime": 117.23450000000608,
+            "phase": 0,
+            "completedCycles": 0
+          },
+          {
+            "clip": "Walk_Lift",
+            "mixerTime": 119.23450000000624,
+            "phase": 0,
+            "completedCycles": 1
+          },
+          {
+            "clip": "Walk_Outward",
+            "mixerTime": 121.2345000000065,
+            "phase": 0,
+            "completedCycles": 2
+          },
+          {
+            "clip": "Idle",
+            "mixerTime": 122.03540000000653,
+            "phase": 0,
+            "completedCycles": 2
+          }
+        ]
+      },
+      "bones": 200,
+      "streetLoaded": true,
+      "characterLoaded": true,
+      "collisionSource": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+      "atmosphere": {
+        "rainCount": 1350,
+        "recycled": 193890,
+        "time": 312.70950000003194,
+        "localLights": 9,
+        "streetLights": 5,
+        "residential": {
+          "addedLitWindows": 32,
+          "windowSources": 34,
+          "maxWindowLights": 4,
+          "zones": {
+            "south": 8,
+            "north": 8,
+            "east": 8,
+            "west": 8
+          },
+          "activeWindows": [
+            {
+              "id": "existing-south-shop",
+              "intensity": 6.999999999999999,
+              "position": [
+                -3.1,
+                2.05,
+                10.08
+              ]
+            },
+            {
+              "id": "resident-south-5",
+              "intensity": 5.543452512869638,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                14.765
+              ]
+            },
+            {
+              "id": "resident-north-13",
+              "intensity": 2.0729326014898257,
+              "position": [
+                4.2170000000000005,
+                5.16,
+                -9.135
+              ]
+            },
+            {
+              "id": "resident-west-29",
+              "intensity": 6.980802244818057,
+              "position": [
+                -14.135,
+                2.16,
+                8.366999999999999
+              ]
+            }
+          ]
+        },
+        "fogEnabled": true,
+        "rainBufferBytes": 16200,
+        "groundFog": {
+          "enabled": true,
+          "materials": 48,
+          "compiled": 48,
+          "time": 312.70950000003194,
+          "height": 2.1,
+          "worldAnchored": true
+        },
+        "sky": {
+          "loaded": true,
+          "error": "",
+          "url": "/static/sky/backlund-overcast-night.jpg",
+          "brightness": 1,
+          "translationInvariant": true
+        }
+      },
+      "footsteps": {
+        "contacts": 16,
+        "lastFoot": "right"
+      },
+      "audio": {
+        "active": true,
+        "disposed": false,
+        "contexts": 5,
+        "loopStarts": 3,
+        "stepPlays": 16,
+        "footstepVolume": 0.5,
+        "history": [
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          },
+          {
+            "sample": 1,
+            "foot": "left"
+          },
+          {
+            "sample": 2,
+            "foot": "right"
+          },
+          {
+            "sample": 3,
+            "foot": "left"
+          },
+          {
+            "sample": 4,
+            "foot": "right"
+          }
+        ],
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "state": {
+          "sfx-footstep-wet-stone-01.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.3
+          },
+          "sfx-footstep-wet-stone-02.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-03.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.330023
+          },
+          "sfx-footstep-wet-stone-04.wav": {
+            "playing": false,
+            "ready": true,
+            "duration": 0.32
+          }
+        },
+        "rain": {
+          "backend": "WebAudio PCM",
+          "active": true,
+          "started": true,
+          "disposed": false,
+          "state": "running",
+          "time": 312.14585034013606,
+          "tracks": [
+            {
+              "name": "sfx-rain-light-ambience-loop.wav",
+              "duration": 12,
+              "loop": true,
+              "volume": 0.550000011920929
+            },
+            {
+              "name": "sfx-rain-on-umbrella-loop.wav",
+              "duration": 4,
+              "loop": true,
+              "volume": 0.23000000417232513
+            }
+          ]
+        },
+        "errors": []
+      },
+      "audioError": "",
+      "error": "",
+      "ready": true,
+      "visible": true,
+      "running": true,
+      "disposed": false,
+      "modelUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+      "streetUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+      "modelRequests": [
+        {
+          "id": "backlund-street",
+          "version": "4327384ec2b6cd4b",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb",
+          "byteLength": 61850244,
+          "md5": "5e77499375658949451fa45ab995e6cb",
+          "path": "http://usr/assets/backlund-street-4327384ec2b6cd4b.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 61850244,
+          "elapsedMs": 1247
+        },
+        {
+          "id": "audrey-walk-variants",
+          "version": "6153975afb69f4da",
+          "url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb",
+          "byteLength": 18073824,
+          "md5": "0cf9e7ed1ca910e16ef69d37cfee9f8a",
+          "path": "http://usr/assets/audrey-walk-variants-6153975afb69f4da.glb",
+          "state": "success",
+          "source": "cache",
+          "cacheStatus": "hit",
+          "bytes": 18073824,
+          "elapsedMs": 399
+        }
+      ],
+      "hud": {
+        "layout": {
+          "logo": {
+            "x": 16,
+            "y": 14,
+            "width": 120,
+            "height": 20.399442638179284
+          },
+          "fps": {
+            "right": 12,
+            "bottom": 12,
+            "width": 64,
+            "height": 16
+          }
+        },
+        "text": "60 FPS",
+        "updates": 617,
+        "touchBlockingElements": 0
+      },
+      "viewport": {
+        "rect": {
+          "top": 0,
+          "left": 0,
+          "width": 923,
+          "height": 412,
+          "right": 923,
+          "bottom": 412
+        },
+        "width": 923,
+        "height": 412,
+        "cameraAspect": 2.2402912621359223
+      },
+      "render": {
+        "calls": 85,
+        "triangles": 534989
+      }
+    }
+  },
+  "supplementalObservedAt": "2026-11-17T22:53:10+08:00"
+}

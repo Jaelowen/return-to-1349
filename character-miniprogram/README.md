@@ -21,7 +21,7 @@ npm run dev
 
 在微信开发者工具中导入本目录，`project.config.json` 已将小程序目录指向 `dist/`。首次需要先构建生成该目录。
 
-当前已配置用户提供的 AppID。默认模型地址已切换为腾讯云 COS，普通构建不需要运行 `model:serve`。微信后台须将 `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com` 加入 **request 合法域名**。配置、下载记录、缓存与跨网验收见 [COS 接入说明](COS_DEPLOYMENT.md)。仍可通过 `WALK_MODEL_URL` / `STREET_MODEL_URL` 显式覆盖两个地址；`roam:lan` 会构建为局域网地址，`model:serve` 保留给本机浏览器预览。保留了上游粒子与 GLTFLoader 示例。
+当前已配置用户提供的 AppID。默认模型地址为腾讯云 COS，首次下载校验后保存版本化本地文件，后续冷启动优先复用，普通构建不需要运行 `model:serve`。微信后台须将 `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com` 加入 **downloadFile 合法域名**。配置、下载记录、缓存与跨网验收见 [COS 接入说明](COS_DEPLOYMENT.md)。仍可通过 `WALK_MODEL_URL` / `STREET_MODEL_URL` 显式覆盖同版本资源的地址；`roam:lan` 会构建为局域网地址，`model:serve` 保留给本机浏览器预览。保留了上游粒子与 GLTFLoader 示例。
 
 ## 文档
 

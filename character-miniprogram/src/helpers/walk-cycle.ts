@@ -13,6 +13,7 @@ export class WalkCycle {
   private history: { clip: string; mixerTime: number; phase: number; completedCycles: number }[] = [];
   private transition?: { duration: number; elapsed: number; from: Record<string, number>; target: string };
   readonly period: number;
+  get gaitTime() { return this.completedCycles*this.period+this.elapsed; }
 
   constructor(private mixer: AnimationMixer, private actions: Record<string, AnimationAction>,
     private changed: (name: string) => void = () => {}) {

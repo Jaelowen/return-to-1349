@@ -13,7 +13,13 @@
     "open": "weapp-vite open",
     "g": "weapp-vite generate",
     "model:serve": "node scripts/serve-model.mjs",
-    "roam:lan": "node scripts/preview-lan.mjs"
+    "test:model-cache": "node scripts/test-model-cache.mjs",
+    "roam:lan": "node scripts/preview-lan.mjs",
+    "audio:prepare": "python3 scripts/prepare-night-audio.py",
+    "test:night": "node scripts/test-rainy-night.mjs",
+    "lights:build": "node scripts/build-residential-lights.mjs",
+    "test:lighting": "node scripts/test-lighting.mjs",
+    "test:rain-audio": "node scripts/test-rain-audio.mjs"
   },
   "devDependencies": {
     "@minisheep/mini-program-polyfill-core": "1.1.4",

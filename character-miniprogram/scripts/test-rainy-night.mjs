@@ -1,0 +1,54 @@
+import {mockAudio} from './mock-audio.mjs';
+import assert from 'node:assert/strict';
+import {readFileSync,writeFileSync,mkdirSync} from 'node:fs';
+import {build} from 'esbuild';
+import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
+import {AnimationMixer,Vector3} from 'three';
+const output=new URL('../.night-test.mjs',import.meta.url);
+await build({stdin:{contents:`export {RoamScene} from './src/helpers/roam-scene';export {RoamAudio} from './src/helpers/roam-audio';`,resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three','three/*'],outfile:output.pathname});
+const {RoamScene,RoamAudio}=await import(output.href+'?'+Date.now());
+const checks=[];const check=(name,ok)=>{assert.ok(ok,name);checks.push(name);console.log('PASS',name)};
+// Retain the actual skeleton/geometry/keyframes; only omit image materials for headless loading.
+const source=readFileSync(new URL('../../art-source/audrey-walk-variants/audrey-walk-variants.glb',import.meta.url));
+const jsonLength=source.readUInt32LE(12),gltf=JSON.parse(source.subarray(20,20+jsonLength));
+gltf.materials=gltf.materials.map(m=>({name:m.name,pbrMetallicRoughness:{}}));
+delete gltf.images;delete gltf.textures;
+let json=Buffer.from(JSON.stringify(gltf));json=Buffer.concat([json,Buffer.alloc((4-json.length%4)%4,32)]);
+const bin=source.subarray(20+jsonLength),bytes=Buffer.alloc(20+json.length+bin.length);
+source.copy(bytes,0,0,12);bytes.writeUInt32LE(bytes.length,8);bytes.writeUInt32LE(json.length,12);bytes.writeUInt32LE(0x4e4f534a,16);json.copy(bytes,20);bin.copy(bytes,20+json.length);
+const character=await new GLTFLoader().parseAsync(bytes.buffer.slice(bytes.byteOffset,bytes.byteOffset+bytes.byteLength),'');
+const mixer=new AnimationMixer(character.scene),shoe=character.scene.getObjectByName('base003_2'),p=shoe.geometry.attributes.position;
+const ids=[];for(let i=0;i<p.count;i++)if(p.getY(i)<.22)ids.push(i);
+const soles={};const v=new Vector3();
+for(const clip of character.animations.filter(c=>c.name.startsWith('Walk_'))){
+ mixer.stopAllAction();const a=mixer.clipAction(clip).play();soles[clip.name]=[];
+ for(const frame of [19,20,21,43,44,45]){a.time=frame/24;mixer.update(0);character.scene.updateMatrixWorld(true);shoe.skeleton.update();let l=100,r=100;
+  for(const i of ids){shoe.getVertexPosition(i,v);if(p.getX(i)>0)l=Math.min(l,v.y);else r=Math.min(r,v.y)}soles[clip.name].push({frame,left:l,right:r});}
+}
+check('All three real Walk clips share shoe contact frames 20/44 followed by a planted sole',Object.values(soles).every(s=>s[1].left<.002&&s[0].left>.007&&s[2].left<.001&&s[4].right<.002&&s[3].right>.007&&s[5].right<.001));
+mixer.stopAllAction();mixer.uncacheRoot(character.scene);
+const scene=new RoamScene();scene.addCharacter(character);const c=scene.controller;
+const events=[];scene.onFootstep=foot=>events.push({foot,speed:c.actualSpeed,phase:scene.cycle.gaitTime%2});
+c.input.move.y=1;for(let n=0;n<360;n++)scene.tick(1/60);
+check('Actual displacement and mixer generate alternating left/right contacts at landing phases',events.length===6&&events.every((e,i)=>e.foot===(i%2?'right':'left')&&Math.abs(e.phase-(i%2?44/24:20/24))<.018&&e.speed>.015));
+c.input.clear();let count=events.length;for(let n=0;n<120;n++)scene.tick(1/60);
+check('Release stops both animation contacts and movement',events.length===count&&!c.moving&&scene.cycle.report().active==='Idle');
+c.position.set(-2.9,.16,10);c.yaw=Math.PI/2;c.input.move.y=1;for(let n=0;n<180;n++)scene.tick(1/60);count=events.length;
+for(let n=0;n<180;n++)scene.tick(1/60);check('Fully blocked wall produces no in-place footstep',c.blocked&&!c.moving&&events.length===count);
+c.yaw=0;c.input.move.x=-Math.SQRT1_2;c.input.move.y=Math.SQRT1_2;for(let n=0;n<180;n++)scene.tick(1/60);
+check('Sliding along wall advances actual gait and steps',c.moving&&events.length>count);
+c.input.clear();scene.tick(.016);const positions=scene.night.drops,copy=positions.slice();c.yaw+=1.3;scene.tick(0);
+check('Camera orbit leaves world rain positions unchanged',positions===scene.night.drops&&positions.every((v,i)=>v===copy[i]));
+for(let n=0;n<300;n++)scene.tick(1/60);
+check('Rain recycles the same buffer; all values remain finite',positions===scene.night.drops&&positions.every(Number.isFinite)&&scene.report().atmosphere.recycled>1350);
+const {native:contexts,web}=mockAudio();
+const audio=new RoamAudio();audio.resume();audio.resume();for(let i=0;i<6;i++)audio.step(i%2?'right':'left');
+check('Repeated resume creates only one pair of rain loops; samples rotate 1–4',contexts.length===4&&audio.report().loopStarts===1&&audio.report().history.map(x=>x.sample).join(',')==='1,2,3,4,1,2');
+audio.pause();audio.step();check('Background pauses rain and all footsteps',web[0].state==='suspended'&&contexts.every(a=>a.paused)&&audio.report().stepPlays===6);
+audio.resume();audio.resume();check('Foreground reuses original contexts',contexts.length===4&&audio.report().loopStarts===2);
+audio.dispose();audio.resume();audio.step();check('Unload destroys all contexts and cannot restart them',web[0].state==='closed'&&contexts.every(a=>a.destroyed)&&audio.report().contexts===0);
+check('Material height fog does not add global distance fog or planar fog geometry',scene.scene.fog===null&&!scene.scene.getObjectByName('Street anchored drifting haze'));
+scene.dispose();
+const report={testedAt:new Date().toISOString(),kind:'Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator',checks,soles,events};
+writeFileSync(new URL('../validation/rainy-night-logic.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
+const {unlinkSync}=await import('node:fs');unlinkSync(output);

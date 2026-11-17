@@ -2,7 +2,7 @@
 
 ## 当前配置
 
-`vite.config.ts` 中两个构建常量的默认值已改为用户提供的 COS 地址：
+`vite.config.ts` 保留两个构建常量的 COS 默认地址；`src/assets/model-assets.ts` 统一配置资源标识、当前版本、URL、字节数与 MD5：
 
 - 奥黛丽：<https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb>
 - 贝克兰德：<https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb>
@@ -15,27 +15,38 @@
 
 首页 `pages/index/index` 创建 `WalkPreview`，在 `src/helpers/walk-preview.ts` 中依次执行：
 
-1. `wx.request({ url, responseType: 'arraybuffer', timeout: 90000 })` 获取街景。
-2. 检查 HTTP 200 和 ArrayBuffer 后，由原有 `GLTFLoader.parseAsync` 解析并加入 RoamScene。
-3. 用相同流程获取角色，建立 AnimationMixer、200 根骨骼和既有动作，再启动渲染。
+1. 街景、角色依次调用同一个 `loadGLB(asset)`，经 `ModelFileCache.load(asset)` 获取 ArrayBuffer。
+2. 优先 `FileSystemManager.readFile` 当前版本路径，检查字节数、GLB v2 文件头和文件 MD5；命中后直接交给既有 `GLTFLoader.parseAsync`，不发 GLB 网络请求。开发者工具跨 JS 上下文返回的 ArrayBuffer 会转成当前上下文的缓冲，避免 Three.js 的 `instanceof` 判断失败。
+3. 缺失、不可读或校验失败时，以 `wx.downloadFile({url, timeout:90000})` 下载临时文件。仅接受 HTTP 200，读回并进行同样完整性校验。
+4. 将验证过的临时文件复制到正式路径旁的 `.part`，再次检查大小和 MD5，再 `rename` 为正式文件；未完成的 `.part` 不参与命中。写入失败时仍把已下载、已校验的 ArrayBuffer 交给原解析流程，本次继续加载。下载或校验失败沿用页面原有失败提示，下次重新打开/编译可重试。
+5. 街景加入 RoamScene，角色建立 AnimationMixer、200 根骨骼和既有动作，再启动渲染。
 
-未新增下载 API、签名服务或缓存层。当前没有模型文件的 `saveFile` / 文件系统持久缓存，也未开启 Three.js 文件缓存；每次新建 WalkPreview 都会重新发出两次请求。页面隐藏保留当前实例、暂停动画；重新显示时恢复运行，不重新下载。卸载时中止请求并释放资源。
+正式路径以 `wx.env.USER_DATA_PATH` 为根：
 
-`getCurrentPages()[0].preview.report()` 现包含 `modelRequests`：URL、请求状态、HTTP 状态码、字节数和耗时。控制台同步输出 `[Backlund model request]` 的开始与成功记录。该记录保留于当前页面内存，不保存模型字节。
+```text
+assets/backlund-street-4327384ec2b6cd4b.glb
+assets/audrey-walk-variants-6153975afb69f4da.glb
+```
+
+版本取当前交付文件 SHA-256 前 16 位。替换 GLB 时同步更新资源配置中的 `version`、`byteLength`、`md5` 与 URL（若更换），不能仅覆盖 COS 同名文件。URL 覆盖用于同一版本资源的 COS/局域网切换；缓存命中时不会为了 URL 改变而请求网络。GLB 仍不打入代码包。旧版本文件不会作为新版本命中；当前不自动删除旧版本缓存。
+
+页面隐藏保留场景并暂停动画；卸载中止 DownloadTask、阻止后续解析并释放场景。下载临时文件在取出字节及缓存处理后清理，正式缓存保留供冷启动复用。
+
+`getCurrentPages()[0].preview.report().modelRequests` 记录每次模型加载：`source=cache/download`、`cacheStatus=hit/saved/write-failed`、正式路径、版本、字节数和耗时；下载分支另有 HTTP 状态，失败时包含原因。控制台输出 `[Backlund model download]` 和 `[Backlund model load]`。这些诊断仅保留于页面内存，模型文件保存于用户文件目录。
 
 ## 微信合法域名
 
-当前使用 **wx.request**。微信公众平台「开发管理 → 开发设置 → 服务器域名」应配置 **request 合法域名**：
+当前首页 GLB 使用 **wx.downloadFile**。微信公众平台「开发管理 → 开发设置 → 服务器域名」应将下列域名加入 **downloadFile 合法域名**：
 
 ```text
 https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com
 ```
 
-填写桶的 HTTPS 域名，不带两个 GLB 的文件路径。当前首页不使用 wx.downloadFile，因此只配置 downloadFile 合法域名不能满足现有加载入口。浏览器 CORS 也不能代替微信 request 域名配置。
+填写桶的 HTTPS 域名，不带两个 GLB 的文件路径。此前为 `wx.request` 配置的 request 合法域名不能替代 downloadFile 配置；其他功能若仍需要 request 可保留其配置。浏览器 CORS 不能代替微信服务器域名配置。
 
 本次未修改微信后台，也未更改开发者工具既有域名/TLS 校验设置。模拟器仍有原有的未校验域名提示；不能仅凭模拟器成功断言后台配置正确。
 
-## 2026-11-17 实际验证
+## 2026-11-17 COS 接入历史验证（加入持久缓存前）
 
 | 验证项 | 结果 | 证据 |
 | --- | --- | --- |
@@ -64,3 +75,13 @@ Range 响应的文件声明大小：奥黛丽 18,073,824 字节，街景 61,850,
 跨网验收应在手机关闭 Wi-Fi、使用 4G/5G 时扫码，从冷启动等待两个模型加载，确认街景、角色和行走动画均正常。若加载失败，先根据 modelRequests 和控制台判断域名错误、HTTP 403/404、超时或 GLB 解析错误，再定位权限、路径或网络。
 
 本次用户已确认验收成功。后续更换模型 URL、对象权限、微信合法域名或网络条件后，应重新完成该项检查；手机性能仍需另行采集。
+
+## 本地缓存验收方法
+
+逻辑回归：`npm run test:model-cache`，覆盖两资源首次保存/新实例零下载、文件不可读/截断/同长损坏、非 200/下载失败、目录已存在、写入失败/中间文件损坏、版本隔离及卸载中止；同时核对资源配置与实际交付 GLB 的大小、MD5、版本。
+
+真实验收先只移除上述两个正式缓存，编译后确认两个记录均为 `source=download, cacheStatus=saved, statusCode=200`，且画面有街景和奥黛丽。保留文件，关闭项目窗口并重新打开，使小程序运行时重新创建；确认两条记录均为 `source=cache, cacheStatus=hit`，画面正常且新窗口 network 没有 GLB 下载。截图、运行时和网络证据见 `validation/model-cache-*`。真机需另外重复本流程，并确认后台已配置 downloadFile 合法域名。
+
+本次 Mac 模拟器已通过：首次两份 GLB 均 HTTP 200 并保存（61,850,244 / 18,073,824 字节）；关闭项目并确认运行时消失后重新打开，两份文件都命中，200 根骨骼、街景/角色加载成功、`ready=true`、无错误，两阶段截图均已查看。另以临时计数器阻断 GLB 的 downloadFile/request 调用，再 `wx.reLaunch` 创建真实页面，仍正常加载，两个 API 的 GLB 调用数均为 0，随后已恢复原生 API。
+
+当前官方 `get_simulator_network` 在首次成功的原生 downloadFile 阶段也返回空，因此不单独用空 network 作为零下载证明。证据结合运行时的加载来源、冷启动控制台和独立 API 计数/阻断验收：[运行报告](validation/model-cache-runtime.json)、[网络与取证限制](validation/model-cache-network.json)、[逻辑回归](validation/model-cache-logic.json)、[首次画面](validation/model-cache-first.jpg)、[冷启动画面](validation/model-cache-cold.jpg)。此次没有进行手机缓存冷启动验收，也未修改微信后台域名。

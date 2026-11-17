@@ -4,7 +4,7 @@ import { RoamWorld } from './roam-world';
 
 export const ROAM_SETTINGS = {
   speed: 1.25, turnSpeed: 10, distance: 4.2, targetHeight: 1.45,
-  minPitch: -8 * Math.PI / 180, maxPitch: 65 * Math.PI / 180,
+  minPitch: -65 * Math.PI / 180, maxPitch: 65 * Math.PI / 180,
   lookSensitivity: 2.8, radius: .27,
 };
 export class RoamController {

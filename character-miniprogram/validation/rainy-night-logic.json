@@ -1,0 +1,158 @@
+{
+  "testedAt": "2026-11-17T15:11:15.560Z",
+  "kind": "Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator",
+  "checks": [
+    "All three real Walk clips share shoe contact frames 20/44 followed by a planted sole",
+    "Actual displacement and mixer generate alternating left/right contacts at landing phases",
+    "Release stops both animation contacts and movement",
+    "Fully blocked wall produces no in-place footstep",
+    "Sliding along wall advances actual gait and steps",
+    "Camera orbit leaves world rain positions unchanged",
+    "Rain recycles the same buffer; all values remain finite",
+    "Repeated resume creates only one pair of rain loops; samples rotate 1–4",
+    "Background pauses rain and all footsteps",
+    "Foreground reuses original contexts",
+    "Unload destroys all contexts and cannot restart them",
+    "Material height fog does not add global distance fog or planar fog geometry"
+  ],
+  "soles": {
+    "Walk_Lift": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ],
+    "Walk_Outward": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ],
+    "Walk_Swing": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ]
+  },
+  "events": [
+    {
+      "foot": "left",
+      "speed": 1.2500000000000355,
+      "phase": 0.8333333333333343
+    },
+    {
+      "foot": "right",
+      "speed": 1.2500000000000355,
+      "phase": 1.8333333333333317
+    },
+    {
+      "foot": "left",
+      "speed": 1.2500000000000355,
+      "phase": 0.8333333333333344
+    },
+    {
+      "foot": "right",
+      "speed": 1.2500000000000355,
+      "phase": 1.8333333333333317
+    },
+    {
+      "foot": "left",
+      "speed": 1.2499999999999822,
+      "phase": 0.833333333333333
+    },
+    {
+      "foot": "right",
+      "speed": 1.2499999999999822,
+      "phase": 1.8333333333333162
+    },
+    {
+      "foot": "left",
+      "speed": 0.8838834764832271,
+      "phase": 0.8367430244042227
+    },
+    {
+      "foot": "right",
+      "speed": 0.8838834764831738,
+      "phase": 1.8384776310851993
+    }
+  ]
+}

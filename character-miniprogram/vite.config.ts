@@ -3,6 +3,7 @@ import threePlatformAdapter from '@minisheep/three-platform-adapter/plugin';
 import glsl from 'vite-plugin-glsl';
 import { visualizer } from 'rollup-plugin-visualizer';
 import * as path from "node:path";
+import { readFileSync, readdirSync } from 'node:fs';
 import createMpChunkSplitterPlugin from "@minisheep/vite-plugin-mp-chunk-splitter";
 
 export default defineConfig({
@@ -54,6 +55,19 @@ export default defineConfig({
     }
   },
   plugins: [
+    {
+      name: 'pack-night-audio',
+      buildStart() {
+        for (const file of readdirSync(path.resolve(__dirname,'src/static/audio')).filter(f=>f.endsWith('.wav')))
+          this.addWatchFile(path.resolve(__dirname,'src/static/audio',file));
+      },
+      generateBundle() {
+        // weapp-vite copies images automatically, but audio needs explicit assets.
+        // Native miniprogram audio reads packaged resources directly.
+        for (const file of readdirSync(path.resolve(__dirname,'src/static/audio')).filter(f=>f.endsWith('.wav')))
+          this.emitFile({type:'asset',fileName:`static/audio/${file}`,source:readFileSync(path.resolve(__dirname,'src/static/audio',file))});
+      },
+    },
     glsl(),
     // @ts-ignore
     visualizer({

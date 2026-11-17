@@ -1,0 +1,18 @@
+{
+  "testedAt": "2026-11-17T14:46:05.745Z",
+  "checks": [
+    "Only two sources start",
+    "A hundred periods do not reopen or restart a source",
+    "Background suspends the mixer",
+    "Foreground resumes without recreating sources",
+    "Gains remain independent",
+    "PCM has no silent 20ms block, including wrap",
+    "PCM has no silent 20ms block, including wrap",
+    "Unload closes the mixer",
+    "Disposed audio cannot restart"
+  ],
+  "minRms": [
+    0.03027695799356112,
+    0.00449726881126709
+  ]
+}

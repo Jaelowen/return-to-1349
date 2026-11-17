@@ -1,0 +1,21 @@
+{
+  "source": "art-source/Backlund/sky/overcast_soil_puresky.jpg",
+  "sourceSize": [
+    8192,
+    4096
+  ],
+  "sourceSHA256": "3d0363f3f1784fa9739f3f253f8e8f75871d9d6d663a9291bb2f8d012a041e9b",
+  "runtime": "character-miniprogram/src/static/sky/backlund-overcast-night.jpg",
+  "runtimeSize": [
+    2048,
+    1024
+  ],
+  "runtimeBytes": 38236,
+  "runtimeSHA256": "b5ca573ee32b41c9c27328c5476883dc7eee8cebe7d348442bd5684489461f47",
+  "wrapMeanAbsoluteRGBError": 0.13248697916666666,
+  "zenithRGBRange": [
+    1.0,
+    1.0,
+    1.0
+  ]
+}
