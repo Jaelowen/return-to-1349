@@ -12,7 +12,8 @@
     "build": "weapp-vite build",
     "open": "weapp-vite open",
     "g": "weapp-vite generate",
-    "model:serve": "node scripts/serve-model.mjs"
+    "model:serve": "node scripts/serve-model.mjs",
+    "roam:lan": "node scripts/preview-lan.mjs"
   },
   "devDependencies": {
     "@minisheep/mini-program-polyfill-core": "1.1.4",

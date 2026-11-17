@@ -1,6 +1,6 @@
 # 微信小程序 Three.js 角色验证项目
 
-基于微羊 Three.js Platform Adapter 的 `weapp-vite` 模板。当前默认页为原生横屏奥黛丽预览，加载带 200 根骨骼的 GLB，并自动循环播放 `Walk`。模型、动画来源、运行步骤及验证边界见 [行走验证说明](WALK_PREVIEW.md)。
+基于微羊 Three.js Platform Adapter 的 `weapp-vite` 模板。当前默认页为原生横屏第三人称街景漫游，加载贝克兰德街景与带 200 根骨骼的奥黛丽。左摇杆移动、右侧拖动镜头，接入主要沿线碰撞与滑动，按实际位移切换 Idle / 三段行走。模型、动画来源、运行步骤及验证边界见 [行走验证说明](WALK_PREVIEW.md)。
 
 ## 使用
 
@@ -23,7 +23,7 @@ npm run build
 npm run open
 ```
 
-当前已配置用户提供的 AppID。`model:serve` 必须保持运行，它只监听本机并提供 `assets/audrey-walk.glb`；真机需要配置自己的 HTTPS 模型资源地址。保留了上游粒子与 GLTFLoader 示例。
+当前已配置用户提供的 AppID。`model:serve` 必须保持运行，它默认只监听本机，提供街景与角色 GLB 及白名单预览页面；同网手机开发联调可用 `npm run roam:lan` 自动编译电脑网卡资源地址；正式资源需同时配置 `WALK_MODEL_URL` 和 `STREET_MODEL_URL` 两个 HTTPS 地址。保留了上游粒子与 GLTFLoader 示例。
 
 ## 文档
 
@@ -37,4 +37,4 @@ npm run open
 
 ## 当前验证状态
 
-行走页构建通过，测试 GLB 验收为 0 错误、0 警告，2 秒循环首尾变形误差为 0。用户已反馈模拟器测试通过；本轮自动日志接口超时，未独立保存两轮播放的定量证据。真机加载和性能未验证，详见 [完整记录](WALK_PREVIEW.md)。
+街景漫游生产构建、8 组输入/碰撞逻辑检查和真实 GLB 的浏览器完整路线检查通过。微信模拟器已实际加载角色与街景，并检查摇杆、提示和帧率；详细边界和报告见 [漫游说明](WALK_PREVIEW.md)。用户已确认局域网验证成功；真机双指操作、南巷到 22 号路线各项操作与设备性能数据尚未单独反馈。

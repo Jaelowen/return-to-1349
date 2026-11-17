@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><link rel="icon" href="data:,"><title>贝克兰德 · 第三人称漫游</title>
+<style>*{box-sizing:border-box}body{margin:0;overflow:hidden;background:#52626d;color:#f5ebd6;font:13px system-ui}canvas{display:block;touch-action:none}header,footer,#stick,#hint{position:fixed;pointer-events:none;text-shadow:0 1px 4px #102027}header{top:16px;left:24px}h1{font:20px Georgia;margin:0 0 5px}footer{bottom:12px;left:24px;right:24px;display:flex;justify-content:space-between;font-size:11px}#stick{display:none;width:104px;height:104px;margin:-52px 0 0 -52px;border:1px solid #eadcba88;border-radius:50%;background:#12272b55}#knob{position:absolute;left:32px;top:32px;width:40px;height:40px;border:1px solid #f1e1b9bb;border-radius:50%;background:#e5d5b477}#hint{right:32px;bottom:78px;opacity:.65}</style>
+<header><h1>贝克兰德 · 雨中漫步</h1><span id="stage">正在加载街景与奥黛丽…</span></header><div id="stick"><div id="knob"></div></div><div id="hint">右侧拖动 · 环绕视角</div><footer><span>左侧摇杆移动 · 右侧拖动视角</span><span id="stats"></span></footer>
+<script type="importmap">{"imports":{"three":"/three/build/three.module.js","three/addons/":"/three/examples/jsm/"}}</script>
+<script type="module">
+import {WebGLRenderer,SRGBColorSpace,ACESFilmicToneMapping} from '/roam/modules/three-setup.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoamScene} from '/roam/modules/roam-scene.js';
+const runtime=new RoamScene(),renderer=new WebGLRenderer({antialias:true,preserveDrawingBuffer:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,1.5));renderer.outputColorSpace=SRGBColorSpace;renderer.toneMapping=ACESFilmicToneMapping;renderer.toneMappingExposure=1.15;document.body.append(renderer.domElement);
+const fingers=new Map();let ready=false,last=performance.now(),frames=0,statTime=last,paused=false;
+function resize(){renderer.setSize(innerWidth,innerHeight);runtime.resize(innerWidth,innerHeight);fingers.clear();drawStick()}
+function drawStick(){const s=runtime.controller.input.stick;Object.assign(document.querySelector('#stick').style,{left:s.x+'px',top:s.y+'px'});document.querySelector('#knob').style.transform=`translate(${s.dx}px,${s.dy}px)`}
+function pointer(type,e){e.preventDefault();const t={identifier:e.pointerId,clientX:e.clientX,clientY:e.clientY};if(type==='touchend'||type==='touchcancel')fingers.delete(e.pointerId);else fingers.set(e.pointerId,t);if(ready)runtime.controller.input.handle({type,touches:[...fingers.values()],changedTouches:[t]});drawStick()}
+for(const [name,type] of [['pointerdown','touchstart'],['pointermove','touchmove'],['pointerup','touchend'],['pointercancel','touchcancel']])renderer.domElement.addEventListener(name,e=>{if(name==='pointerdown')renderer.domElement.setPointerCapture(e.pointerId);if(name!=='pointermove'||fingers.has(e.pointerId))pointer(type,e)});
+renderer.domElement.addEventListener('lostpointercapture',e=>{if(fingers.has(e.pointerId))pointer('touchcancel',e)});
+document.addEventListener('visibilitychange',()=>{paused=document.hidden;runtime.controller.input.clear();fingers.clear();drawStick();last=performance.now()});addEventListener('resize',resize);resize();
+window.roam={runtime,renderer,report:()=>({...runtime.report(),ready,error:window.roamError||'',render:{calls:renderer.info.render.calls,triangles:renderer.info.render.triangles}}),setPaused:value=>{paused=value;last=performance.now()}};
+try{const loader=new GLTFLoader();runtime.addStreet(await loader.loadAsync('/backlund-street.glb'));runtime.addCharacter(await loader.loadAsync('/audrey-walk-variants.glb'));ready=true;document.querySelector('#stage').textContent='南巷 → 街角 → 22 号'}catch(error){window.roamError=String(error);document.querySelector('#stage').textContent=String(error);console.error(error)}
+function tick(now){requestAnimationFrame(tick);const dt=(now-last)/1000;last=now;if(ready&&!paused)runtime.tick(dt);runtime.render(renderer);frames++;if(now-statTime>500){const r=runtime.report();document.querySelector('#stats').textContent=`${r.moving?'行走':'站立'} ${r.blocked?'· 碰撞':''} · ${Math.round(frames*1000/(now-statTime))} FPS`;frames=0;statTime=now}}requestAnimationFrame(tick);
+</script></html>

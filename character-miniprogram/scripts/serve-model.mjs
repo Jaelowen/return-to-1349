@@ -13,6 +13,7 @@ const files = new Map([
   ['/audrey-umbrella.glb', resolve(root, '../art-source/audrey-umbrella/audrey-umbrella.glb')],
   ['/audrey-walk-variants.glb', resolve(root, '../art-source/audrey-walk-variants/audrey-walk-variants.glb')],
   ['/review', resolve(root, 'scripts/umbrella-review.html')],
+  ['/roam', resolve(root, 'scripts/roam-review.html')],
   ['/backlund', resolve(root, '../art-source/Backlund/scripts/backlund-preview.html')],
   ['/backlund-street.glb', resolve(root, '../art-source/Backlund/backlund-street.glb')],
   ['/backlund-cameras.json', resolve(root, '../art-source/Backlund/validation/camera-route.json')],
@@ -24,6 +25,19 @@ const server = createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400); res.end(); return; }
+  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'three-setup', 'walk-cycle'];
+  const moduleName = pathname.match(/^\/roam\/modules\/([a-z-]+)\.js$/)?.[1];
+  if (moduleName && roamModules.includes(moduleName)) {
+    const source = readFileSync(resolve(root, `src/helpers/${moduleName}.ts`), 'utf8');
+    let js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2015, module: ts.ModuleKind.ES2020 } }).outputText;
+    js = js.replace(/(['"])\.\.\/assets\/backlund-collision\.json\1/g, "'/roam/collision.js'")
+      .replace(/from (['"])(\.\/[a-z-]+)\1/g, 'from $1$2.js$1');
+    res.writeHead(200, { 'Content-Type': 'application/javascript' }); res.end(req.method === 'HEAD' ? undefined : js); return;
+  }
+  if (pathname === '/roam/collision.js') {
+    const json = readFileSync(resolve(root, 'src/assets/backlund-collision.json'), 'utf8');
+    res.writeHead(200, { 'Content-Type': 'application/javascript' }); res.end(req.method === 'HEAD' ? undefined : `export default ${json}`); return;
+  }
   if (pathname === '/walk-cycle.js') {
     const source = readFileSync(resolve(root, 'src/helpers/walk-cycle.ts'), 'utf8');
     const js = ts.transpileModule(source, { compilerOptions: { target: ts.ScriptTarget.ES2015, module: ts.ModuleKind.ES2020 } }).outputText;
@@ -43,4 +57,4 @@ const server = createServer((req, res) => {
   } catch { res.writeHead(404); res.end('Not found'); }
 });
 server.on('error', error => { console.error(error); process.exitCode = 1; });
-server.listen(Number(values.port), values.host, () => console.log(`Audrey review: http://${values.host}:${values.port}/review`));
+server.listen(Number(values.port), values.host, () => console.log(`Roam: http://${values.host}:${values.port}/roam · Audrey review: http://${values.host}:${values.port}/review`));

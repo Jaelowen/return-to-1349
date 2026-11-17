@@ -1,0 +1,48 @@
+{
+  "observedAt": "2026-11-17T11:07:10+08:00",
+  "kind": "Native WeChat developer tools rendering observation via Computer Use; no physical phone test",
+  "developerTools": "2.02.2609240 Stable",
+  "baseLibrary": "2.32.3",
+  "page": "pages/index/index",
+  "build": "npm run build and LAN build completed successfully",
+  "modelBase": "http://183.173.134.55:8767",
+  "observed": {
+    "streetAndCharacterLoaded": true,
+    "spawn": [
+      -2.9,
+      0.16,
+      14
+    ],
+    "initialCameraBehindCharacter": true,
+    "joystickVisible": true,
+    "headerAndStatusVisible": true,
+    "displayedFps": [
+      58,
+      60
+    ],
+    "debuggerErrors": 0,
+    "debuggerWarnings": 1,
+    "warning": "Existing developer-domain/TLS/HTTPS validation configuration; not changed"
+  },
+  "limits": [
+    "Computer Use coordinate drag returned noWindowsAvailable; no independent native touch gesture result is claimed.",
+    "Two-finger sequencing and route animation were tested with synthetic identifiers using the shared production runtime in the browser.",
+    "User reported LAN validation success; device details, physical gesture checks and performance measurements were not specified."
+  ],
+  "phoneValidation": {
+    "status": "user_reported_lan_success",
+    "reportedAt": "2026-11-17T12:01:58+08:00",
+    "device": null,
+    "userStatement": "局域网 验证成功",
+    "results": [
+      {
+        "scope": "LAN validation",
+        "result": "User reported success"
+      }
+    ],
+    "remainingUnspecified": [
+      "Detailed two-finger control and corner-collision acceptance",
+      "Device model, measured frame rate, memory and temperature"
+    ]
+  }
+}

@@ -1,0 +1,41 @@
+{
+  "testedAt": "2026-11-17T03:02:00.117Z",
+  "sourceHash": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+  "solids": 68,
+  "floorTriangles": 1542,
+  "results": [
+    {
+      "name": "Independent fingers, camera-relative steering every frame, persistent camera angle",
+      "passed": true
+    },
+    {
+      "name": "Crossing screen halves and either touch cancellation order",
+      "passed": true
+    },
+    {
+      "name": "Pitch clamps, full orbit and stationary character heading",
+      "passed": true
+    },
+    {
+      "name": "Head-on stop and no tunnelling through shop on large displacement",
+      "passed": true
+    },
+    {
+      "name": "Diagonal wall sliding and recovery around chamfered corner",
+      "passed": true
+    },
+    {
+      "name": "South alley → shop corner → No.22, no proxy penetration, kerbs and entrance steps",
+      "passed": true
+    },
+    {
+      "name": "Street props stop character; camera retracts and restores without yaw reset",
+      "passed": true
+    },
+    {
+      "name": "Frame-time independence and long-frame clamp",
+      "passed": true
+    }
+  ],
+  "phoneValidation": "Pending user acceptance; no phone test performed by agent"
+}

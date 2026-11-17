@@ -1,14 +1,9 @@
 <view class="preview">
-  <view class="heading"><text class="title">奥黛丽 · 雨中撑伞</text><text class="subtitle">{{stage}}</text></view>
-  <view class="controls">
-    <button size="mini" bindtap="playIdle">站立撑伞</button><button size="mini" bindtap="playWalk">持伞行走</button>
-    <button size="mini" bindtap="viewFront">正面</button><button size="mini" bindtap="viewSide">侧面</button><button size="mini" bindtap="viewThreeQuarter">四分之三</button>
-  </view>
   <canvas id="audrey-canvas" type="webgl2" class="canvas" disable-scroll
-    bindtouchstart="forwardCanvasEvent" bindtouchmove="forwardCanvasEvent"
-    bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" bindtap="forwardCanvasEvent" />
-  <view class="status">
-    <text>{{detail}}</text>
-    <text>{{activeClip}} {{duration}} s · 已完成 {{loops}} 个步态周期 · {{fps}} FPS · {{bones}} 根骨骼</text>
-  </view>
+    bindtouchstart="forwardCanvasEvent" catchtouchmove="forwardCanvasEvent"
+    bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" />
+  <view class="heading"><view class="title">贝克兰德 · 雨中漫步</view><view class="subtitle">{{stage}}</view></view>
+  <view class="loading" wx:if="{{loading}}">{{detail}}</view>
+  <view class="look-hint">右侧拖动 · 环绕视角</view>
+  <view class="status"><view>{{detail}}</view><view>{{motion}} {{blocked}} · {{fps}} FPS · {{position}}</view></view>
 </view>

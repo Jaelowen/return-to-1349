@@ -1,75 +1,97 @@
-> **三段持伞行走更新（2026-11-16）**：当前默认 GLB 为 `art-source/audrey-walk-variants/audrey-walk-variants.glb`，行走按 Swing → Lift → Outward 每完整周期轮换，停止回原 Idle，再起步从 Swing 开始。第一段后摆伸肘，第二段已按反馈放慢并贴身前摆。当前制作、运行和最终报告见 [三段行走说明](../art-source/audrey-walk-variants/README.md)。以下保留前阶段记录。
+# 奥黛丽 · 第三人称街景漫游
 
-> **2026-11-16 持伞版更新**：默认预览现在加载 `../art-source/audrey-umbrella/audrey-umbrella.glb`，提供 `Idle` / `Walk` 两段动作及 0.4 秒双向混合按钮；原 `assets/audrey-walk.blend` / `.glb` 保留。运行 `npm run model:serve` 后，可在微信开发者工具查看当前默认页，或打开 `http://127.0.0.1:8766/review` 使用相同 Three.js r172 检查。制作命令、验收报告和最新边界见 [持伞资产说明](../art-source/audrey-umbrella/README.md)。以下是原始 Walk 阶段的历史验证记录。
+默认入口仍为 `pages/index/index`，原生横屏小程序 WebGL2 Canvas。奥黛丽从贝克兰德南巷出生，左侧摇杆移动，右侧拖动环绕镜头。角色走动与转身时，镜头只跟随位置，保留玩家选定的水平角与俯仰角。
 
-# 奥黛丽原地行走最小验证页
+## 本机运行
 
-默认入口 `pages/index/index`，原生微信小程序 WXML + WebGL2 Canvas；固定横屏、四分之三视角，角色居中，只有简单地面和基础灯光。模型载入后自动用 `AnimationMixer` / `LoopRepeat` 播放 `Walk`。
-
-## 运行
-
-在 `character-miniprogram/` 下执行：
+在 `character-miniprogram/` 中，分别在两个终端运行：
 
 ```bash
-# 终端一：只提供测试 GLB，保持运行
 npm run model:serve
 ```
 
 ```bash
-# 终端二：生成小程序
 npm run build
-# 开发时可改用 npm run dev 持续监听
+# 或 npm run dev 持续监听
+npm run open
 ```
 
-在微信开发者工具中导入 **character-miniprogram 根目录**，配置文件的 `miniprogramRoot` 已是 `dist/`。默认打开行走验证页。也可用 `npm run open`；该旧 CLI 命令需要开发者工具已开启服务端口，本次最初调用因服务端口关闭而失败。
+开发者工具导入本目录；`project.config.json` 指向 `dist/`。已打开项目可直接重新编译。模型服务默认只监听 `127.0.0.1:8766`，须保持运行。
 
-GLB 位于 `assets/audrey-walk.glb`，从 `http://127.0.0.1:8766/audrey-walk.glb` 加载，不打进小程序代码包。资源服务器只允许读取这一个文件。沿用模板已有的开发域名校验配置；本机 HTTP 地址仅适用于开发验证。
+- 小程序：首页即为可操控漫游。
+- 浏览器共用运行逻辑检查：<http://127.0.0.1:8766/roam>。
+- 原动作资产验收：<http://127.0.0.1:8766/review>。
+- 原街景六机位验收：<http://127.0.0.1:8766/backlund>。
 
-## 模型与动作来源
+## 操作与参数
 
-- 角色：复用项目最终验收资产 `../art-source/audrey-hall.glb`，原文件未改动。原始模型 SHA-256：`e499fc8a843201e000581ae7b1c5c96f07084884551fe548c2ba394bd344e6c8`。模型及贴图来源、许可与署名见 [art-source/SOURCES.md](../art-source/SOURCES.md)。
-- 原 GLB 有 200 根骨骼、完整 JOINTS/WEIGHTS，动画数为 0；本地及建模服务器没有可复用行走动作。
-- 动作：本次在 Blender 4.5.16 LTS 中基于同一骨架新建 `Walk`，24 FPS、帧 0–48、时长 2 秒；双腿交替、手臂反向摆动、上身轻微转动、36 根裙摆骨骼小幅摆动。没有水平根运动，仅修正竖直位置使最低鞋底保持接地。这是验证用程序化步态，不是动作捕捉或正式角色动画。
-- 测试 GLB：17,437,144 字节；200 骨骼、17 材质、9 张内嵌图片，动画 `Walk`，600 个导出通道（含 Blender 烘焙的常量通道）。SHA-256：`1bbb5dfa7277138ecc14cd14625cda45510dc50d929c48157e3dfe4a2347e414`。
-- 可编辑源：`assets/audrey-walk.blend`；可复现脚本：`scripts/build_walk.py`。脚本检查输入哈希，导出后重新导入 GLB 验证蒙皮及接缝。
+左侧 45% 区域按下后出现浮动摇杆，半径 52 px，死区 12%，按推杆幅度改变速度。每帧用镜头当前水平角将摇杆方向投影到地面；上下左右和斜向均可移动。左右触点按 identifier 独立追踪，跨过屏幕中线不会换手；抬指、取消、隐藏页面与尺寸改变会正确清除对应输入。
 
-Blender 运行示例（替换为本机/服务器实际路径）：
+右侧拖动水平环绕 360°，俯仰限于 **-8°～65°**，默认 18°，松手后不复位。镜头正常距离 4.2 m、目标高度 1.45 m；遇障碍立即缩短距离，离开后平滑恢复。过近时淡化角色以减轻遮挡。速度 1.25 m/s、转向平滑系数 10；参数集中于 `src/helpers/roam-controller.ts` 的 `ROAM_SETTINGS`。
+
+角色按碰撞后实际水平位移平滑转向并决定动画：移动时沿用 `Walk_Swing → Walk_Lift → Walk_Outward`，每完整 2 秒步态换段；停下或完全被墙挡住时混合回 `Idle`。贴墙滑动时继续行走。行走动画时间随实际速度缩放；不会通过修改持伞挂点制造动作。
+
+## 资产与碰撞
+
+- 角色：`../art-source/audrey-walk-variants/audrey-walk-variants.glb`，18,073,824 字节；200 根骨骼、4 个 clip。模型默认正前方 +Z，保留米制比例与水平原点，仅将 Idle 鞋底对齐地面。
+- 街景：`../art-source/Backlund/backlund-street.glb`，61,850,244 字节；静态街景不含角色、灯光、相机或动画。原 GLB / Blender 文件均未修改。
+- 出生点：Three.js `(-2.9, 0.16, 14)`，朝北（-Z）；开场镜头在角色背后。
+- 碰撞：`src/assets/backlund-collision.json`，68 个凸多边形实体，包括店铺斜角、22 号两翼和退入门、排屋及围栏、5 根路灯、3 个木桶与街道端部。代理按制作脚本和布局设置；属于主要沿线的简化碰撞，不逐面覆盖所有装饰、屋顶、教堂或伞面。
+- 地面：实际最终街景 GLB 中道路、路缘、人行道与基金会低台阶的 1,542 个朝上水平三角面，空间网格查询；允许单步上升不超过 0.24 m，缺少地面时阻止越界。
+- 角色半径 0.27 m。水平位移在落位前连续扫掠，最早接触后投影到墙面切向，支持斜向滑动。地面检查按不超过 0.08 m 分步；长帧最多推进 0.1 s。
+
+重建碰撞数据（从项目目录运行）：
 
 ```bash
-wechat-blender -b --factory-startup --python-exit-code 1 \
-  --python scripts/build_walk.py -- ../art-source/audrey-hall.glb assets
+node scripts/build-roam-collision.mjs
+node scripts/test-roam.mjs
 ```
 
-## 已有证据与边界
+生成器记录源街景 SHA-256，回归检查会核对源模型。模型服务仍为明确路径白名单，不提供项目树或私密配置。新增代码使用现有 Three.js r172 与 TypeScript / Vite 依赖，无安装或升级。
 
-- `npm ls --depth=0`：沿用 Three.js / 类型 0.172.0、适配器 2.0.4、polyfill 1.1.4、分包插件 1.0.2、weapp-vite 2.1.4；无依赖安装或升级。
-- 最终 `npm run build`：退出码 0。保留适配插件、`prefixGlobal.manualInject` 与分包配置；增加 `build.target: es2015`，使模板关闭 IDE ES6 转换时也不会在产物中留下可选链等语法。仍有约 806 kB 公共 chunk 的体积提示。
-- Blender 回导：200 骨骼保留；9 个时刻采样全部有限，左右脚交替，最大顶点位移约 0.597 米，首尾变形顶点最大误差 **0 米**。详见 `validation/walk-report.json`。这项接缝检查证明端点位置一致，不等同于正式动画的步态质量或所有姿势均无穿插。
-- Khronos glTF Validator 2.0.0-dev.3.10：**0 错误、0 警告、26 条信息**（未使用 UV/切线、非二次幂图片）。详见 `validation/gltf-validator.json`。
-- 用户在本次会话明确反馈“完美！测试通过”。模拟器结果记录为**用户确认通过**。
-- 自动取证限制：本轮 Computer Use 观察到项目窗口打开，但额外调试窗口为空白；官方 `wechatide` 的日志/运行时查询返回 `MCP_INIT_ERROR: This operation was aborted`，开窗查询最终为 `MCP_TOOL_ERROR: terminated`。因此没有独立保存“两轮完整播放”的截图序列、循环计数或模拟器 FPS；最终时间起点/层级修正后的资产也未重新取得自动运行记录。不能把离线或构建结果代替这一项证据。
-- **真机未验证**：尚无真机 GLB 加载、WebGL2/骨骼蒙皮兼容、帧率、显存、温升及后台切换实测。当前资产约 16.6 MiB、133,223 三角面、200 骨骼，仍需测量再优化。
+## 检查与诊断
 
-## 观察与诊断
+- `validation/roam-logic.json`：输入角色分配、分别抬指/取消、镜头角度、帧时间、挡停/滑动/绕角、路线、地面与镜头避障检查。
+- `validation/roam-browser.json`：真实两份 GLB + 同一份生产 `RoamScene`，合成触点 ID 驱动的实际 Mixer 和完整路线检查；不等同于手机双指实测。
+- `validation/roam-wechat.json`：微信开发者工具编译和实际画面观察；不等同于真机验收。
+- 完整 `tsc --noEmit` 仍有上游粒子示例的三处既有导入错误；生产构建通过。详情见开发日志。
 
-页面左下角显示加载阶段、`Walk` 时长、循环数、FPS、蒙皮子网格/骨骼数量及实际顶点位移。循环数达到 2 后，仍应目视检查双脚交替、手臂与裙装变形和接缝；长裙会遮挡大部分腿部。
-
-调试器的 AppService 上下文可读取：
+开发者工具 AppService Console 可读取：
 
 ```js
 getCurrentPages()[0].preview.report()
 ```
 
-返回阶段、错误、动画时刻、循环数、左右脚位置、腿/手臂/裙摆三个蒙皮顶点的最大位移及绘制面数。控制台以 `[Audrey Walk]` 开头。错误会明确显示在以下阶段：Canvas 初始化、GLB 加载、GLB 解析、骨骼与蒙皮检查、Walk 播放。资源服务未启动时，页面会显示请求失败及实际 URL。
+报告包含角色位置/朝向、镜头 yaw/pitch、触点 ID、实际速度、碰撞状态、动画片段/周期、加载状态和渲染计数。页面隐藏停止循环并清空输入；恢复后等待新触控。卸载中止请求并释放几何、材质、贴图、骨架、Mixer 和渲染器；迟到的解析结果也会释放。
 
-页面隐藏取消帧循环，显示恢复；卸载中止请求，释放动画绑定、几何、材质、纹理、骨架贴图和渲染器。异步加载后隐藏/卸载也有保护。
+## 用户真机验收
 
-## 后续真机验证
-
-将测试 GLB 放到用户自己的 HTTPS 资源域名，并配置小程序合法域名；重新构建时指定：
+用户已反馈“局域网验证成功”。手机型号、双指/碰撞各项操作与性能数据尚未单独提供。两份 GLB 仅在本机，手机和电脑同一 Wi-Fi 下联调，无需云端：
 
 ```bash
-WALK_MODEL_URL='https://你的资源域名/audrey-walk.glb' npm run build
+npm run roam:lan
+# 多网卡时指定本机物理网卡地址
+npm run roam:lan -- --host 你的电脑网卡IP
 ```
 
-`127.0.0.1` 在手机上指手机自身，不能直接用于真机。正式资源地址与真机预览/上传本次未执行。先检查至少两轮循环及前后台恢复，再测设备 FPS、内存和温升。
+此命令选取物理网卡 IPv4，默认端口 8767，先将两份模型地址编译进产物，再在该网卡启动原白名单资源服务。保持命令运行，在开发者工具重新编译后使用真机调试；手机浏览器可先打开终端输出的 `/roam` 地址检查连通性。该地址也能用于电脑模拟器。
+
+最近重启后的联调地址为 `http://192.168.43.225:8767/roam`（en0 网卡，换网后须重新运行）。这不是云端部署；用户已确认局域网验证成功，具体操作与性能验证仍按下述清单验收。当前既有开发工具域名校验设置未修改，HTTP 联调不作为正式域名配置。防火墙、VPN 局域网限制和校园网客户端隔离可能影响手机访问，本次未修改这些系统设置。
+
+本机 Homebrew Node 26.13.1 当前存在 llhttp 链接与 simdjson 动态库缺失，已使用开发者工具自带 Node 22.16.0 完成最终构建和检查，未修复系统安装。若 `npm` 因相同问题无法启动，在项目目录可使用：
+
+```bash
+ELECTRON_RUN_AS_NODE=1 /Applications/wechatwebdevtools.app/Contents/MacOS/Electron scripts/preview-lan.mjs
+```
+
+部署正式资源时，把两份 GLB 放到可访问的 HTTPS 资源域名并配置小程序合法域名后，重新构建：
+
+```bash
+WALK_MODEL_URL='https://你的资源域名/audrey-walk-variants.glb' \
+STREET_MODEL_URL='https://你的资源域名/backlund-street.glb' \
+npm run build
+```
+
+本次未发布小程序，未部署云端模型服务。完整街景仍约 59 MiB、无 LOD；手机下载、显存、温升和帧率须实际测量。
+
+验收路线：南巷北行，绕过店铺斜角及街角路灯，向西到 22 号对面，再穿过道路靠近门牌。重点检查持续推上并同时转镜头、分别松开任一指、触控取消、正面挡停、斜向贴墙、绕角后的行走恢复与镜头遮挡。用户反馈后再追加真实设备、结果与问题记录。
