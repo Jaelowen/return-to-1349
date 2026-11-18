@@ -2,7 +2,7 @@
 
 默认入口仍为 `pages/index/index`，原生横屏小程序 WebGL2 Canvas。奥黛丽从贝克兰德南巷出生，左侧摇杆移动，右侧拖动环绕镜头。角色走动与转身时，镜头只跟随位置，保留玩家选定的水平角与俯仰角。
 
-当前 Canvas 铺满横屏，不再保留上下介绍栏。左上角为透明暖象牙色 `Return to 1349` Logo，宽 120 逻辑像素；右下角为约 12px 的实时 FPS，每半秒更新。两者与摇杆一起绘制在 WebGL HUD 中，不增加可拦截触摸的覆盖元素；按 `wx.getWindowInfo().safeArea` 留边距。源 Logo 保留于 `../art-source/return-to-1349/logo-return-to-1349.png`，裁边和透明背景清理后的打包副本为 `src/static/return-to-1349-logo.png`。
+当前 Canvas 铺满横屏，不再保留上下介绍栏。左上角为透明暖象牙色 `Return to 1349` Logo，宽 120 逻辑像素；右下角为约 12px 的实时 FPS，每半秒更新。两者与摇杆一起绘制在 WebGL HUD 中，不增加可拦截触摸的覆盖元素；按 `wx.getWindowInfo().safeArea` 留边距。源 Logo 保留于 `../art-source/return-to-1349/logo-return-to-1349.png`，裁边和透明背景清理后的全尺寸图保留于 `assets/return-to-1349-logo.full.png`，480 像素宽的打包副本位于 `src/sub-pack-2/roam/static/return-to-1349-logo.png`。
 
 本轮全屏布局的构建、模拟器画面和页面触控入口样本检查已通过，证据见 [全屏验收报告](validation/fullscreen-validation.json) 与 [模拟器预览](validation/fullscreen-preview.jpg)。触点样本通过既有 `Page.forwardCanvasEvent` 输入实际运行场景；不将其等同于手机物理触摸。本轮全屏 UI 的真机安全区和实际双指操作待验证，此前 COS 跨网验收成功记录保持独立。
 
@@ -35,7 +35,7 @@ npm run open
 
 左侧 45% 区域按下后出现浮动摇杆，半径 52 px，死区 12%，按推杆幅度改变速度。每帧用镜头当前水平角将摇杆方向投影到地面；上下左右和斜向均可移动。左右触点按 identifier 独立追踪，跨过屏幕中线不会换手；抬指、取消、隐藏页面与尺寸改变会正确清除对应输入。
 
-右侧拖动水平环绕 360°，俯仰限于 **-8°～65°**，默认 18°，松手后不复位。镜头正常距离 4.2 m、目标高度 1.45 m；遇障碍立即缩短距离，离开后平滑恢复。过近时淡化角色以减轻遮挡。速度 1.25 m/s、转向平滑系数 10；参数集中于 `src/helpers/roam-controller.ts` 的 `ROAM_SETTINGS`。
+右侧拖动水平环绕 360°，俯仰限于 **-8°～65°**，默认 18°，松手后不复位。镜头正常距离 4.2 m、目标高度 1.45 m；遇障碍立即缩短距离，离开后平滑恢复。过近时淡化角色以减轻遮挡。速度 1.25 m/s、转向平滑系数 10；参数集中于 `src/sub-pack-2/roam/helpers/roam-controller.ts` 的 `ROAM_SETTINGS`。
 
 角色按碰撞后实际水平位移平滑转向并决定动画：移动时沿用 `Walk_Swing → Walk_Lift → Walk_Outward`，每完整 2 秒步态换段；停下或完全被墙挡住时混合回 `Idle`。贴墙滑动时继续行走。行走动画时间随实际速度缩放；不会通过修改持伞挂点制造动作。
 
@@ -44,7 +44,7 @@ npm run open
 - 角色：`../art-source/audrey-walk-variants/audrey-walk-variants.glb`，18,073,824 字节；200 根骨骼、4 个 clip。模型默认正前方 +Z，保留米制比例与水平原点，仅将 Idle 鞋底对齐地面。
 - 街景：`../art-source/Backlund/backlund-street.glb`，61,850,244 字节；静态街景不含角色、灯光、相机或动画。原 GLB / Blender 文件均未修改。
 - 出生点：Three.js `(-2.9, 0.16, 14)`，朝北（-Z）；开场镜头在角色背后。
-- 碰撞：`src/assets/backlund-collision.json`，68 个凸多边形实体，包括店铺斜角、22 号两翼和退入门、排屋及围栏、5 根路灯、3 个木桶与街道端部。代理按制作脚本和布局设置；属于主要沿线的简化碰撞，不逐面覆盖所有装饰、屋顶、教堂或伞面。
+- 碰撞：`src/sub-pack-2/roam/assets/backlund-collision.json`，68 个凸多边形实体，包括店铺斜角、22 号两翼和退入门、排屋及围栏、5 根路灯、3 个木桶与街道端部。代理按制作脚本和布局设置；属于主要沿线的简化碰撞，不逐面覆盖所有装饰、屋顶、教堂或伞面。
 - 地面：实际最终街景 GLB 中道路、路缘、人行道与基金会低台阶的 1,542 个朝上水平三角面，空间网格查询；允许单步上升不超过 0.24 m，缺少地面时阻止越界。
 - 角色半径 0.27 m。水平位移在落位前连续扫掠，最早接触后投影到墙面切向，支持斜向滑动。地面检查按不超过 0.08 m 分步；长帧最多推进 0.1 s。
 

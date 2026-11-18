@@ -4,9 +4,9 @@ import { readFileSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
 import { runInNewContext } from 'node:vm';
 
-const bundle = await build({entryPoints: [new URL('../src/helpers/model-file-cache.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false});
+const bundle = await build({entryPoints: [new URL('../src/sub-pack-2/roam/helpers/model-file-cache.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false});
 const { ModelFileCache } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
-const manifestBundle = await build({entryPoints: [new URL('../src/assets/model-assets.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false, define: {__WALK_MODEL_URL__: '"https://cos/character.glb"', __STREET_MODEL_URL__: '"https://cos/street.glb"'}});
+const manifestBundle = await build({entryPoints: [new URL('../src/sub-pack-2/roam/assets/model-assets.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false, define: {__WALK_MODEL_URL__: '"https://cos/character.glb"', __STREET_MODEL_URL__: '"https://cos/street.glb"'}});
 const { MODEL_ASSETS } = await import('data:text/javascript;base64,' + Buffer.from(manifestBundle.outputFiles[0].text).toString('base64'));
 const md5 = bytes => createHash('md5').update(bytes).digest('hex');
 function glb(label) {

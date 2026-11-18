@@ -5,7 +5,7 @@ import numpy as np
 from PIL import Image
 ROOT=Path(__file__).resolve().parents[2]
 source=ROOT/'art-source/Backlund/sky/overcast_soil_puresky.jpg'
-target=ROOT/'character-miniprogram/src/static/sky/backlund-overcast-night.jpg'
+target=ROOT/'character-miniprogram/src/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg'
 im=Image.open(source).convert('RGB').resize((2048,1024),Image.Resampling.LANCZOS)
 a=np.asarray(im,dtype=np.float32)
 # Remove warm daylight; compress bright openings to avoid reading as a hidden moon.

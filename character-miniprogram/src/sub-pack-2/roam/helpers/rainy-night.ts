@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import { NIGHT } from './rainy-night-settings';
 import { ResidentialLighting } from './residential-lighting';
 

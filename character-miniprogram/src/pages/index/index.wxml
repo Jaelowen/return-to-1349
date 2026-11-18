@@ -1,6 +1,7 @@
-<view class="preview">
-  <canvas id="audrey-canvas" type="webgl2" class="canvas" disable-scroll
-    bindtouchstart="forwardCanvasEvent" catchtouchmove="forwardCanvasEvent"
-    bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" />
-  <view class="loading" wx:if="{{loading || error}}">{{detail}}</view>
+<view class="entry">
+  <text wx:if="{{loading}}">准备街景与角色</text>
+  <view wx:else>
+    <text>{{error}}</text>
+    <button size="mini" bindtap="openRoam">重试</button>
+  </view>
 </view>

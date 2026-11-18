@@ -1,13 +1,21 @@
-import { WalkPreview } from '../../helpers/walk-preview';
+const roamUrl = '/sub-pack-2/roam/index';
+
 Page({
   data: {
-    stage:'Canvas 初始化',detail:'准备街景与角色',loading:true,error:'',fps:'—',
+    loading: true,
+    error: '',
   },
-  preview:null as WalkPreview|null,
-  onReady(){this.preview=new WalkPreview(data=>this.setData(data));void this.preview.initialize(this);},
-  onShow(){this.preview?.resume();},
-  onHide(){this.preview?.pause();},
-  onUnload(){this.preview?.dispose();this.preview=null;},
-  onResize(){void this.preview?.resize();},
-  forwardCanvasEvent(event:WechatMiniprogram.TouchEvent){this.preview?.forwardEvent(event);},
+  onLoad() {
+    this.openRoam();
+  },
+  openRoam() {
+    this.setData({ loading: true, error: '' });
+    wx.redirectTo({
+      url: roamUrl,
+      fail: (error) => {
+        console.warn('[Backlund route]', error.errMsg);
+        this.setData({ loading: false, error: '街景加载失败，请重试。' });
+      },
+    });
+  },
 });

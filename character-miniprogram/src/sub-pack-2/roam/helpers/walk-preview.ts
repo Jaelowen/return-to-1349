@@ -1,6 +1,6 @@
 import { adapter, type UseCanvasResult } from '@minisheep/three-platform-adapter';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import { RoamScene, releaseObject } from './roam-scene';
 import type { Finger } from './roam-input';
 import { RoamHud } from './roam-hud';
@@ -34,7 +34,7 @@ export class WalkPreview {
       this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;
       this.renderer.debug.onShaderError=()=>this.fail(new Error('街景或角色着色器编译失败，请查看开发者工具控制台'));
       await this.runtime.loadSky();if(this.disposed)return;
-      const logo=await new THREE.TextureLoader().loadAsync('/static/return-to-1349-logo.png');
+      const logo=await new THREE.TextureLoader().loadAsync('/sub-pack-2/roam/static/return-to-1349-logo.png');
       if(this.disposed){logo.dispose();return;}
       this.hud=new RoamHud(logo);this.runtime.addHud(this.hud.root);
       await this.resize();

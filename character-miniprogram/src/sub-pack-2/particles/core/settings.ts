@@ -1,4 +1,4 @@
-import * as THREE from '@/helpers/three-setup.ts';
+import * as THREE from '../../three-setup.ts';
 const amountMap = {
   '4k': [64, 64, 0.29],
   '8k': [128, 64, 0.42],

@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import type { GLTF } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import { RoamController, ROAM_SETTINGS } from './roam-controller';
 import { WalkCycle } from './walk-cycle';

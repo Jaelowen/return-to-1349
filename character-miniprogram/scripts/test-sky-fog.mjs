@@ -4,7 +4,7 @@ import {build} from 'esbuild';
 import * as THREE from 'three';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 const output=new URL('../.sky-fog-test.mjs',import.meta.url);
-await build({stdin:{contents:"export {GroundFog} from './src/helpers/ground-fog';export {OvercastSky} from './src/helpers/overcast-sky';export {STREET_ATMOSPHERE} from './src/helpers/street-atmosphere-settings';",resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three'],outfile:output.pathname});
+await build({stdin:{contents:"export {GroundFog} from './src/sub-pack-2/roam/helpers/ground-fog';export {OvercastSky} from './src/sub-pack-2/roam/helpers/overcast-sky';export {STREET_ATMOSPHERE} from './src/sub-pack-2/roam/helpers/street-atmosphere-settings';",resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three'],outfile:output.pathname});
 const {GroundFog,OvercastSky,STREET_ATMOSPHERE:S}=await import(output.href),checks=[];
 function check(name,condition){assert.ok(condition,name);checks.push(name);console.log('PASS',name);}
 try{

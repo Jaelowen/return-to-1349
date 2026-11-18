@@ -1,7 +1,7 @@
 /** Metres / seconds. Shared by every patched street material, in world space. */
 export const STREET_ATMOSPHERE = {
   sky: {
-    url: '/static/sky/backlund-overcast-night.jpg',
+    url: '/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg',
     brightness: 1, tint: 0xffffff, rotation: .35,
     horizon: 0x283440, horizonBlend: .12,
   },

@@ -1,4 +1,4 @@
-import * as THREE from '@/helpers/three-setup.ts';
+import * as THREE from '../../three-setup.ts';
 import { settings } from '../core/settings.ts';
 import VERT_QUAD from '../glsl/quad.vert';
 import FRAG_THROUGH from '../glsl/through.frag';

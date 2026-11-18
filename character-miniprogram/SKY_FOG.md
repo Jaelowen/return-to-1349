@@ -10,7 +10,7 @@
 
 雾对街景、角色和新增亮窗原材质使用链式 `onBeforeCompile`，共用 uniforms；雨 Shader 与 HUD 不加入雾。顶点位置使用蒙皮/形变后的 `transformed`，再应用 batching、instancing 和 modelMatrix。片元按世界 Y 衰减，以世界 XZ 两层低频噪声采样，用时间、风向和速度平移噪声。世界覆盖固定，近镜头与覆盖边界 smoothstep 淡出；原地转镜头不会移动噪声或覆盖中心。r172 的标准 fog_fragment 位于颜色转换之后，因此在 opaque_fragment 后、tone mapping/sRGB 前混合线性雾色，原贴图、灯光、阴影和透明度流程保留。没有平面雾卡、全屏白层或新增距离 Fog 对象。
 
-集中调参：`src/helpers/street-atmosphere-settings.ts`。
+集中调参：`src/sub-pack-2/roam/helpers/street-atmosphere-settings.ts`。
 
 | 参数 | 当前值 / 含义 |
 | --- | --- |

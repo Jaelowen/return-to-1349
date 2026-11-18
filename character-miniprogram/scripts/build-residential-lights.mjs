@@ -52,5 +52,5 @@ for(const zone of zones){
 }
 const output={sourceSha256:createHash('sha256').update(source).digest('hex'),method:'Connected dark-glass surfaces, road-facing axis and clear line-of-sight raycast against the real street; selected at street intervals where the facade has clear line of sight',windows:windows.map((w,i)=>({...w,id:`resident-${w.zone}-${i+1}`}))};
 for(const zone of zones)if(windows.filter(w=>w.zone===zone).length<3)throw Error('Insufficient visible windows: '+zone);
-writeFileSync(new URL('../src/assets/residential-windows.json',import.meta.url),JSON.stringify(output,null,2)+'\n');
+writeFileSync(new URL('../src/sub-pack-2/roam/assets/residential-windows.json',import.meta.url),JSON.stringify(output,null,2)+'\n');
 console.log(JSON.stringify({selected:windows.length,zones:Object.fromEntries(zones.map(z=>[z,windows.filter(w=>w.zone===z).length]))}));

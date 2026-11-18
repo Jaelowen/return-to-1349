@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import data from '../assets/residential-windows.json';
 import { NIGHT } from './rainy-night-settings';
 type WindowSource={id:string;zone:string;position:THREE.Vector3;distance:number};

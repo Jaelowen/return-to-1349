@@ -51,5 +51,5 @@ for(const node of gltf.nodes.filter(n=>/^(01_Roads|02_Foundation_22)$/.test(n.na
   }
 }
 const result={source:'art-source/Backlund/backlund-street.glb',sha256:createHash('sha256').update(bytes).digest('hex'),solids,floors};
-writeFileSync(new URL('character-miniprogram/src/assets/backlund-collision.json',root),JSON.stringify(result));
+writeFileSync(new URL('character-miniprogram/src/sub-pack-2/roam/assets/backlund-collision.json',root),JSON.stringify(result));
 console.log({solids:solids.length,floorTriangles:floors.length});

@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 
 export type SafeInsets = { left:number; top:number; right:number; bottom:number };
 

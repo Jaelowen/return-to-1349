@@ -1,0 +1,6 @@
+<view class="preview">
+  <canvas id="audrey-canvas" type="webgl2" class="canvas" disable-scroll
+    bindtouchstart="forwardCanvasEvent" catchtouchmove="forwardCanvasEvent"
+    bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" />
+  <view class="loading" wx:if="{{loading || error}}">{{detail}}</view>
+</view>

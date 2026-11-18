@@ -3,7 +3,7 @@ import {build} from 'esbuild';
 import {writeFileSync,unlinkSync} from 'node:fs';
 import {mockAudio} from './mock-audio.mjs';
 const path=new URL('../.rain-audio-test.mjs',import.meta.url);
-await build({entryPoints:[new URL('../src/helpers/rain-audio.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',outfile:path.pathname});
+await build({entryPoints:[new URL('../src/sub-pack-2/roam/helpers/rain-audio.ts',import.meta.url).pathname],bundle:true,platform:'node',format:'esm',outfile:path.pathname});
 const {RainAudio}=await import(path.href),{web}=mockAudio(),rain=new RainAudio();
 const checks=[];const check=(name,ok)=>{assert.ok(ok,name);checks.push(name)};
 rain.resume();rain.resume();check('Only two sources start',web[0].sources.reduce((n,s)=>n+s.starts,0)===2);

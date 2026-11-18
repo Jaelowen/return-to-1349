@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import { STREET_ATMOSPHERE } from './street-atmosphere-settings';
 
 // onBeforeCompile / world-height falloff adapted from the-red-reddington's

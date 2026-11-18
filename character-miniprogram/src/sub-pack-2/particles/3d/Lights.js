@@ -1,4 +1,4 @@
-import * as THREE from '@/helpers/three-setup.ts';
+import * as THREE from '../../three-setup.ts';
 // import { ShadowMapViewer } from 'three/examples/jsm/utils/ShadowMapViewer.js';
 
 const SHADOW_MAP_WIDTH = 4096;

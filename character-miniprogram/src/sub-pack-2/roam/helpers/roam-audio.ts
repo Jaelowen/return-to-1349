@@ -1,7 +1,7 @@
 import { NIGHT } from './rainy-night-settings';
 import { RainAudio } from './rain-audio';
 
-const ROOT='/static/audio/';
+const ROOT='/sub-pack-2/roam/static/audio/';
 /** One WebAudio ambience context plus four reusable native footsteps. */
 export class RoamAudio {
   private rain:RainAudio;
@@ -17,7 +17,7 @@ export class RoamAudio {
   private volumes={street:NIGHT.audio.streetVolume,umbrella:NIGHT.audio.umbrellaVolume};
   constructor() {
     // There was no existing audio helper. Use native wx contexts alongside the existing
-    // packaged /static logo path, avoiding new hosts, downloads, and audio permissions.
+    // packaged logo path, avoiding new hosts, downloads, and audio permissions.
     this.rain=new RainAudio();
     for(let i=1;i<=4;i++)this.steps.push(this.create(`sfx-footstep-wet-stone-0${i}.wav`,false,NIGHT.audio.footstepVolume));
   }

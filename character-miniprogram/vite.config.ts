@@ -3,7 +3,6 @@ import threePlatformAdapter from '@minisheep/three-platform-adapter/plugin';
 import glsl from 'vite-plugin-glsl';
 import { visualizer } from 'rollup-plugin-visualizer';
 import * as path from "node:path";
-import { readFileSync, readdirSync } from 'node:fs';
 import createMpChunkSplitterPlugin from "@minisheep/vite-plugin-mp-chunk-splitter";
 
 export default defineConfig({
@@ -13,6 +12,10 @@ export default defineConfig({
   },
   weapp: {
     srcRoot: 'src',
+    copy: {
+      include: ['sub-pack-2/roam/static/audio/*.wav'],
+      exclude: ['src/static/logo.png'],
+    },
     // pnpm g 生成的格式
     // https://vite.icebreaker.top/guide/generate.html
     generate: {
@@ -49,29 +52,21 @@ export default defineConfig({
     target: 'es2015',
     rollupOptions: {
       output: {
-        //方便开发者工具的 babel 排除 es6 转 es5 的文件
-        chunkFileNames: "[name].js"
+        chunkFileNames(chunk) {
+          // Rollup otherwise emits this shared local module at the main package root.
+          const renderer = path.resolve(__dirname, 'src/sub-pack-2/three-setup.ts');
+          return chunk.moduleIds.includes(renderer)
+            ? 'sub-pack-2/chunks/[name].js'
+            : '[name].js';
+        }
       }
     }
   },
   plugins: [
-    {
-      name: 'pack-night-audio',
-      buildStart() {
-        for (const file of readdirSync(path.resolve(__dirname,'src/static/audio')).filter(f=>f.endsWith('.wav')))
-          this.addWatchFile(path.resolve(__dirname,'src/static/audio',file));
-      },
-      generateBundle() {
-        // weapp-vite copies images automatically, but audio needs explicit assets.
-        // Native miniprogram audio reads packaged resources directly.
-        for (const file of readdirSync(path.resolve(__dirname,'src/static/audio')).filter(f=>f.endsWith('.wav')))
-          this.emitFile({type:'asset',fileName:`static/audio/${file}`,source:readFileSync(path.resolve(__dirname,'src/static/audio',file))});
-      },
-    },
     glsl(),
     // @ts-ignore
     visualizer({
-      emitFile: true,
+      filename: 'node_modules/.cache/weapp-bundle-stats.html',
     }),
     // @ts-ignore
     threePlatformAdapter({

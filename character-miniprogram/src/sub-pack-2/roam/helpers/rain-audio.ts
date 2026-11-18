@@ -11,7 +11,7 @@ export class RainAudio {
     this.context=wx.createWebAudioContext();
     try {
       for(const [name,volume] of [['sfx-rain-light-ambience-loop.wav',NIGHT.audio.streetVolume],['sfx-rain-on-umbrella-loop.wav',NIGHT.audio.umbrellaVolume]] as const){
-        const data=wx.getFileSystemManager().readFileSync('/static/audio/'+name) as ArrayBuffer;
+        const data=wx.getFileSystemManager().readFileSync('/sub-pack-2/roam/static/audio/'+name) as ArrayBuffer;
         const pcm=new DataView(data);let offset=12,format=0,channels=0,rate=0,bits=0,samples=0,start=0;
         while(offset+8<=pcm.byteLength){
           const id=String.fromCharCode(pcm.getUint8(offset),pcm.getUint8(offset+1),pcm.getUint8(offset+2),pcm.getUint8(offset+3));

@@ -1,4 +1,4 @@
-import * as THREE from './three-setup';
+import * as THREE from '../../three-setup';
 import { STREET_ATMOSPHERE } from './street-atmosphere-settings';
 
 /** Camera rotation only: walking cannot produce parallax or reach the sky. */

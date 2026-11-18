@@ -4,7 +4,7 @@ import { KTX2Loader } from "three/examples/jsm/loaders/KTX2Loader";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module";
 import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
-import * as THREE from "@/helpers/three-setup";
+import * as THREE from "../three-setup";
 
 Page({
   onReady() {

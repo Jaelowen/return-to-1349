@@ -5,7 +5,7 @@ import {build} from 'esbuild';
 import {GLTFLoader} from 'three/examples/jsm/loaders/GLTFLoader.js';
 import {AnimationMixer,Vector3} from 'three';
 const output=new URL('../.night-test.mjs',import.meta.url);
-await build({stdin:{contents:`export {RoamScene} from './src/helpers/roam-scene';export {RoamAudio} from './src/helpers/roam-audio';`,resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three','three/*'],outfile:output.pathname});
+await build({stdin:{contents:`export {RoamScene} from './src/sub-pack-2/roam/helpers/roam-scene';export {RoamAudio} from './src/sub-pack-2/roam/helpers/roam-audio';`,resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three','three/*'],outfile:output.pathname});
 const {RoamScene,RoamAudio}=await import(output.href+'?'+Date.now());
 const checks=[];const check=(name,ok)=>{assert.ok(ok,name);checks.push(name);console.log('PASS',name)};
 // Retain the actual skeleton/geometry/keyframes; only omit image materials for headless loading.

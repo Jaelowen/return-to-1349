@@ -1,4 +1,4 @@
-import * as THREE from '@/helpers/three-setup.ts';
+import * as THREE from '../../three-setup.ts';
 export class Floor extends THREE.Mesh {
   constructor() {
     const geometry = new THREE.PlaneGeometry(4000, 4000, 10, 10);

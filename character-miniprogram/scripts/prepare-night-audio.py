@@ -4,7 +4,7 @@ import array, hashlib, json, math, subprocess, wave
 
 ROOT = Path(__file__).resolve().parents[2]
 SOURCE = ROOT / 'art-source/audio'
-OUTPUT = ROOT / 'character-miniprogram/src/static/audio'
+OUTPUT = ROOT / 'character-miniprogram/src/sub-pack-2/roam/static/audio'
 RATE = 22050
 OUTPUT.mkdir(parents=True, exist_ok=True)
 

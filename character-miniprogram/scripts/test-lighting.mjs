@@ -3,12 +3,12 @@ import {readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 import {createHash} from 'node:crypto';
 import {build} from 'esbuild';
 const output=new URL('../.lighting-test.mjs',import.meta.url);
-await build({stdin:{contents:"export {RainyNight} from './src/helpers/rainy-night';export {NIGHT} from './src/helpers/rainy-night-settings';",resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three'],outfile:output.pathname});
+await build({stdin:{contents:"export {RainyNight} from './src/sub-pack-2/roam/helpers/rainy-night';export {NIGHT} from './src/sub-pack-2/roam/helpers/rainy-night-settings';",resolveDir:new URL('..',import.meta.url).pathname},bundle:true,platform:'node',format:'esm',external:['three'],outfile:output.pathname});
 const {RainyNight,NIGHT}=await import(output.href),{Scene,Vector3}=await import('three');
 const scene=new Scene(),night=new RainyNight(scene),checks=[];
 const check=(name,ok)=>{assert.ok(ok,name);checks.push(name);console.log('PASS',name)};
 const source=readFileSync(new URL('../../art-source/Backlund/backlund-street.glb',import.meta.url));
-const manifest=JSON.parse(readFileSync(new URL('../src/assets/residential-windows.json',import.meta.url)));
+const manifest=JSON.parse(readFileSync(new URL('../src/sub-pack-2/roam/assets/residential-windows.json',import.meta.url)));
 const jsonSize=source.readUInt32LE(12),model=JSON.parse(source.subarray(20,20+jsonSize)),binStart=28+jsonSize;
 const mantle=model.materials.findIndex(m=>m.name==='Gas mantle | warm emission'),mantlePositions=[];
 for(const mesh of model.meshes)for(const primitive of mesh.primitives)if(primitive.material===mantle){

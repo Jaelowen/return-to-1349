@@ -2,7 +2,7 @@
 
 ## 当前配置
 
-`vite.config.ts` 保留两个构建常量的 COS 默认地址；`src/assets/model-assets.ts` 统一配置资源标识、当前版本、URL、字节数与 MD5：
+`vite.config.ts` 保留两个构建常量的 COS 默认地址；`src/sub-pack-2/roam/assets/model-assets.ts` 统一配置资源标识、当前版本、URL、字节数与 MD5：
 
 - 奥黛丽：<https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb>
 - 贝克兰德：<https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb>
@@ -13,7 +13,7 @@
 
 ## 下载入口与缓存
 
-首页 `pages/index/index` 创建 `WalkPreview`，在 `src/helpers/walk-preview.ts` 中依次执行：
+启动页 `pages/index/index` 自动进入 `sub-pack-2/roam/index`，由街景页创建 `WalkPreview`，在 `src/sub-pack-2/roam/helpers/walk-preview.ts` 中依次执行：
 
 1. 街景、角色依次调用同一个 `loadGLB(asset)`，经 `ModelFileCache.load(asset)` 获取 ArrayBuffer。
 2. 优先 `FileSystemManager.readFile` 当前版本路径，检查字节数、GLB v2 文件头和文件 MD5；命中后直接交给既有 `GLTFLoader.parseAsync`，不发 GLB 网络请求。开发者工具跨 JS 上下文返回的 ArrayBuffer 会转成当前上下文的缓冲，避免 Three.js 的 `instanceof` 判断失败。

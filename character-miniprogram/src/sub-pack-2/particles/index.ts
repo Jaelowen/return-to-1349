@@ -1,11 +1,11 @@
-import * as THREE from '@/helpers/three-setup';
+import * as THREE from '../three-setup';
 import { adapter, type UseCanvasResult } from "@minisheep/three-platform-adapter";
 import { ray as _ray, settings } from "./core/settings.ts";
 import { Lights } from "./3d/Lights";
 import { Floor } from "./3d/Floor";
 import { Simulator } from "./3d/Simulator";
 import { Particles } from "./3d/Particles";
-import { OrbitControls } from "three/examples/jsm/controls/OrbitControls";
+import { OrbitControls } from "three/examples/jsm/controls/OrbitControls.js";
 import * as ease from "./utils/ease";
 
 

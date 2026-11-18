@@ -6,7 +6,7 @@ import FRAG_PARTICLES_DISTANCE from '../glsl/particlesDistance.frag';
 // import VERT_TRIANGLES from '../glsl/triangles.vert'
 // import VERT_TRIANGLES_Distance from '../glsl/trianglesDistance.vert'
 // import VERT_TRIANGLES_MOTION from '../glsl/trianglesMotion.vert'
-import * as THREE from '@/helpers/three-setup.ts';
+import * as THREE from '../../three-setup.ts';
 import { settings } from '../core/settings.ts';
 const TEXTURE_WIDTH = settings.simulatorTextureWidth;
 const TEXTURE_HEIGHT = settings.simulatorTextureHeight;
