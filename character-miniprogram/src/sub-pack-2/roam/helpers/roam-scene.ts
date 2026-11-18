@@ -32,7 +32,6 @@ export class RoamScene {
   private actorMaterials: {material:THREE.Material;opacity:number;transparent:boolean;depthWrite:boolean}[]=[];
   constructor() {
     this.night=new RainyNight(this.scene);
-    this.fog.patch(this.night.root);
     this.sky=new OvercastSky(this.scene);
     this.scene.add(this.actor);
     const disk=new THREE.Mesh(new THREE.CircleGeometry(52,48),new THREE.MeshBasicMaterial({color:0x12272b,transparent:true,opacity:.4,depthTest:false,depthWrite:false}));
@@ -41,7 +40,7 @@ export class RoamScene {
     this.stickBase.add(disk,rim,this.stickKnob);this.hud.add(this.stickBase);this.sync();
   }
   loadSky(){return this.sky.load();}
-  addStreet(gltf: GLTF) { this.street=gltf.scene;this.night.tuneStreet(gltf.scene);this.fog.fitCity(gltf.scene);this.fog.patch(gltf.scene);this.scene.add(gltf.scene); }
+  addStreet(gltf: GLTF) { this.street=gltf.scene;this.night.tuneStreet(gltf.scene);this.fog.fitCity(gltf.scene);this.scene.add(gltf.scene); }
   addHud(object: THREE.Object3D) { this.hud.add(object); }
   addCharacter(gltf: GLTF) {
     this.character=gltf.scene;
@@ -63,7 +62,6 @@ export class RoamScene {
     const box=new THREE.Box3().setFromObject(gltf.scene,true);
     gltf.scene.position.y-=box.min.y;
     this.actor.add(gltf.scene);
-    this.fog.patch(gltf.scene);
     const materials=new Set<THREE.Material>();
     gltf.scene.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh)for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])materials.add(m);});
     this.actorMaterials=[...materials].map(material=>({material,opacity:material.opacity,transparent:material.transparent,depthWrite:material.depthWrite}));
@@ -71,7 +69,7 @@ export class RoamScene {
   }
   render(renderer: THREE.WebGLRenderer) {
     const reset=renderer.info.autoReset;renderer.info.autoReset=false;renderer.info.reset();
-    renderer.render(this.scene,this.camera);
+    this.fog.render(renderer,this.scene,this.camera);
     const clear=renderer.autoClear;renderer.autoClear=false;renderer.clearDepth();renderer.render(this.hud,this.hudCamera);renderer.autoClear=clear;renderer.info.autoReset=reset;
   }
   resize(width: number,height: number) { this.camera.aspect=width/height;this.camera.updateProjectionMatrix();this.controller.input.resize(width,height);

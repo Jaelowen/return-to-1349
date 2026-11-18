@@ -1,3 +1,4 @@
+import {createHash} from 'node:crypto';
 import assert from 'node:assert/strict';
 import {readFileSync,writeFileSync,unlinkSync} from 'node:fs';
 import {build} from 'esbuild';
@@ -8,22 +9,41 @@ await build({stdin:{contents:"export {GroundFog} from './src/sub-pack-2/roam/hel
 const {GroundFog,OvercastSky,STREET_ATMOSPHERE:S}=await import(output.href),checks=[];
 function check(name,condition){assert.ok(condition,name);checks.push(name);console.log('PASS',name);}
 try{
-  const fog=new GroundFog(),root=new THREE.Group(),texture=new THREE.Texture(),m=new THREE.MeshStandardMaterial({map:texture,transparent:true,opacity:.7});
-  let originalCalled=0;const original=function(shader){assert.equal(this,m);originalCalled++;shader.uniforms.original={value:1349};};
-  m.onBeforeCompile=original;m.customProgramCacheKey=()=> 'existing-hook';
-  const a=new THREE.Mesh(new THREE.PlaneGeometry(),m),b=new THREE.Mesh(new THREE.BoxGeometry(),m),c=new THREE.Mesh(new THREE.PlaneGeometry(),new THREE.MeshBasicMaterial());
-  root.add(a,b,c);fog.patch(root);fog.patch(root);
-  const shader={uniforms:{},vertexShader:THREE.ShaderLib.standard.vertexShader,fragmentShader:THREE.ShaderLib.standard.fragmentShader};m.onBeforeCompile(shader,{});
-  const basic={uniforms:{},vertexShader:THREE.ShaderLib.basic.vertexShader,fragmentShader:THREE.ShaderLib.basic.fragmentShader};c.material.onBeforeCompile(basic,{});
-  check('Shared materials patch once and chain original hooks/cache key',fog.report().materials===2&&originalCalled===1&&shader.uniforms.original.value===1349&&m.customProgramCacheKey().startsWith('existing-hook|'));
-  check('Textures, alpha, transparency and original lighting/shadow chunks survive',m.map===texture&&m.transparent&&m.opacity===.7&&shader.fragmentShader.includes('#include <lights_fragment_begin>')&&shader.fragmentShader.includes('#include <shadowmap_pars_fragment>'));
-  check('Neighbour materials share the same time/wind/colour/coverage uniform objects',Object.keys(fog.uniforms).every(key=>shader.uniforms[key]===basic.uniforms[key]));
-  check('World position uses deformed vertices with instancing/batching support',shader.vertexShader.includes('vec4 sfWorld=vec4(transformed,1.)')&&shader.vertexShader.includes('instanceMatrix*sfWorld')&&shader.vertexShader.includes('batchingMatrix*sfWorld'));
-  check('Fog blends before tone mapping and sRGB conversion on r172',shader.fragmentShader.indexOf('gl_FragColor.rgb=mix')<shader.fragmentShader.indexOf('#include <tonemapping_fragment>')&&shader.fragmentShader.indexOf('gl_FragColor.rgb=mix')<shader.fragmentShader.indexOf('#include <colorspace_fragment>'));
-  fog.update(1);const time=shader.uniforms.sfTime.value;fog.update(.5);
-  check('Previously compiled uniforms advance without shader recompilation',shader.uniforms.sfTime.value===time+.5&&fog.report().compiled===2);
-  const oldDensity=S.fog.density;S.fog.density=.12;fog.update(0);check('Central tuning updates existing programs',shader.uniforms.sfDensity.value===.12);S.fog.density=oldDensity;
-  fog.dispose();check('Disposal restores original material callbacks',m.onBeforeCompile===original&&m.customProgramCacheKey()==='existing-hook');
+  const fog = new GroundFog(), scenePass = new THREE.Scene();
+  const view = new THREE.PerspectiveCamera(55, 2, .06, 200);
+  let width = 800, height = 400, bound = null;
+  const draws = [], probed = [];
+  const renderer = {
+    getDrawingBufferSize: size => size.set(width,height),
+    getRenderTarget: () => bound,
+    setRenderTarget: target => { bound = target; },
+    extensions: {has: () => true},
+    getContext: () => ({FRAMEBUFFER:1, FRAMEBUFFER_COMPLETE:2, checkFramebufferStatus(){
+      probed.push(bound.texture.type);
+      return bound.texture.type === THREE.HalfFloatType ? 3 : 2;
+    }}),
+    render(scene) { draws.push({scene,target:bound}); },
+  };
+  fog.render(renderer,scenePass,view);
+  check('Incomplete half-float framebuffer retries RGBA8 with a sampleable scene depth attachment',
+    probed.includes(THREE.HalfFloatType) && fog.report().format === 'RGBA8' && draws[0].target.depthTexture.isDepthTexture);
+  check('Scene → half-resolution volume → original framebuffer',
+    draws[0].scene === scenePass && draws[1].target.width === 400 && draws[2].target === null);
+  const noise = fog.uniforms.noiseField.value;
+  check('64³ tileable R8 noise matches the upstream voxel data byte for byte',
+    noise.image.depth === 64 && noise.wrapR === THREE.RepeatWrapping &&
+    createHash('sha256').update(noise.image.data).digest('hex') === '29272c23d5fef8d591b094e59f4530d58714dbb809a71e21b399ef1d3ab98bd6');
+  let releases = 0;
+  for(const target of [draws[0].target, draws[1].target]) target.addEventListener('dispose',()=>releases++);
+  width=601; height=313;
+  fog.update(5); fog.render(renderer,scenePass,view);
+  check('Physical resize releases both targets and preserves noise and simulation time',
+    releases===2 && fog.report().resolution.join(',')==='300,156' && fog.uniforms.noiseField.value===noise && fog.report().time===5);
+  for(const resource of [noise, fog.volume, fog.composite, fog.triangle.geometry, draws[3].target, draws[4].target]){
+    resource.addEventListener('dispose',()=>releases++);
+  }
+  fog.dispose();
+  check('Unload disposes volume texture, both programs, triangle and active targets', releases===8 && !fog.report().format);
   // Parse the real city geometry, omitting only image materials for Node loading.
   const source=readFileSync(new URL('../../art-source/Backlund/backlund-street.glb',import.meta.url));
   const length=source.readUInt32LE(12),json=JSON.parse(source.subarray(20,20+length));

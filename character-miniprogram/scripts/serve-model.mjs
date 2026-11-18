@@ -26,7 +26,7 @@ const server = createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400); res.end(); return; }
-  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'overcast-sky', 'street-atmosphere-settings'];
+  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'fog-noise', 'fog-shaders', 'overcast-sky', 'street-atmosphere-settings'];
   const moduleName = pathname.match(/^\/roam\/modules\/([a-z-]+)\.js$/)?.[1];
   if (moduleName && roamModules.includes(moduleName)) {
     const sourcePath = moduleName === 'three-setup'

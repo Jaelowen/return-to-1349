@@ -103,5 +103,5 @@ assert samples['shown']['atmosphere']['groundFog']['time']>samples['hidden']['at
 checks.append('Page hide freezes fog time and show resumes the same scene')
 samples['console']=call('get_simulator_console','--command','grep -n .')
 samples['final']=sample();shot('final')
-assert not samples['final']['error'] and samples['final']['atmosphere']['groundFog']['compiled']>0
+assert not samples['final']['error'] and samples['final']['atmosphere']['groundFog']['format'] in ('RGBA16F','RGBA8')
 save();print(json.dumps(checks,ensure_ascii=False,indent=2))

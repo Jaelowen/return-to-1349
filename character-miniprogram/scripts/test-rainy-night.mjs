@@ -47,7 +47,7 @@ check('Repeated resume creates only one pair of rain loops; samples rotate 1–4
 audio.pause();audio.step();check('Background pauses rain and all footsteps',web[0].state==='suspended'&&contexts.every(a=>a.paused)&&audio.report().stepPlays===6);
 audio.resume();audio.resume();check('Foreground reuses original contexts',contexts.length===4&&audio.report().loopStarts===2);
 audio.dispose();audio.resume();audio.step();check('Unload destroys all contexts and cannot restart them',web[0].state==='closed'&&contexts.every(a=>a.destroyed)&&audio.report().contexts===0);
-check('Material height fog does not add global distance fog or planar fog geometry',scene.scene.fog===null&&!scene.scene.getObjectByName('Street anchored drifting haze'));
+check('Volume pass does not add global distance fog or planar fog geometry',scene.scene.fog===null&&!scene.scene.getObjectByName('Street anchored drifting haze'));
 scene.dispose();
 const report={testedAt:new Date().toISOString(),kind:'Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator',checks,soles,events};
 writeFileSync(new URL('../validation/rainy-night-logic.json',import.meta.url),JSON.stringify(report,null,2)+'\n');
