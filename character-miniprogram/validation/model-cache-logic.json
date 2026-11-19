@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-17T13:22:59.329Z",
+  "testedAt": "2026-11-19T04:01:23.620Z",
   "environment": "Node wx filesystem/download mock; native simulator verified separately",
   "results": [
     {

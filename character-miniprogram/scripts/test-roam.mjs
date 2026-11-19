@@ -52,7 +52,7 @@ test('Street props stop character; camera retracts and restores without yaw rese
 });
 test('Frame-time independence and long-frame clamp',()=>{
  const a=new RoamController(),b=new RoamController();a.position.set(0,0,10);b.position.set(0,0,10);a.input.move.y=b.input.move.y=1;
- for(let n=0;n<60;n++)a.step(1/60);for(let n=0;n<30;n++)b.step(1/30);near(a.position.z,b.position.z);const old=a.position.z;a.step(10);near(old-a.position.z,.125);
+ for(let n=0;n<60;n++)a.step(1/60);for(let n=0;n<30;n++)b.step(1/30);near(a.position.z,b.position.z);const old=a.position.z;a.step(10);near(old-a.position.z,.3);
 });
 const data=JSON.parse(readFileSync(new URL('../src/sub-pack-2/roam/assets/backlund-collision.json',import.meta.url)));
 const streetBytes=readFileSync(new URL('../../art-source/Backlund/backlund-street.glb',import.meta.url));

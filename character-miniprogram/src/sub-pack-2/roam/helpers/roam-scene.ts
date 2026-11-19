@@ -79,7 +79,7 @@ export class RoamScene {
     if(this.cycle) {
       if(this.controller.moving)this.cycle.start();else this.cycle.stop();
       const before=this.cycle.gaitTime;
-      this.cycle.update(dt*(this.controller.moving?Math.min(1,this.controller.actualSpeed/ROAM_SETTINGS.speed):1));
+      this.cycle.update(dt*ROAM_SETTINGS.walkTimeScale*(this.controller.moving?Math.min(1,this.controller.actualSpeed/ROAM_SETTINGS.speed):1));
       this.footsteps.update(before,this.cycle.gaitTime,this.cycle.period,this.controller.actualSpeed*dt,this.controller.moving,this.onFootstep);
     }
     if(this.walking&&!this.controller.moving)this.onStopped();this.walking=this.controller.moving;

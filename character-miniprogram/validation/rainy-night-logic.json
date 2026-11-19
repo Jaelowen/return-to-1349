@@ -1,9 +1,9 @@
 {
-  "testedAt": "2026-11-18T10:08:39.922Z",
+  "testedAt": "2026-11-19T04:01:22.922Z",
   "kind": "Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator",
   "checks": [
     "All three real Walk clips share shoe contact frames 20/44 followed by a planted sole",
-    "Actual displacement and mixer generate alternating left/right contacts at landing phases",
+    "Actual displacement and 2.4x mixer gait generate alternating contacts at landing phases",
     "Release stops both animation contacts and movement",
     "Fully blocked wall produces no in-place footstep",
     "Sliding along wall advances actual gait and steps",
@@ -116,43 +116,78 @@
   "events": [
     {
       "foot": "left",
-      "speed": 1.2500000000000355,
-      "phase": 0.8333333333333343
+      "speed": 3.0000000000000426,
+      "phase": 0.8400000000000002
     },
     {
       "foot": "right",
-      "speed": 1.2500000000000355,
-      "phase": 1.8333333333333317
+      "speed": 3.0000000000000426,
+      "phase": 1.840000000000001
     },
     {
       "foot": "left",
-      "speed": 1.2500000000000355,
-      "phase": 0.8333333333333344
+      "speed": 3.0000000000000426,
+      "phase": 0.8400000000000003
     },
     {
       "foot": "right",
-      "speed": 1.2500000000000355,
-      "phase": 1.8333333333333317
+      "speed": 3.0000000000000426,
+      "phase": 1.8400000000000007
     },
     {
       "foot": "left",
-      "speed": 1.2499999999999822,
-      "phase": 0.833333333333333
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999999
     },
     {
       "foot": "right",
-      "speed": 1.2499999999999822,
-      "phase": 1.8333333333333162
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999954
     },
     {
       "foot": "left",
-      "speed": 0.8838834764832271,
-      "phase": 0.8367430244042227
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999963
     },
     {
       "foot": "right",
-      "speed": 0.8838834764831738,
-      "phase": 1.8384776310851993
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999919
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999963
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000027,
+      "phase": 1.8399999999999928
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999996,
+      "phase": 0.8399999999999999
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000027,
+      "phase": 1.8400000000000016
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999999
+    },
+    {
+      "foot": "right",
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999963
+    },
+    {
+      "foot": "left",
+      "speed": 2.1213203435596384,
+      "phase": 0.8485281374238549
     }
   ]
 }
