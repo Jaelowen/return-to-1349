@@ -17,6 +17,7 @@ const files = new Map([
   ['/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg', resolve(root, 'src/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg')],
   ['/backlund', resolve(root, '../art-source/Backlund/scripts/backlund-preview.html')],
   ['/backlund-street.glb', resolve(root, '../art-source/Backlund/backlund-street.glb')],
+  ['/saint-samuel-cathedral.glb', resolve(root, '../art-source/Backlund/saint-samuel-cathedral.glb')],
   ['/backlund-cameras.json', resolve(root, '../art-source/Backlund/validation/camera-route.json')],
 ]);
 const server = createServer((req, res) => {
@@ -26,7 +27,7 @@ const server = createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400); res.end(); return; }
-  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'fog-noise', 'fog-shaders', 'overcast-sky', 'street-atmosphere-settings'];
+  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'cathedral-controller', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'fog-noise', 'fog-shaders', 'overcast-sky', 'street-atmosphere-settings'];
   const moduleName = pathname.match(/^\/roam\/modules\/([a-z-]+)\.js$/)?.[1];
   if (moduleName && roamModules.includes(moduleName)) {
     const sourcePath = moduleName === 'three-setup'

@@ -6,7 +6,7 @@ import { runInNewContext } from 'node:vm';
 
 const bundle = await build({entryPoints: [new URL('../src/sub-pack-2/roam/helpers/model-file-cache.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false});
 const { ModelFileCache } = await import('data:text/javascript;base64,' + Buffer.from(bundle.outputFiles[0].text).toString('base64'));
-const manifestBundle = await build({entryPoints: [new URL('../src/sub-pack-2/roam/assets/model-assets.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false, define: {__WALK_MODEL_URL__: '"https://cos/character.glb"', __STREET_MODEL_URL__: '"https://cos/street.glb"'}});
+const manifestBundle = await build({entryPoints: [new URL('../src/sub-pack-2/roam/assets/model-assets.ts', import.meta.url).pathname], bundle: true, platform: 'node', format: 'esm', write: false, define: {__WALK_MODEL_URL__: '"https://cos/character.glb"', __STREET_MODEL_URL__: '"https://cos/street.glb"', __CATHEDRAL_MODEL_URL__: '"https://cos/cathedral.glb"'}});
 const { MODEL_ASSETS } = await import('data:text/javascript;base64,' + Buffer.from(manifestBundle.outputFiles[0].text).toString('base64'));
 const md5 = bytes => createHash('md5').update(bytes).digest('hex');
 function glb(label) {
@@ -16,7 +16,7 @@ function glb(label) {
   bytes.writeUInt32LE(json.length, 12); bytes.writeUInt32LE(0x4e4f534a, 16); json.copy(bytes, 20);
   return bytes;
 }
-const fixtures = {street: glb('street'), character: glb('character')};
+const fixtures = {street: glb('street'), cathedral: glb('cathedral'), character: glb('character')};
 const assets = Object.entries(fixtures).map(([id, bytes]) => ({id, version: 'v1', url: `https://cos/${id}.glb`, byteLength: bytes.length, md5: md5(bytes)}));
 let files, downloads, operations, options, directoryExists;
 function reset(initial = []) {
@@ -81,17 +81,17 @@ async function test(name, fn) {
   results.push({name, passed: true}); console.log('PASS', name);
 }
 
-await test('Configured sizes, MD5 and versions match both delivered GLBs', async () => {
-  for (const [key, path] of Object.entries({street: '../../art-source/Backlund/backlund-street.glb', character: '../../art-source/audrey-walk-variants/audrey-walk-variants.glb'})) {
+await test('Configured sizes, MD5 and versions match all three delivered GLBs', async () => {
+  for (const [key, path] of Object.entries({street: '../../art-source/Backlund/backlund-street.glb', cathedral: '../../art-source/Backlund/saint-samuel-cathedral.glb', character: '../../art-source/audrey-walk-variants/audrey-walk-variants.glb'})) {
     const bytes = readFileSync(new URL(path, import.meta.url)); const asset = MODEL_ASSETS[key];
     assert.equal(bytes.length, asset.byteLength); assert.equal(md5(bytes), asset.md5);
     assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0, 16), asset.version);
   }
 });
-await test('First launch saves both; new loader with retained disk makes zero downloads', async () => {
+await test('First launch saves all three; new loader with retained disk makes zero downloads', async () => {
   reset(); const first = new ModelFileCache();
   for (const asset of assets) assert.deepEqual(Buffer.from(await first.load(asset)), fixtures[asset.id]);
-  assert.equal(downloads.length, 2); assert.ok(first.records.every(r => r.source === 'download' && r.cacheStatus === 'saved'));
+  assert.equal(downloads.length, 3); assert.ok(first.records.every(r => r.source === 'download' && r.cacheStatus === 'saved'));
   assert.ok(operations.filter(([op, p]) => op === 'copy').every(([, p]) => p.endsWith('.part')));
   first.dispose(); reset([...files]); options.networkFail = true;
   const cold = new ModelFileCache();

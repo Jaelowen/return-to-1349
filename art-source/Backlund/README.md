@@ -75,3 +75,17 @@ For Khronos validation, install `gltf-validator@2.0.0-dev.3.10` in a temporary d
 
 Final street GLB SHA-256:
 `4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632`
+
+## Modular Saint Samuel Cathedral (2026-11-22)
+
+Saint Samuel Cathedral has been extracted into its own modular asset (`saint-samuel-cathedral.blend` / `saint-samuel-cathedral.glb`) placed at the northern end of the crossroads (`Blender (0.0, 42.0, 0.16)` = `glTF (0.0, 0.16, -42.0)`), facing south down Phelps Street toward the intersection. The legacy northwest placeholder (`05_Saint_Samuel`) was removed from `backlund-street.glb`, and the northern street arm was adapted to join the stone plaza and steps.
+
+### Cathedral Scripts & Contracts
+
+- `scripts/build_saint_samuel.py` (1,489 lines): builds the modular cathedral `.blend` and exports `saint-samuel-cathedral.glb` (plus updates/builds the relocated street layout in `build_backlund.py` / `export_backlund.py`).
+- `scripts/validate_and_render_cathedral.py` (430 lines): re-imports `saint-samuel-cathedral.glb` in Blender, checks door hinge drift (`0.0 m`), closed center gap (`0.0762 m`), open clear gap (`3.5034 m`), `Door_Open` / `Door_Close` animation curves (`0 <-> ±95°`), raycast-open verification of all seven front-wall apertures (`StarLight_01`..`StarLight_07` / `StarLight_Mat_01`..`StarLight_Mat_07`), and Cycles GPU renders (`previews/01-overview.png`, `07-cathedral-street-approach.png`, `08-cathedral-exterior-plaza.png`, `09-cathedral-doors-open.png`, `10-cathedral-interior-nave.png`, `11-cathedral-altar-emblem.png`).
+
+### Verified Modular Outputs (2026-11-22)
+
+- `saint-samuel-cathedral.glb`: `6,536,088` bytes (`6.233 MiB`), MD5 `849711a9ba0b2522f337bb121f870dda`, SHA-256 `e8b2a8647d644a2e9ef1118d77a228db888938e391599e845e0fa1a078288c69`, Khronos `gltf-validator@2.0.0-dev.3.10` **0 errors / 0 warnings** (`200` infos, `85,908` reimported triangles, `180` meshes, `21` materials, `2` embedded JPEG textures, animations `["Door_Open", "Door_Close"]`, `extensionsUsed: []`).
+- `backlund-street.glb` (north-arm updated): `44,793,504` bytes, MD5 `2efb8dbeb9e2667a43131bfe47becbf1`, SHA-256 `9b94e16bbd18587a1a00ffeba088dc2ac20dcc5ded3ce149640cfd6eb402af93`, Khronos validator **0 errors / 0 warnings** (`88` infos, `274,928` triangles, `5` meshGroups, `16` tangents repaired).

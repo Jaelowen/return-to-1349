@@ -1,0 +1,58 @@
+{
+  "blend_path": "/home/ubuntu/wechat-modeling/saint-samuel/cycle2/saint-samuel-cathedral.blend",
+  "glb_path": "/home/ubuntu/wechat-modeling/saint-samuel/cycle2/saint-samuel-cathedral.glb",
+  "glb_bytes": 6536088,
+  "glb_mib": 6.233,
+  "total_tris": 86322,
+  "mesh_objects": 180,
+  "local_bbox_blender": {
+    "min": [
+      -11.75,
+      -7.0,
+      -0.05
+    ],
+    "max": [
+      11.75,
+      37.075,
+      30.7
+    ]
+  },
+  "world_bbox_blender": {
+    "min": [
+      -11.75,
+      35.0,
+      0.11
+    ],
+    "max": [
+      11.75,
+      79.075,
+      30.86
+    ]
+  },
+  "zero_length_tangents_repaired": 0,
+  "starlight_raycast_open": {
+    "StarLight_01": true,
+    "StarLight_02": true,
+    "StarLight_03": true,
+    "StarLight_04": true,
+    "StarLight_05": true,
+    "StarLight_06": true,
+    "StarLight_07": true
+  },
+  "extensions_used": [],
+  "extensions_required": [],
+  "gltf_animations": [
+    "Door_Open",
+    "Door_Close"
+  ],
+  "gltf_images": 2,
+  "gltf_materials": 21,
+  "anchors": [
+    "Cam_Cutscene_Door",
+    "Cam_Cutscene_Sanctuary",
+    "Cam_Cutscene_StarLight",
+    "Trigger_Altar_Sanctuary",
+    "Trigger_Church_Door",
+    "Trigger_Hall_Entry"
+  ]
+}

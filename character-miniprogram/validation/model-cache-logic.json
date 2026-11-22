@@ -1,13 +1,13 @@
 {
-  "testedAt": "2026-11-19T04:01:23.620Z",
+  "testedAt": "2026-11-22T15:27:17.482Z",
   "environment": "Node wx filesystem/download mock; native simulator verified separately",
   "results": [
     {
-      "name": "Configured sizes, MD5 and versions match both delivered GLBs",
+      "name": "Configured sizes, MD5 and versions match all three delivered GLBs",
       "passed": true
     },
     {
-      "name": "First launch saves both; new loader with retained disk makes zero downloads",
+      "name": "First launch saves all three; new loader with retained disk makes zero downloads",
       "passed": true
     },
     {

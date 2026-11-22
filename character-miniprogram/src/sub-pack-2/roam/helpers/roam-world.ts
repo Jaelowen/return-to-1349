@@ -1,20 +1,27 @@
 import data from '../assets/backlund-collision.json';
 type Point = { x: number; z: number };
 type Plane = { x: number; z: number; d: number };
-type Solid = { name: string; top: number; planes: Plane[] };
+type Solid = { name: string; top: number; planes: Plane[]; toggleable?: boolean; disabled?: boolean };
 const EPS = 1e-7;
 
 /** Convex footprint sweeps: continuous collision, followed by tangential sliding. */
 export class RoamWorld {
   readonly sourceHash = data.sha256;
+  readonly cathedralHash = (data as { cathedralSha256?: string }).cathedralSha256 ?? '';
   readonly solids: Solid[] = data.solids.map(s => {
     let points = s.points;
     const area = points.reduce((a,p,i) => { const q=points[(i+1)%points.length]; return a+p[0]*q[1]-q[0]*p[1]; },0);
     if (area < 0) points = [...points].reverse();
-    return { name: s.name, top: s.top, planes: points.map((p,i) => {
-      const q=points[(i+1)%points.length], dx=q[0]-p[0], dz=q[1]-p[1], len=Math.hypot(dx,dz);
-      const x=dz/len,z=-dx/len; return { x,z,d:x*p[0]+z*p[1] };
-    }) };
+    return {
+      name: s.name,
+      top: s.top,
+      toggleable: (s as { toggleable?: boolean }).toggleable === true,
+      disabled: false,
+      planes: points.map((p,i) => {
+        const q=points[(i+1)%points.length], dx=q[0]-p[0], dz=q[1]-p[1], len=Math.hypot(dx,dz);
+        const x=dz/len,z=-dx/len; return { x,z,d:x*p[0]+z*p[1] };
+      }),
+    };
   });
   private floorGrid = new Map<string, number[]>();
   constructor() {
@@ -25,7 +32,15 @@ export class RoamWorld {
         }
     });
   }
-  ground(x: number,z: number,ceiling = .8): number | undefined {
+  setCathedralDoorsOpen(open: boolean): boolean {
+    let changed = false;
+    for (const s of this.solids) {
+      if (!s.toggleable) continue;
+      if (!!s.disabled !== open) { s.disabled = open; changed = true; }
+    }
+    return changed;
+  }
+  ground(x: number,z: number,ceiling = 1.5): number | undefined {
     let highest: number | undefined;
     for(const i of this.floorGrid.get(`${Math.floor(x/4)},${Math.floor(z/4)}`)||[]) {
       const t=data.floors[i], ax=t[0],az=t[2],bx=t[3],bz=t[5],cx=t[6],cz=t[8];
@@ -58,7 +73,7 @@ export class RoamWorld {
       for(let iteration=0;iteration<5;iteration++) {
         let nearest: ReturnType<RoamWorld['sweep']>;
         for(const solid of this.solids) {
-          if(solid.top<y+.3)continue;
+          if(solid.disabled||solid.top<y+.3)continue;
           const hit=this.sweep(solid,p,remaining,radius);
           if(hit&&(!nearest||hit.time<nearest.time))nearest=hit;
         }
@@ -81,6 +96,7 @@ export class RoamWorld {
   cameraFraction(from: {x:number;y:number;z:number},to: {x:number;y:number;z:number},radius=.18) {
     let fraction=1;
     for(const s of this.solids) {
+      if(s.disabled)continue;
       let enter=0,exit=1;
       const planes=[...s.planes.map(n=>({d:n.d+radius,a:n.x,b:0,c:n.z})),
         {d:s.top+radius,a:0,b:1,c:0},{d:radius,a:0,b:-1,c:0}];

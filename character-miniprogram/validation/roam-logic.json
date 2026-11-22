@@ -1,8 +1,9 @@
 {
-  "testedAt": "2026-11-19T03:56:45.792Z",
-  "sourceHash": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
-  "solids": 68,
-  "floorTriangles": 1542,
+  "testedAt": "2026-11-22T15:27:17.023Z",
+  "sourceHash": "9b94e16bbd18587a1a00ffeba088dc2ac20dcc5ded3ce149640cfd6eb402af93",
+  "cathedralSha256": "e8b2a8647d644a2e9ef1118d77a228db888938e391599e845e0fa1a078288c69",
+  "solids": 116,
+  "floorTriangles": 1390,
   "results": [
     {
       "name": "Independent fingers, camera-relative steering every frame, persistent camera angle",
@@ -34,6 +35,14 @@
     },
     {
       "name": "Frame-time independence and long-frame clamp",
+      "passed": true
+    },
+    {
+      "name": "Saint Samuel Cathedral steps, portico flanks, toggleable doors, aisles & sanctuary",
+      "passed": true
+    },
+    {
+      "name": "Headless real saint-samuel-cathedral.glb doors, StarLight_01..07, anchors & dispose",
       "passed": true
     }
   ],

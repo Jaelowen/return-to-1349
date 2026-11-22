@@ -1,0 +1,159 @@
+{{SpoilerBanner|2}}
+{{Group_Tabs}}
+{{Organization_template
+|chinese = 黑夜女神教会
+|image1 = Evernight_Goddess_Emblem.jpg
+|founder = [[Evernight Goddess]]
+|founded = [[Third Epoch]]
+|alignment = Neutral
+|type =  [[List of Orthodox Organizations#Founded in the Third Epoch|Orthodox]]
+|god_worshipped = [[Evernight Goddess]]
+|pathways = {{Pathway/Multi|Darkness|Death|Twilight Giant|{{Nested|Fool|note={{c|Incomplete}}}}|{{Nested|Hermit|note={{c|Incomplete}}}}}}
+|domain = 
+*[[Northern Continent]]
+**[[Loen Kingdom]]
+*[[Southern Continent]]
+**[[East Balam]]
+**[[Highlands Kingdom]]<ref name="2.302">{{Cite Book|2|302}}</ref>
+|headquarter = Cathedral of Serenity at Amantha Mountain Range, Winter County, [[Loen Kingdom]]
+|related_group = 
+*[[Nighthawks]]
+*[[Nighthawks#Red Gloves|Red Gloves]]
+*[[Church of the God of Combat]] {{c|Taken over since 1352}}
+|pope = 
+*[[Dabomachie]] 
+*[[Marianne]]{{status|dead}} {{c|Former}}
+|archbishops=
+*[[Arianna]]
+*[[Anthony Stevenson]]
+*[[Ilya]]
+|high-ranking deacons=
+*[[Crestet Cesimir]]
+*[[Leonard Mitchell]]
+|notable_members=[[Ince Zangwill]]{{status|dead}} {{c|Former}}
+|enemie(s)=
+*[[Church of the God of Combat]] {{c|Until 1352}}
+*[[Eggers Family]]<ref name="1.697">{{Cite Book|1|697}}</ref>
+*[[Numinous Episcopate]]
+*[[Rose School of Thought|Rose School of Thought's Indulgence Faction]]
+*[[Outer Deities|Outer Deities' Believers]]
+*[[Church of the Ancient Sun God]]{{status|dead}}
+|novel=
+<li>{{Cite Book|1|3}} {{c|Mentioned}}</li>
+<li>{{Cite Book|2|4}} {{c|Mentioned}}</li>
+|status=Merged with the [[Church of the God of Combat]] and the [[Church of Death]] to form the [[Church of the Eternal Darkness]] {{c|Post-[[The Apocalypse]]}}
+}}
+{{quote|quote = Praise the Lady!|speaker = An Evernight believer|source= {{Cite Book|1|26}}|theme=Book1}}
+The [[Church of the Evernight Goddess]] was officially founded after the Cataclysm in the [[Third Epoch]]. They helped humanity through the Cataclysmic Era.
+
+This organization is in control of the [[Darkness Pathway]] and is one of the [[List of Orthodox Organizations|Eight Orthodox Churches]]. Along with the [[Church of the Lord of Storms]] and the [[Church of the God of Steam and Machinery]], the three churches are influential throughout the [[Loen Kingdom]]. However, after the [[1350 World War|World  War]] in the [[Fifth Epoch]], the Church of the God of Steam and Machinery was expelled from the Kingdom.
+
+{{SpoilerToggle/context|
+After [[The Apocalypse]], the [[Church of the Evernight Goddess]] merged with the [[Church of the God of Combat]] and the [[Church of Death]] to form the [[Church of the Eternal Darkness]].<ref name="2.1179">{{Cite Book|2|1179}}</ref>
+}}
+
+==Overview==
+The Church is at odds with the [[Church of the God of Combat]] since its foundation.<ref>{{Cite Book|1|145}}</ref><ref name="1.697" /> But after the death of the [[God of Combat]], the [[Church of the Evernight Goddess]] took over the Church of the God of Combat.
+
+The [[Church of the Evernight Goddess]] has thirteen archbishops and nine high-ranking deacons who make up the upper echelons of the church, convening at a Council of Cardinals. The twenty-two ladies and gentlemen are all equal in terms of their rankings. They only follow the orders of the [[Evernight Goddess]], and are only answerable to the Pope. The Church uses the [[Chanis Gate]] to contain various [[Sealed Artifact|Sealed Artifacts]].
+
+==Sacred Emblem==
+[[File:Sacred Emblem - Church of the Evernight Goddess2.png|center|frameless]]
+The symbol of the [[Church of the Evernight Goddess]] is the ''Dark Sacred Emblem''. Its base is black, with a crimson half-moon that is surrounded by radiant points of light.<ref>{{Cite Book|1|260}}</ref>
+
+After the [[1350 World War]], the symbol changed the crimson moon to that of stars since the Goddess gave up her authority on the [[Moon Pathway]].
+{{clear}}
+==Headquarters==
+The headquarters, as well as their Holy Cathedral, is the <u>Cathedral of Serenity</u>. It is located in the Amantha mountain range, Winter County, [[Loen Kingdom]].<ref>{{Cite Book|1|364}}</ref>
+
+==Prayer Gesture==
+Their prayer gesture is to tap their chest four times, drawing a clockwise circle.<ref>{{Cite Book|1|992}}</ref> Sometimes, believers won’t draw four stars on their chests; at most, they’ll just go through the final motions.<ref>{{Cite Book|1|1324}}</ref>
+
+==History==
+According to [[Snowman]], the Church appeared earlier than the historical records and can be traced back to the [[Third Epoch]], but it existed in the form of a secret organization.<ref>{{Cite Book|1|1064}}</ref>
+
+According to [[Mobet Zoroast]], the [[Church of the Evernight Goddess]]’s archenemies were the [[Church of the God of Combat]] and the [[Southern Continent]]’s [[Eggers Family]].<ref name="1.697" /> He also said that in the [[Fourth Epoch]] when deities directly walked the land, the [[Divine Kingdoms|divine kingdom]] of the [[Evernight Goddess]] was the [[Divine Kingdoms|Tenebrous Heaven]] in the Amantha mountain range, and was separated from the real world by an illusory door. When the deities no longer walked the land, “Her” kingdoms became the headquarters of "Her" respective Church.<ref>{{Cite Book|1|698}}</ref>
+
+According to [[Old Neil]], the [[Moses Ascetic Order]] had a very good relationship with the Church before their fall. Their beliefs and results on [[Ritualistic Magic|ritualistic magic]] have heavily influenced the Church.<ref>{{Cite Book|1|51}}</ref>
+
+Starting in 1194 of the [[Fifth Epoch]], after [[Roselle Gustav|Roselle]] discovered a new, safer sea route to the [[Southern Continent]], this discovery jumpstarted the colonization of the Southern Continent, and the Orthodox Churches began to spread their influence there. The church, along with the [[Church of the Lord of Storms]], has domains in [[East Balam]].
+
+During Fall 1350, the [[Church of the God of Combat]], along with the [[Feysac Empire]], attacked [[Backlund]], provoking the [[Loen Kingdom]] to declare war against the Feysac Empire.<ref>{{Cite Book|1|1082}}</ref> The [[God of Combat]] intended to destabilize the [[anchor]]s of the [[Evernight Goddess]], in order to weaken "Her". 
+
+In Spring 1352, when the [[1350 World War]] had escalated further, a Battle of Gods took place above [[Backlund]].<ref>{{Cite Book|1|1251}}</ref><ref name=":22">{{Cite Book|1|1253}}</ref><ref>{{Cite Book|1|1258}}</ref> The [[God of Combat]] along with the [[Earth Mother]] invaded the [[Divine Kingdom]] of the [[Evernight Goddess]].<ref>{{Cite Book|1|1265}}</ref> However, "He" was betrayed by the [[Earth Mother]], resulting in "His" fall. The churches and the military of both sides were ordered to stop the battle and retreat.<ref>{{Cite Book|1|1266}}</ref>
+
+The [[Church of the God of Combat]] was subsequently taken over by the [[Church of the Evernight Goddess]].<ref>{{Cite Book|1|1276}}</ref> The [[Evernight Goddess]] decided to spare [[Beyonders]] of the [[Church of the God of Combat]] and the [[Feysac Empire]], and only kill those who were extremely loyal. They did not advertise the death of the [[God of Combat]].<ref>{{Cite Book|1|1274}}</ref> After the [[God of Combat]]'s fall, the [[Church of the Evernight Goddess]] frequently used "His" descendants' bloodline characteristic to satisfy the {{Seq|Nightwatcher|Sequence 4: Nightwatcher's Advancement Ritual|3=true}} in a sustainable manner.<ref>{{Cite Wechat|darkness_formulas|1}}</ref>
+
+The [[Church of the Evernight Goddess]] later extended its reach to the [[Highlands Kingdom]] due to the weakening influence of the [[Church of the Eternal Blazing Sun]] and the [[Church of the God of Steam and Machinery]] there because they supported the losing side in the World War.<ref name="2.302" />
+
+After [[The Apocalypse]], the [[Church of the Evernight Goddess]] merges with the [[Church of the God of Combat]] and the [[Church of Death]] to form the [[Church of the Eternal Darkness]].<ref name="2.1179"/>
+
+==Characteristics==
+The [[Church of the Evernight Goddess]] is known to promote gender equality between men and women.<ref name="1.753">{{Cite Book|1|753}}</ref><ref>{{Cite Book|1|773}}</ref> They believe that women should have the same standing in society as men.<ref>{{Cite Book|1|651}}</ref>
+
+The Church values marriage,<ref>{{Cite Book|1|857}}</ref> and seeks equal gender roles in families; women are not forced to take their husband's last names.<ref>{{Cite Book|1|732}}</ref>
+
+The Church's clergymen's attire is a black and red, double-breasted robe.<ref name="1.753" />
+
+Unlike the [[Church of the Lord of Storms]] and the [[Church of the God of Combat]], clergymen of the Evernight Goddess are prohibited from excessive drinking. They are required to reject distilled spirits, and can only drink champagne, beer, and red and white grape wine in moderation.<ref>{{Cite Book|1|819}}</ref>
+
+The Church is not a powerful force at sea.<ref>{{Cite Book|1|620}}</ref>
+
+==Pathways==
+===Complete===  
+*[[Darkness Pathway]]
+*[[Death Pathway]]
+*[[Twilight Giant Pathway]]
+
+===Incomplete===    
+*[[Hermit Pathway]]
+*[[Fool Pathway]]
+
+==Enforcement Divisions==
+{{main|Nighthawks}}    
+*'''Nighthawks:''' A division formed of Beyonders from the Church of the Evernight Goddess, they usually act undercover as law enforcement or security companies. They primarily deal with Beyonder-related crimes, cults, and influences.   
+**A Sequence 5 is qualified to be an enforcement division deacon or a diocese bishop. If they can gain the favour of a [[Sealed Artifact|Holy Artifact]], the Beyonder can even compete for the position of an archbishop or a high-ranking deacon.<ref>{{Cite Book|1|272}}</ref>
+*'''Red Gloves:''' The elite team that promoted from the Nighthawks. Their mission is to reinforce Nighthawk teams that have called for help, as well as to track down and arrest evildoers without any restrictions.
+
+==Festivals==
+The [[Church of the Evernight Goddess]] observes few festivals, with the most significant one being Winter Gifts Day. The second most important is the Mass held during the full moon, also known as the Moon Mass. The rest are just normal Masses and prayers on weekends. However, different dioceses and different cathedrals have their own patron saints and angels, which would have corresponding special festivals for them.<ref>{{Cite Book|1|754}}</ref>
+
+===Winter Gifts Day===
+[[File:Evernight Church.jpg|290px|thumb|White Gifts Day, 2023: "The crimson full moon rises, reflecting the earth, and everyone falls into a sweet dream, dreaming about themselves, dreaming about their parents, wives (husbands) and children, this is forever..."<ref>[https://weibo.com/7344384861/Nykh8hXSA 12-22-2023 Official Weibo Post]</ref>]]
+'''Winter Gifts Day''' is the Evernight Goddess’s holy memorial day. It is the longest night of every year, believed to be the birthday of the Evernight Goddess.
+
+On this day, all Evernight believers would head to a nearby cathedral to witness the sunset. When night falls, they would participate in Mass, enjoy a holy meal, listen to hymns, and engage in various activities.<ref>{{Cite Book|1|1189}}</ref>
+
+===Moon Mass===
+The '''Mass''' is held during the full moon. The believers will go to the church to remember the dead, and to celebrate and mourn the life of a loved one. They believe it will help them sleep in the Goddess’ nation and receive eternal peace. The priests will give water and bread, representing the loving grace of the Goddess; the food that people, both alive and dead, can share.<ref>{{Cite Book|1|18}}</ref>
+
+==List of Buildings==
+===Headquarters=== 
+* Cathedral of Serenity (Amantha mountain range, Winter County)
+
+===Dioceses===
+*Saint Selena Cathedral ([[Tingen City]])
+*Morse Cathedral (Morse Town, Awwa County)
+*Saint Samuel Cathedral  (North Borough, [[Backlund]])
+*Myriad Star Cathedral (Hillston Borough, Backlund)
+*''Unnamed small Evernight cathedral'' (Empress Borough, Backlund)<ref>{{Cite Book|1|1056}}</ref>
+*Sleep Cathedral ([[Map of the World|Dinos Island]])
+*''Unnamed Cathedral'' (Midseashire County, [[Midseashire]])<ref>{{Cite Book|1|1296}}</ref>
+*''Unnamed Cathedral'' (''Unknown City'', [[Midseashire]])<ref>{{Cite Book|1|1309}}</ref>
+*''Unnamed Cathedral'' ([[East Balam]])<ref>{{Cite Book|1|1392}}</ref>
+
+{{References}}
+==Translations==
+{{Translations
+|zh = 黑夜女神教会
+|th = ลัทธิเทพีรัตติกาล
+}}
+
+==Site Navigation==
+{{Related Church Navbox|Church of the Evernight Goddess}}
+{{Churches nav}}
+{{Indicator|Book1|Book2}}
+[[Category:Orthodox Organizations]]
+[[Category:Darkness Pathway Organizations]]
+[[Category:Religions]]
+[[Category:Fool Pathway Organizations]]

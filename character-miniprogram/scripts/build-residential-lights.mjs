@@ -43,9 +43,16 @@ for(const zone of zones){
   const sorted=candidates.filter(w=>w.position[1]<5&&w.side===side&&!windows.includes(w)).sort((a,b)=>Math.abs(a.position[along]*sign-depth)-Math.abs(b.position[along]*sign-depth));
   if(sorted[0]&&Math.abs(sorted[0].position[along]*sign-depth)<12)windows.push(sorted[0]);
  }
-  // Keep all previous choices, then add windows on the less populated side.
+  // Keep all previous choices, then balance both sides within available facade candidates.
+ const availableSideTotals=[-1,1].map(s=>candidates.filter(w=>w.side===s).length);
+ const quota=Math.min(Math.max(4,...[-1,1].map(s=>windows.filter(w=>w.zone===zone&&w.side===s).length)),...availableSideTotals);
  for(const side of [-1,1]){
-  const quota=Math.max(4,...[-1,1].map(s=>windows.filter(w=>w.zone===zone&&w.side===s).length));
+  while(windows.filter(w=>w.zone===zone&&w.side===side).length>quota){
+   let idx=-1;
+   for(let i=windows.length-1;i>=0;i--)if(windows[i].zone===zone&&windows[i].side===side){idx=i;break;}
+   if(idx===-1)break;
+   windows.splice(idx,1);
+  }
   const extra=candidates.filter(w=>w.side===side&&!windows.includes(w)).sort((a,b)=>a.position[1]-b.position[1]);
   while(windows.filter(w=>w.zone===zone&&w.side===side).length<quota&&extra.length)windows.push(extra.shift());
  }

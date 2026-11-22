@@ -61,7 +61,8 @@ try{
   check('All four corners of the actual 140m city lie inside full-strength fog, outside the fade band',bounds.max.x-bounds.min.x>=140&&bounds.max.z-bounds.min.z>=140&&corners.every(c=>c.clearance>=coverage.edgeFade+S.fog.coveragePadding-.001));
   // Preserve the full footprint when the city root moves: no origin/cross-street assumption.
   city.scene.position.set(31,0,-23);cityFog.fitCity(city.scene);
-  check('City fog fits translated model world bounds',Math.abs(cityFog.report().coverage.center[0]-31)<.001&&Math.abs(cityFog.report().coverage.center[1]+23)<.001);
+  const shiftedCenter=new THREE.Box3().setFromObject(city.scene).getCenter(new THREE.Vector3());
+  check('City fog fits translated model world bounds',Math.abs(cityFog.report().coverage.center[0]-shiftedCenter.x)<.001&&Math.abs(cityFog.report().coverage.center[1]-shiftedCenter.z)<.001&&Math.abs(shiftedCenter.x-(coverage.center[0]+31))<.001&&Math.abs(shiftedCenter.z-(coverage.center[1]-23))<.001);
   cityFog.dispose();
   const scene=new THREE.Scene(),sky=new OvercastSky(scene),camera=new THREE.PerspectiveCamera(55,2,.06,200),point=new THREE.Vector3(.2,.8,-.5);
   function projected(x,y,z){camera.position.set(x,y,z);camera.rotation.set(-.8,.4,0);camera.updateMatrixWorld(true);return point.clone().applyMatrix3(new THREE.Matrix3().setFromMatrix4(camera.matrixWorldInverse));}

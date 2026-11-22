@@ -56,12 +56,18 @@ export class RainyNight {
           // A small dry volume under the umbrella also keeps the silhouette readable.
           float dry=smoothstep(.8,1.18,length(vWorld.xz-player.xz));
           dry=mix(dry,1.,smoothstep(player.y+2.1,player.y+2.55,vWorld.y));
+          // Suppress rain streaks inside the enclosed Saint Samuel Cathedral interior.
+          float inCathZ=(1.-smoothstep(-47.4,-46.8,vWorld.z))*smoothstep(-78.8,-77.8,vWorld.z);
+          float inCathX=1.-smoothstep(9.8,10.5,abs(vWorld.x));
+          dry*=1.-inCathZ*inCathX;
           float light=0.;for(int i=0;i<${NIGHT.lamps.length};i++){
             float d=distance(lamps[i],vWorld);light+=pow(1.-smoothstep(0.,5.3,d),2.);
           }
+          float plazaMoon=smoothstep(-47.4,-46.0,vWorld.z)*(1.-smoothstep(-44.0,-36.0,vWorld.z))*(1.-smoothstep(10.0,13.5,abs(vWorld.x)));
           float shape=pow(max(0.,1.-abs(vUv.x*2.-1.)),1.3)*sin(vUv.y*3.14159);
-          float a=shape*rim*nearMask*dry*(opacity+min(light,1.)*lampBrightness);
-          gl_FragColor=vec4(mix(vec3(.60,.69,.78),vec3(1.,.78,.49),min(light,1.)),a);
+          float a=shape*rim*nearMask*dry*(opacity+min(light,1.)*lampBrightness+plazaMoon*.10);
+          vec3 baseCol=mix(vec3(.60,.69,.78),vec3(.78,.86,.98),plazaMoon*.75);
+          gl_FragColor=vec4(mix(baseCol,vec3(1.,.78,.49),min(light,1.)),a);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,

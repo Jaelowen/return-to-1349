@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-19T04:01:23.322Z",
+  "testedAt": "2026-11-22T15:27:19.532Z",
   "checks": [
     "Only two sources start",
     "A hundred periods do not reopen or restart a source",

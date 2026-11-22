@@ -1,0 +1,734 @@
+[
+  {
+    "category": "lore",
+    "url": "https://lordofthemysteries.fandom.com/zh/wiki/黑夜女神教会",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/lore/fandom-evernight-church.txt",
+    "bytes": 4537,
+    "sha256": "bd8138bed94f703e41a2d38a53a5cd6fec79b560b9db0a9db56095bfedd588fc"
+  },
+  {
+    "category": "lore",
+    "url": "https://lordofmysteries.wiki.gg/wiki/Church_of_the_Evernight_Goddess",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/lore/wikigg-evernight-church.txt",
+    "bytes": 12645,
+    "sha256": "85dbb61f9c4ca61b35d1892f000f7812e9a07c391936dcf0cc146d8f4466800a"
+  },
+  {
+    "category": "lore",
+    "url": "https://www.sobqg.com/read/guimizhizhu/17860385.html",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/lore/sobqg-saint-samuel-prayer-hall.txt",
+    "bytes": 9666,
+    "sha256": "9896a407112f4712f8f181ab019ee0649d87804101f826fd7de8a55e153eb462"
+  },
+  {
+    "category": "lore",
+    "url": "https://h5.if.qidian.com/h5/workSet/main?albumId=131&bookId=1010868264&catelogId=69153",
+    "status": "failed",
+    "reason": "HTTP 200 returns client-side SPA shell ('正在打开中'); workSet requires interactive JS/login"
+  },
+  {
+    "category": "official_symbol",
+    "url": "https://lordofmysteries.wiki.gg/images/Sacred_Emblem_-_Church_of_the_Evernight_Goddess2.png?230ae4",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/evernight-sacred-emblem-hd.png",
+    "bytes": 3420706,
+    "sha256": "55f04a3270baab1ef7726960abc8701250b8eb4224e0251b4875b6f0812d9635",
+    "image": {
+      "format": "PNG",
+      "width": 2480,
+      "height": 2339
+    }
+  },
+  {
+    "category": "official_symbol",
+    "url": "https://lordofmysteries.wiki.gg/images/Evernight_Goddess_Emblem.jpg?10b613",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/evernight-goddess-emblem.jpg",
+    "bytes": 94974,
+    "sha256": "340a67aec51029bdabf0dc9059cd2d27a8ebb77479e2b9ff130b3006b8c37b06",
+    "image": {
+      "format": "JPEG",
+      "width": 690,
+      "height": 976
+    }
+  },
+  {
+    "category": "official_wiki",
+    "url": "https://lordofmysteries.wiki.gg/images/Evernight_Church.jpg?fe4dff",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/evernight-church-wiki.jpg",
+    "bytes": 843641,
+    "sha256": "c16247997211d968db4035e16cad309f2c2fe6377f12502c56f8f21b7b67f83d",
+    "image": {
+      "format": "JPEG",
+      "width": 2000,
+      "height": 1134
+    }
+  },
+  {
+    "category": "donghua_saint_selena",
+    "url": "https://lordofmysteries.wiki.gg/images/Donghua_Concept_Art_-_Saint_Selena_Cathedral.jpg?8bd6e7",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/donghua/donghua-saint-selena-cathedral.jpg",
+    "bytes": 761799,
+    "sha256": "d7c3d2e54afedd099d8b62fd48b05d6129e5d4a2b7a5fc864e87e897f80811c9",
+    "image": {
+      "format": "JPEG",
+      "width": 2610,
+      "height": 1080
+    },
+    "note": "Tingen Saint Selena Cathedral — atmosphere reference only; do not conflate with Backlund Saint Samuel Cathedral."
+  },
+  {
+    "category": "ggac_contest",
+    "url": "https://wx3.sinaimg.cn/large/00760y5Dgy1i784z867k6j31kv0qskbb.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/ggac/huamu-saint-samuel-cathedral.jpg",
+    "bytes": 745065,
+    "sha256": "d0441f9f9cd8eca5ecbf1cdff5f1f2a4ad0293abe2b78e03ae92c4c88f4434fa",
+    "image": {
+      "format": "JPEG",
+      "width": 2047,
+      "height": 964
+    },
+    "page_url": "https://www.sina.cn/news/detail/5232157016722156.html",
+    "title": "#诡秘之主#神图第一弹图1《贝克兰德·圣赛缪尔教堂》G站ID：花木图2《莫雷蒂家的晚餐》G站ID：白金好多水图3《总有些事高于其他》G站ID：不才雨晴图4《祂的神国》G站ID：画师JW图5《Checkmate》G站ID：Haku白槿图6《灰雾之上——塔罗会的最后晚餐》G站ID：不想当画家的leo阅文集团诡秘之主 x G ​_新浪新闻",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx2.sinaimg.cn/large/744afdd7gy1hyvrv5a57cj21c02007wh.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-01.jpg",
+    "bytes": 1245214,
+    "sha256": "234670d203fb86b23cc0ed876496564be6a311465a0afdcd243a338b0b9f00b5",
+    "image": {
+      "format": "JPEG",
+      "width": 1728,
+      "height": 2592
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx3.sinaimg.cn/large/744afdd7gy1hyvrv57a4mj21c02001kx.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-02.jpg",
+    "bytes": 1051923,
+    "sha256": "4d507f0d868fec1c51517ea101eed322aebd49c0ac3f254dfc810ce019c8d8ea",
+    "image": {
+      "format": "JPEG",
+      "width": 1728,
+      "height": 2592
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx4.sinaimg.cn/large/744afdd7gy1hyvrv56wpoj21c0200noi.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-03.jpg",
+    "bytes": 1018568,
+    "sha256": "90a95b3cf5aee6e8c3da3c4f18366e6fd1a20c52cd3266a964fcb32e238e081a",
+    "image": {
+      "format": "JPEG",
+      "width": 1728,
+      "height": 2592
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx1.sinaimg.cn/large/744afdd7gy1hyvrv54dkfj22001c04le.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-04.jpg",
+    "bytes": 854146,
+    "sha256": "81f7e0533babd9743df043272bcaefcbda150b3f010a343552100bb4be770f5e",
+    "image": {
+      "format": "JPEG",
+      "width": 2592,
+      "height": 1728
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx2.sinaimg.cn/large/744afdd7gy1hyvrv5abd8j22001c01kx.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-05.jpg",
+    "bytes": 1067392,
+    "sha256": "dad4456d39a7c2b1e22b99a05cfae162c9bb15641f816f3262a29c0dfa4d10c4",
+    "image": {
+      "format": "JPEG",
+      "width": 2592,
+      "height": 1728
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx3.sinaimg.cn/large/744afdd7gy1hyvrv55ao4j22001c01kx.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-06.jpg",
+    "bytes": 1101308,
+    "sha256": "04df89be6f7e4c88cf0bb53fda53231bfb12a73e05ad18ba9540b16fd2f45d26",
+    "image": {
+      "format": "JPEG",
+      "width": 2592,
+      "height": 1728
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx4.sinaimg.cn/large/744afdd7gy1hyvrv59cxtj22001c04qp.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-07.jpg",
+    "bytes": 1153765,
+    "sha256": "8dd347b8e6e98f3b87e9f48c399b7ce2d57fe52352e7648152b03ec5c3c9c84c",
+    "image": {
+      "format": "JPEG",
+      "width": 2592,
+      "height": 1728
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "official_artbook",
+    "url": "https://wx1.sinaimg.cn/large/744afdd7gy1hyvrv58lp7j22001c0nm9.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/artbook-poster-08.jpg",
+    "bytes": 935572,
+    "sha256": "450a284c667689aec03f2ff512281d60fc360c03024b2a3b57fdbfa750c762e5",
+    "image": {
+      "format": "JPEG",
+      "width": 2592,
+      "height": 1728
+    },
+    "page_url": "https://www.sina.cn/news/detail/5137614024476913.html",
+    "fetched_via": "china_server_ssh"
+  },
+  {
+    "category": "lore",
+    "url": "https://www.ajshu.com/xuanhuan/guimizhizhu/111716.html",
+    "status": "failed",
+    "reason": "Mac DNS failed; China server probe: <urlopen error timed out>"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23058/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23058-starter-cathedral-nave-crypt.glb",
+    "bytes": 517776,
+    "sha256": "2c4d37ae1baca5d4b30fc1a87e1572ce5432c5ae649cea2b09b97b0b555106f1"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22941/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22941-rose-window-wall.glb",
+    "bytes": 156904,
+    "sha256": "0fe3d2d2dbf14faa0102863ba19ced98d36a385fe867e3da916090a7e41f8d39"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22943/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22943-transept-gable-wall.glb",
+    "bytes": 91552,
+    "sha256": "3e907d25f76b03561432da71748ea72ac3c06d2010e10aec9ae056bcd56f0a89"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22942/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22942-apse.glb",
+    "bytes": 141140,
+    "sha256": "c63f3ed87195dc0fd4182f733fa6c0cd70f6f92baf724547b653ddbff0d392b1"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22938/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22938-nave-bay.glb",
+    "bytes": 115928,
+    "sha256": "29e134def6fe253fa73bf3c4bb01d90338396dbef7857aa0e98223d049402e96"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22935/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22935-nave-bay-blind.glb",
+    "bytes": 94500,
+    "sha256": "7294925865230dc3a0c543bc5973c74837ec0e6839af802c8e7d24c987ea9d3c"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22937/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22937-aisle-bay.glb",
+    "bytes": 39624,
+    "sha256": "6b68c285f69e3acc8bdc174a8a66751afc067615a4a526e1b7886a26cce6802e"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22934/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22934-aisle-bay-door.glb",
+    "bytes": 49244,
+    "sha256": "00aaab64ea5f87a8f2a4da8cdc233b2ab66e0f2fa5fc985f3995cf10feb826e3"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22940/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22940-pointed-arch.glb",
+    "bytes": 57068,
+    "sha256": "759a2651f89706a5add08a10f7d03033b90f62df70850ee644878a5c78872996"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22953/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22953-crossing-pier.glb",
+    "bytes": 52728,
+    "sha256": "b972543bf5d3a64c4043ec39dc5db12ecb94878348c15f9edbd9722081cc31c5"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22936/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22936-flying-buttress.glb",
+    "bytes": 36764,
+    "sha256": "1dd6de398717fae0c5ca993ba077f11ed8f6f0c897e26c4872cec5af1bc6e16f"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22939/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22939-buttress.glb",
+    "bytes": 7120,
+    "sha256": "259c6e9dde919ed152894898b5b358c222d5eaa937b0fdec15e2ec94b5f1899d"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22950/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22950-bell-tower-base.glb",
+    "bytes": 49176,
+    "sha256": "93ae4d345394f175ef0501f5e64a98557a2692f22b0ba8741c5e7d19da0b7ef4"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22947/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22947-bell-tower-stage.glb",
+    "bytes": 229312,
+    "sha256": "78e8bf91185a9ee51d49ba36f60df20a7acc2d34d9ad03f793ab99acbe64a061"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22951/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22951-bell-tower-parapet.glb",
+    "bytes": 495404,
+    "sha256": "13522fd4ca47a5a7e5542b27b6b10f843a7281fcd635521fabcd0347ebd00704"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22948/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22948-spire.glb",
+    "bytes": 84008,
+    "sha256": "2df3c494574c99dca8a739755838ff0875ec90479ee95dbf417c79ce5de1e0ff"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22954/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22954-rib-vault-tile-nave.glb",
+    "bytes": 112500,
+    "sha256": "e9ff4a6c7df86a58d4f7f488a6fb25e2a6036bdeaa5177eb3927251e932959bc"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22955/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22955-rib-vault-tile.glb",
+    "bytes": 99024,
+    "sha256": "11fda2870c53fa588a63f4a48be41beb49e03e999505869191f777f284c99ae3"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22966/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22966-nave-floor-tile.glb",
+    "bytes": 13248,
+    "sha256": "e66afbc8dd3e93e2fa8803f767c19e37c2bd0e8182685a8327d23ebaf5ad68b3"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22967/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22967-nave-roof-bay.glb",
+    "bytes": 13496,
+    "sha256": "810eb9c41e3893d9207c48224e73bb65c444b01ac97e0b0afc662afcd64abd63"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22968/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22968-aisle-roof-bay.glb",
+    "bytes": 7496,
+    "sha256": "15d73c9573118d9ed23da94b0209e140be4e0eb775d65a552de328736df1d974"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22964/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22964-pinnacle.glb",
+    "bytes": 17240,
+    "sha256": "1d6da7005dbe5cfb29799fa69d12ef49822421233e5bb13f8c125b8f90d0b2a7"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22965/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22965-gothic-parapet.glb",
+    "bytes": 112460,
+    "sha256": "07d612b9d33b0ddd55d0193d1bfff5702a62e173be9fc275b2b491f2902367fe"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22963/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22963-gargoyle-cornice.glb",
+    "bytes": 23524,
+    "sha256": "8da0d70c00bbf0155141f0516159aa33145de7aa90d2c20c97d07e382fc0c04a"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22945/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22945-lancet-window.glb",
+    "bytes": 33988,
+    "sha256": "f7bf02cd43b9266ef9a4a4771c90c92c7563c511d612bc56d40ca8669ae3075d"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22946/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22946-rose-window.glb",
+    "bytes": 33564,
+    "sha256": "22d602ab9e95483dd71ad525e972b40810bbf07a746178f813472bd8680b639d"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22949/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22949-tracery-panel.glb",
+    "bytes": 42152,
+    "sha256": "c4fec2c7b8c3a05836e02c8ec8c0d86fe485785432de5b20c32b30c819d111a4"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22956/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22956-portal-door.glb",
+    "bytes": 60976,
+    "sha256": "e7508f62ba4e262a7ec52f3f936697079062b8a8913659761b5d6ba40c5afb26"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22957/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22957-portal-door-open.glb",
+    "bytes": 66696,
+    "sha256": "36408d61b7942793d206af954fcdc90139b3501ae41b7f9b6d525e9e5a413c0b"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22958/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22958-postern-door.glb",
+    "bytes": 23872,
+    "sha256": "4c253170ca875bcdedea663aed98c0aff2d03cf6d51d090345510d84c5e6067b"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/22999/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/22999-pew.glb",
+    "bytes": 11004,
+    "sha256": "a9a77346670e73dcebee8ea6b9080ee666f5c1f563af76b5fbc4e8752437d32a"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23002/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23002-altar.glb",
+    "bytes": 18372,
+    "sha256": "19be9a30e87e0bf0de73847ca48f2e86a6fd62247ba2cd2015fca2a062c3f766"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23000/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23000-pulpit.glb",
+    "bytes": 35320,
+    "sha256": "cc8b22d9a80e594323a1ff2b662ae0f2ae09c3939c5d99c6835d34b38866c569"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23004/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23004-confessional.glb",
+    "bytes": 28472,
+    "sha256": "1a7d45a4cdd4ed364958222c7fc49d8fec978bf031349fe58704d3768679cacc"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23003/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23003-candelabra.glb",
+    "bytes": 36148,
+    "sha256": "ac8f8fb1355e5e21d73197ae822dc7ba65772788b60ce031adafbc3587566983"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23013/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23013-iron-chandelier.glb",
+    "bytes": 88796,
+    "sha256": "9212dc93620e585fb258098eae9d87ead384a3e94ba0671973a253b10d55dfa3"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23005/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23005-lectern.glb",
+    "bytes": 17340,
+    "sha256": "38dd8567297d262c8637b0680bf40d876981b781008e35dce36b9df13699635a"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23014/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23014-choir-stall.glb",
+    "bytes": 31036,
+    "sha256": "0fb137bf452b094303c7014567b07294a76bf518831187387c8bfd52ade3b641"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23015/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23015-kneeler.glb",
+    "bytes": 9728,
+    "sha256": "56e9ff64a208b9b3772af59ab76f9fef503baaf192ca62c3e18c96313a3feb26"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23017/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23017-bell.glb",
+    "bytes": 30816,
+    "sha256": "3d1b4ad7984d199e70ec4fc2e315cbac300d198f7e962ba9f49e5cc087df8351"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23050/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23050-lantern-post.glb",
+    "bytes": 11316,
+    "sha256": "763b29334d6ae1e9c3dc629ec799bcac69d39469858d3f9359b3039a7ff3780e"
+  },
+  {
+    "category": "3d_candidate_3dassets",
+    "url": "https://cdn.3dassets.dev/assets/23046/v1/model.glb",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/models/3dassets-gothic-cathedral/23046-iron-fence-straight.glb",
+    "bytes": 12028,
+    "sha256": "f41cfdd535f4404c322efd2c367ddb19d9630f34309207515cb1bd6c7c28c8cb"
+  },
+  {
+    "category": "3d_existing_innerscene",
+    "url": "https://www.innerscene.com/tools/library/3d-parts/generic-gothic-cathedral-89717f0f",
+    "status": "already_present",
+    "local_path": "art-source/Backlund/sources/cathedral.glb",
+    "bytes": 17860912,
+    "sha256": "d611e2c6f3e87e7566e50a919302cd1fefeaf3bd11f8c10c51b2a995bdbb11f5"
+  },
+  {
+    "category": "3d_candidate_sketchfab",
+    "url": "https://sketchfab.com/3d-models/gothic-cathedral-8b8f08c852e949ecba39ca0dd29448f0",
+    "status": "failed",
+    "reason": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)",
+    "label": "Gothic Cathedral / Gnemegorl",
+    "uid": "8b8f08c852e949ecba39ca0dd29448f0",
+    "name": "Gothic cathedral",
+    "author": "Gnemegorl",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 304315,
+    "faceCount": 537464,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "category": "3d_candidate_sketchfab",
+    "url": "https://sketchfab.com/3d-models/low-poly-medieval-gothic-church-b5eaf6f238b1490a80c682ed238a7230",
+    "status": "failed",
+    "reason": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)",
+    "label": "Low Poly Medieval Gothic Church",
+    "uid": "b5eaf6f238b1490a80c682ed238a7230",
+    "name": "Low Poly Medieval Gothic Church",
+    "author": "AlexFerrart3D",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 4897,
+    "faceCount": 9548,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "category": "3d_candidate_sketchfab",
+    "url": "https://sketchfab.com/3d-models/medieval-church-c932bc5680854c8ea2f89d4556dce7f1",
+    "status": "failed",
+    "reason": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)",
+    "label": "Medieval Church / AnyRPG",
+    "uid": "c932bc5680854c8ea2f89d4556dce7f1",
+    "name": "Medieval Church",
+    "author": "AnyRPG",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 26493,
+    "faceCount": 48167,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "category": "3d_candidate_sketchfab",
+    "url": "https://sketchfab.com/3d-models/church-867a847b67364484bf44912e1af190af",
+    "status": "failed",
+    "reason": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)",
+    "label": "Church / Tiago Lopes",
+    "uid": "867a847b67364484bf44912e1af190af",
+    "name": "Church",
+    "author": "Tiago Lopes",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 7184,
+    "faceCount": 13382,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "category": "official_licensed_game",
+    "url": "https://img2-tc.tapimg.com/moment/etag/tc_1795072415093_bdc67a6281e1ef65.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/taptap-saint-samuel-01.jpg",
+    "bytes": 1220814,
+    "sha256": "d47b1300216cc38ce81c7654c8193a06959d0e552b63d5a35d34a870f84f2b0d",
+    "image": {
+      "format": "GIF89a (TapTap .jpg URL serves animated GIF)",
+      "width": 640,
+      "height": 360
+    },
+    "page_url": "https://www.taptap.cn/moment/872497777257483935"
+  },
+  {
+    "category": "official_licensed_game",
+    "url": "https://img2-tc.tapimg.com/moment/etag/tc_1795072427909_cfe38195206295b6.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/taptap-saint-samuel-02.jpg",
+    "bytes": 1843212,
+    "sha256": "cdba90d8452844dc2c99d2165c0d31994439434cd13ea1a1e251059d26ad3070",
+    "image": {
+      "format": "GIF89a (TapTap .jpg URL serves animated GIF)",
+      "width": 640,
+      "height": 360
+    },
+    "page_url": "https://www.taptap.cn/moment/872497777257483935"
+  },
+  {
+    "category": "official_licensed_game",
+    "url": "https://img2-tc.tapimg.com/moment/etag/tc_1795072408082_5e3f7d35563bbccd.jpg",
+    "status": "downloaded",
+    "http_status": 200,
+    "local_path": "art-source/Backlund/reference/official/taptap-saint-samuel-03.jpg",
+    "bytes": 2409319,
+    "sha256": "5751d6fe2e6981e51c3102a9622e197c7a04ebbf4dfec1f0025ddb3dddba8e13",
+    "image": {
+      "format": "GIF89a (TapTap .jpg URL serves animated GIF)",
+      "width": 640,
+      "height": 360
+    },
+    "page_url": "https://www.taptap.cn/moment/872497777257483935"
+  }
+]

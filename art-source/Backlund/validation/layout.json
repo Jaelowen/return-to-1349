@@ -248,52 +248,13 @@
       ],
       "rotation_z": -1.5707963267948966,
       "module_width_m": 15.37
-    },
-    {
-      "name": "C north west lane 42.35",
-      "origin": [
-        -10.54,
-        42.35,
-        0.16
-      ],
-      "rotation_z": 1.5707963267948966,
-      "module_width_m": 15.37
-    },
-    {
-      "name": "C north east lane 42.35",
-      "origin": [
-        10.54,
-        42.35,
-        0.16
-      ],
-      "rotation_z": -1.5707963267948966,
-      "module_width_m": 15.37
-    },
-    {
-      "name": "C north west lane 57.7",
-      "origin": [
-        -10.54,
-        57.7,
-        0.16
-      ],
-      "rotation_z": 1.5707963267948966,
-      "module_width_m": 15.37
-    },
-    {
-      "name": "C north east lane 57.7",
-      "origin": [
-        10.54,
-        57.7,
-        0.16
-      ],
-      "rotation_z": -1.5707963267948966,
-      "module_width_m": 15.37
     }
   ],
-  "church_uniform_scale": 0.42,
-  "church_origin": [
-    -32,
-    44,
+  "cathedral_relocated": true,
+  "cathedral_site_origin_blender": [
+    0.0,
+    42.0,
     0.16
-  ]
+  ],
+  "north_plaza_y_start": 35.0
 }

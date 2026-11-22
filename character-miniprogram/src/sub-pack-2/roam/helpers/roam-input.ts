@@ -35,6 +35,7 @@ export class RoamInput {
       }
       // Also recover from platforms omitting changedTouches on cancellation.
       if (event.type === 'touchcancel') {
+        if (event.changedTouches.length === 0) this.clear();
         if (!event.touches.some(t => t.identifier === this.left)) this.releaseLeft();
         if (!event.touches.some(t => t.identifier === this.right)) this.right = undefined;
       }

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-19T04:01:23.167Z",
+  "testedAt": "2026-11-22T15:27:18.143Z",
   "checks": [
     "Every light aligns with an actual GLB mantle",
     "Window positions use the current GLB",
@@ -30,12 +30,12 @@
       "localLights": 9,
       "streetLights": 5,
       "residential": {
-        "addedLitWindows": 32,
-        "windowSources": 34,
+        "addedLitWindows": 28,
+        "windowSources": 30,
         "maxWindowLights": 4,
         "zones": {
           "south": 8,
-          "north": 8,
+          "north": 4,
           "east": 8,
           "west": 8
         },
@@ -89,12 +89,12 @@
       "localLights": 9,
       "streetLights": 5,
       "residential": {
-        "addedLitWindows": 32,
-        "windowSources": 34,
+        "addedLitWindows": 28,
+        "windowSources": 30,
         "maxWindowLights": 4,
         "zones": {
           "south": 8,
-          "north": 8,
+          "north": 4,
           "east": 8,
           "west": 8
         },
@@ -109,7 +109,7 @@
             ]
           },
           {
-            "id": "resident-north-12",
+            "id": "resident-north-10",
             "intensity": 6.999859344792363,
             "position": [
               -5.4270000000000005,
@@ -118,17 +118,8 @@
             ]
           },
           {
-            "id": "resident-north-15",
+            "id": "resident-north-12",
             "intensity": 6.999859344792363,
-            "position": [
-              2.7569999999999997,
-              5.16,
-              -39.535
-            ]
-          },
-          {
-            "id": "resident-north-14",
-            "intensity": 6.999859344749337,
             "position": [
               2.7569999999999997,
               5.16,
@@ -148,27 +139,18 @@
       "localLights": 9,
       "streetLights": 5,
       "residential": {
-        "addedLitWindows": 32,
-        "windowSources": 34,
+        "addedLitWindows": 28,
+        "windowSources": 30,
         "maxWindowLights": 4,
         "zones": {
           "south": 8,
-          "north": 8,
+          "north": 4,
           "east": 8,
           "west": 8
         },
         "activeWindows": [
           {
-            "id": "resident-east-22",
-            "intensity": 6.999859344749338,
-            "position": [
-              31.015,
-              4.71,
-              4.767
-            ]
-          },
-          {
-            "id": "resident-east-18",
+            "id": "resident-east-14",
             "intensity": 6.999859344749338,
             "position": [
               33.165,
@@ -177,10 +159,19 @@
             ]
           },
           {
-            "id": "resident-east-23",
+            "id": "resident-east-19",
             "intensity": 0.05622514606020183,
             "position": [
               46.365,
+              4.71,
+              4.767
+            ]
+          },
+          {
+            "id": "resident-east-18",
+            "intensity": 6.999997858684411,
+            "position": [
+              31.015,
               4.71,
               4.767
             ]
@@ -198,18 +189,18 @@
       "localLights": 9,
       "streetLights": 5,
       "residential": {
-        "addedLitWindows": 32,
-        "windowSources": 34,
+        "addedLitWindows": 28,
+        "windowSources": 30,
         "maxWindowLights": 4,
         "zones": {
           "south": 8,
-          "north": 8,
+          "north": 4,
           "east": 8,
           "west": 8
         },
         "activeWindows": [
           {
-            "id": "resident-west-26",
+            "id": "resident-west-22",
             "intensity": 6.999859344749338,
             "position": [
               -31.185,
@@ -218,7 +209,7 @@
             ]
           },
           {
-            "id": "resident-west-30",
+            "id": "resident-west-26",
             "intensity": 6.999859344749338,
             "position": [
               -29.485,
@@ -227,7 +218,7 @@
             ]
           },
           {
-            "id": "resident-west-25",
+            "id": "resident-west-21",
             "intensity": 6.999859344749338,
             "position": [
               -21.185,
@@ -237,7 +228,7 @@
           },
           {
             "id": "existing-west-ground",
-            "intensity": 6.999859344749338,
+            "intensity": 6.999859344791711,
             "position": [
               -20.9,
               1.95,

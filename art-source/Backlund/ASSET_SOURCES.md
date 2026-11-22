@@ -29,3 +29,21 @@ The institution and street text are exactly the user-specified `LOEN CHARITY BUR
 ## Download and inventory evidence
 
 Original downloads are under `sources/`; selected material maps are under `textures/`. `validation/source-assets.json` records dimensions and named components measured by Blender after actual import. `validation/downloads.json` records URLs, local byte counts and SHA-256 values. Network page requests through Python returned HTTP 403 for some hosts; direct asset downloads with curl succeeded. Models were inspected after download rather than accepted on their listing descriptions alone.
+
+## Saint Samuel Cathedral Rebuild & Reference Archive (2026-11-22)
+
+### Modular 3D Source & Procedural Modeling
+
+| Asset / Contribution | Source and Download | Published Licence | Changes in This Scene |
+| --- | --- | --- | --- |
+| Vampire Crypt and Gothic Cathedral pack (modular kitbashing reference) | [3DAssets.dev](https://3dassets.dev/packs/vampire-crypt-and-gothic-cathedral), API manifest & GLBs under `reference/models/3dassets-gothic-cathedral/` | CC0 1.0, as stated by source pack | Downloaded modular GLBs as structural reference / selective kitbashing input; superseded the old Innerscene northwest placeholder. |
+| Saint Samuel Cathedral modular exterior & interior (`saint-samuel-cathedral.blend` / `.glb`) | Authored in Blender via `scripts/build_saint_samuel.py` | Project original + CC0 materials (`Bricks001`, `PavingStones001`, `ambientCG` / procedural stone) | Standalone GLB (`6,536,088` bytes) positioned at crossroads north axis (`Blender (0.0, 42.0, 0.16)` / `glTF (0.0, 0.16, -42.0)`): pure-black ashlar body, twin bell towers, plaza & steps, `Door_Left`/`Door_Right` (`Door_Open`/`Door_Close`), walkable prayer hall, benches, confessionals, altar, 3D Evernight Dark Sacred Emblem (all Christian crosses/statues excluded), and 7 front-wall starlight apertures (`StarLight_01`..`StarLight_07`). |
+
+### Research Archive (`reference/`)
+
+Collected into `reference/` (manifest in `reference/fetch-log.json`) with strict separation between canon text, licensed visuals, competition fan art, and generic architectural references:
+
+- **Canon novel excerpts (`reference/lore/`)**: `fandom-evernight-church.txt`, `wikigg-evernight-church.txt`, `sobqg-saint-samuel-prayer-hall.txt`, `taptap-saint-samuel-caption.txt`. Seven front-wall apertures (`StarLight_01`..`StarLight_07`) were chosen as an explicit architectural proportion rule where canon text did not fix an exact count for Saint Samuel Cathedral (without conflating Tingen's Saint Selena Cathedral).
+- **Official / licensed media (`reference/official/`, `reference/donghua/`)**: `taptap-saint-samuel-01..03.jpg`, `artbook-poster-01..08.jpg`, `evernight-church-wiki.jpg`, `evernight-goddess-emblem.jpg`, `evernight-sacred-emblem-hd.png`, `donghua-saint-selena-cathedral.jpg`.
+- **Official competition fan art (`reference/ggac/`)**: `huamu-saint-samuel-cathedral.jpg` (treated as visual inspiration only, not canon).
+- **Candidate 3D search records (`reference/models/`)**: `polyhaven-candidates.json`, `sketchfab-metadata.json`, `3dassets-gothic-cathedral/`.

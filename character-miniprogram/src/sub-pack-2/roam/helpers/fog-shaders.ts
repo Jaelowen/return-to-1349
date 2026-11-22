@@ -63,7 +63,10 @@ float densityAt(vec3 p) {
   float h = clamp(p.y / top, 0., 1.);
   float profile = (1.-smoothstep(.70,1.,h)) * mix(1., (1.-h)*(1.-h), .55);
   float crest = mix(1., smoothstep(.26,.74,detail), smoothstep(.48,.94,h)*.46);
-  return smoothstep(0.,.82,d*profile*crest) * mix(.16,1.,bank) * edge;
+  float inCathZ = (1. - smoothstep(-47.4, -46.8, p.z)) * smoothstep(-78.8, -77.8, p.z);
+  float inCathX = 1. - smoothstep(9.8, 10.5, abs(p.x));
+  float outdoorMask = mix(1., .08, inCathZ * inCathX);
+  return smoothstep(0.,.82,d*profile*crest) * mix(.16,1.,bank) * edge * outdoorMask;
 }
 
 vec4 march(vec2 uv, float rawDepth) {
@@ -98,6 +101,10 @@ vec4 march(vec2 uv, float rawDepth) {
     float shadow = exp(-4.2*towardLight);
     float rim = smoothstep(.02,.40,d-towardLight);
     vec3 light = fogColor*(.22+.46*h+.55*shadow+.56*rim);
+    // Gently shift ground mist to serene cool lunar-silver on Saint Samuel plaza without touching main street fog.
+    float plazaZ = 1. - smoothstep(-43.0, -35.5, p.z);
+    float plazaX = 1. - smoothstep(10.5, 15.0, abs(p.x));
+    light = mix(light, vec3(.66, .75, .89) * (.26 + .48*h + .52*shadow + .54*rim), plazaZ * plazaX * .78);
     for (int j=0; j<LAMP_COUNT; ++j) {
       vec3 offset = lamps[j]-p;
       float attenuation = max(0.,1.-dot(offset,offset)/40.);

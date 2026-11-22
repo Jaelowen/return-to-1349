@@ -1,0 +1,1041 @@
+{
+  "models": {
+    "total_assets": 522,
+    "matching_count": 11,
+    "matches": [
+      {
+        "slug": "ArmChair_01",
+        "name": "Arm Chair 01",
+        "categories": [
+          "furniture",
+          "seating"
+        ],
+        "tags": [
+          "gothic",
+          "vintage",
+          "chair",
+          "furniture",
+          "victorian",
+          "couch",
+          "wood",
+          "varnished",
+          "classic"
+        ]
+      },
+      {
+        "slug": "ClassicConsole_01",
+        "name": "Classic Console 01",
+        "categories": [
+          "furniture",
+          "table"
+        ],
+        "tags": [
+          "wood",
+          "vintage",
+          "table",
+          "gothic",
+          "victorian",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "ClassicNightstand_01",
+        "name": "Classic Nightstand 01",
+        "categories": [
+          "furniture",
+          "table"
+        ],
+        "tags": [
+          "wood",
+          "vintage",
+          "table",
+          "gothic",
+          "victorian",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "GothicBed_01",
+        "name": "Gothic Bed 01",
+        "categories": [
+          "furniture",
+          "bed"
+        ],
+        "tags": [
+          "vintage",
+          "gothic",
+          "furniture",
+          "bed",
+          "wood",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "GothicCabinet_01",
+        "name": "Gothic Cabinet 01",
+        "categories": [
+          "furniture",
+          "shelves"
+        ],
+        "tags": [
+          "vintage",
+          "wood",
+          "gothic",
+          "furniture",
+          "table",
+          "shelf",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "GothicCommode_01",
+        "name": "Gothic Commode 01",
+        "categories": [
+          "furniture",
+          "shelves"
+        ],
+        "tags": [
+          "vintage",
+          "wood",
+          "table",
+          "gothic",
+          "shelf",
+          "furniture",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "GreenChair_01",
+        "name": "Green Chair 01",
+        "categories": [
+          "furniture",
+          "seating"
+        ],
+        "tags": [
+          "vintage",
+          "wood",
+          "gothic",
+          "furniture",
+          "chair",
+          "fabric",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "Sofa_01",
+        "name": "Sofa 01",
+        "categories": [
+          "furniture",
+          "seating"
+        ],
+        "tags": [
+          "wood",
+          "prop",
+          "furniture",
+          "vintage",
+          "gothic",
+          "chair",
+          "couch",
+          "victorian",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "WoodenChair_01",
+        "name": "Wooden Chair 01",
+        "categories": [
+          "furniture",
+          "seating"
+        ],
+        "tags": [
+          "wood",
+          "prop",
+          "vintage",
+          "furniture",
+          "chair",
+          "gothic",
+          "victorian",
+          "decorative"
+        ]
+      },
+      {
+        "slug": "gothic_coffee_table",
+        "name": "Gothic Coffee Table",
+        "categories": [
+          "furniture",
+          "table"
+        ],
+        "tags": [
+          "vintage",
+          "antique",
+          "old",
+          "wooden",
+          "gothic",
+          "medieval",
+          "dark decor"
+        ]
+      },
+      {
+        "slug": "gothic_statue",
+        "name": "Gothic Statue",
+        "categories": [
+          "collection: project_lighthouse",
+          "decorative"
+        ],
+        "tags": [
+          "old",
+          "stones",
+          "sculpture",
+          "medieval",
+          "statue",
+          "artwork",
+          "ornamental",
+          "gothic",
+          "weathered",
+          "ornate"
+        ]
+      }
+    ]
+  },
+  "textures": {
+    "total_assets": 871,
+    "matching_count": 69,
+    "matches": [
+      {
+        "slug": "castle_wall_slates",
+        "name": "Castle Wall Slates",
+        "categories": [
+          "rock",
+          "outdoor",
+          "wall",
+          "clean",
+          "man made"
+        ],
+        "tags": [
+          "wall",
+          "rough",
+          "blocks",
+          "stacked",
+          "old",
+          "castle",
+          "medieval"
+        ]
+      },
+      {
+        "slug": "church_bricks_02",
+        "name": "Church Bricks 02",
+        "categories": [
+          "brick",
+          "man made",
+          "outdoor"
+        ],
+        "tags": [
+          "red",
+          "rough",
+          "old",
+          "city",
+          "factory",
+          "industrial"
+        ]
+      },
+      {
+        "slug": "church_bricks_03",
+        "name": "Church Bricks 03",
+        "categories": [
+          "brick",
+          "man made",
+          "outdoor"
+        ],
+        "tags": [
+          "rough",
+          "red",
+          "uneven",
+          "industrial",
+          "factory",
+          "brick",
+          "bricks",
+          "red brick",
+          "mortar lines",
+          "weathered",
+          "aged",
+          "deteriorating",
+          "crumbling",
+          "brick wall",
+          "old brick",
+          "worn down"
+        ]
+      },
+      {
+        "slug": "cobblestone_01",
+        "name": "Cobblestone 01",
+        "categories": [
+          "floor",
+          "man made",
+          "outdoor",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "old",
+          "garden",
+          "moss"
+        ]
+      },
+      {
+        "slug": "cobblestone_02",
+        "name": "Cobblestone 02",
+        "categories": [
+          "man made",
+          "floor",
+          "outdoor",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "path",
+          "footpath",
+          "stones",
+          "pebbles",
+          "dirty",
+          "walkway",
+          "garden walkway",
+          "outdoors",
+          "dry"
+        ]
+      },
+      {
+        "slug": "cobblestone_03",
+        "name": "Cobblestone 03",
+        "categories": [
+          "floor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "rough",
+          "weathered",
+          "concrete",
+          "cobblestone",
+          "walkway",
+          "pavement",
+          "outdoor",
+          "floor",
+          "outdoor flooring",
+          "pavement patterned"
+        ]
+      },
+      {
+        "slug": "cobblestone_04",
+        "name": "Cobblestone 04",
+        "categories": [
+          "floor",
+          "man made",
+          "cobblestone",
+          "plaster-concrete",
+          "concrete"
+        ],
+        "tags": [
+          "rough",
+          "concrete",
+          "uneven",
+          "weathered",
+          "exterior",
+          "cobblestone",
+          "paving",
+          "stonework",
+          "square",
+          "grid",
+          "weatherbeaten",
+          "coarse",
+          "rough  ",
+          "timeworn",
+          "stone blocks"
+        ]
+      },
+      {
+        "slug": "cobblestone_05",
+        "name": "Cobblestone 05",
+        "categories": [
+          "floor",
+          "man made",
+          "outdoor",
+          "dirty",
+          "road",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "old",
+          "garden",
+          "pathway",
+          "moss",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_color",
+        "name": "Cobblestone Color",
+        "categories": [
+          "floor",
+          "man made",
+          "outdoor",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "old",
+          "moss",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_embedded_asphalt",
+        "name": "Cobblestone Embedded Asphalt",
+        "categories": [
+          "floor",
+          "man made",
+          "asphalt"
+        ],
+        "tags": [
+          "rocks",
+          "asphalt",
+          "rocky",
+          "stone",
+          "coarse",
+          "gravelly",
+          "gravelly ground",
+          "gritty texture",
+          "rough",
+          "gravelly texture",
+          "rugged"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_001",
+        "name": "Cobblestone Floor 001",
+        "categories": [
+          "road",
+          "man made",
+          "outdoor",
+          "dirty",
+          "floor",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "mud",
+          "path",
+          "pathway",
+          "uneven",
+          "medieval"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_01",
+        "name": "Cobblestone Floor 01",
+        "categories": [
+          "outdoor",
+          "floor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "mud",
+          "path",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_02",
+        "name": "Cobblestone Floor 02",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "plastered",
+          "cracked",
+          "fixed",
+          "smooth",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_03",
+        "name": "Cobblestone Floor 03",
+        "categories": [
+          "floor",
+          "outdoor",
+          "dirty",
+          "man made",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "plastered",
+          "mud",
+          "moss",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_04",
+        "name": "Cobblestone Floor 04",
+        "categories": [
+          "floor",
+          "outdoor",
+          "dirty",
+          "man made",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "moss",
+          "damp",
+          "wet"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_05",
+        "name": "Cobblestone Floor 05",
+        "categories": [
+          "floor",
+          "outdoor",
+          "dirty",
+          "man made",
+          "road",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "uneven",
+          "old",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_06",
+        "name": "Cobblestone Floor 06",
+        "categories": [
+          "floor",
+          "cobblestone",
+          "man made",
+          "dirty"
+        ],
+        "tags": [
+          "old",
+          "rough",
+          "weathered",
+          "dirty",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_07",
+        "name": "Cobblestone Floor 07",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "stacked",
+          "moss",
+          "old",
+          "damp",
+          "garden",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_08",
+        "name": "Cobblestone Floor 08",
+        "categories": [
+          "road",
+          "floor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "smooth",
+          "old",
+          "moss",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_09",
+        "name": "Cobblestone Floor 09",
+        "categories": [
+          "floor",
+          "cobblestone"
+        ],
+        "tags": [
+          "weathered",
+          "uneven",
+          "floor",
+          "cobblestone",
+          "cobblestones",
+          "stone pavement",
+          "gritty",
+          "stones",
+          "pavement",
+          "pavement patterned",
+          "pattern"
+        ]
+      },
+      {
+        "slug": "cobblestone_floor_13",
+        "name": "Cobblestone Floor 13",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "farm",
+          "rural",
+          "old"
+        ]
+      },
+      {
+        "slug": "cobblestone_large_01",
+        "name": "Cobblestone Large 01",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "road",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "farm",
+          "old",
+          "village",
+          "path",
+          "dry",
+          "mud"
+        ]
+      },
+      {
+        "slug": "cobblestone_pavement",
+        "name": "Cobblestone Pavement",
+        "categories": [
+          "floor",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "cobblestones",
+          "rocks",
+          "squares",
+          "stone slabs",
+          "stone pavement",
+          "grout lines",
+          "rough",
+          "weathered surface",
+          "weathered",
+          "uneven surface",
+          "sidewalk",
+          "sidewalk texture"
+        ]
+      },
+      {
+        "slug": "cobblestone_square",
+        "name": "Cobblestone Square",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "mud",
+          "moss",
+          "smooth"
+        ]
+      },
+      {
+        "slug": "coral_stone_wall",
+        "name": "Coral Stone Wall",
+        "categories": [
+          "wall",
+          "man made"
+        ],
+        "tags": [
+          "rough",
+          "wall",
+          "chipped",
+          "coral",
+          "stone",
+          "rocks",
+          "rock",
+          "fort",
+          "stonework",
+          "coastal",
+          "seaside"
+        ]
+      },
+      {
+        "slug": "floor_pattern_01",
+        "name": "Floor Pattern 01",
+        "categories": [
+          "floor",
+          "road",
+          "outdoor",
+          "man made",
+          "dirty",
+          "cobblestone"
+        ],
+        "tags": [
+          "cobblestone",
+          "moss",
+          "castle",
+          "fort",
+          "pavement"
+        ]
+      },
+      {
+        "slug": "floor_pattern_02",
+        "name": "Floor Pattern 02",
+        "categories": [
+          "floor",
+          "road",
+          "outdoor",
+          "man made",
+          "cobblestone"
+        ],
+        "tags": [
+          "pavement",
+          "cobblestone",
+          "patterned stone",
+          "pavement patterned",
+          "pavers",
+          "decorative paving",
+          "historical style",
+          "sidewalk"
+        ]
+      },
+      {
+        "slug": "grassy_cobblestone",
+        "name": "Grassy Cobblestone",
+        "categories": [
+          "natural",
+          "sand",
+          "outdoor",
+          "floor",
+          "cobblestone"
+        ],
+        "tags": [
+          "ground",
+          "dirt",
+          "rock",
+          "grass",
+          "dirty",
+          "path",
+          "trampled",
+          "pathway"
+        ]
+      },
+      {
+        "slug": "grey_roof_01",
+        "name": "Grey Roof 01",
+        "categories": [
+          "roofing",
+          "outdoor",
+          "man made",
+          "clean"
+        ],
+        "tags": [
+          "modern",
+          "tiles",
+          "roofing material",
+          "gray",
+          "gray roof",
+          "tiled roofing",
+          "interlocking tiles",
+          "slate roofing",
+          "roof tiles",
+          "traditional roof tiles"
+        ]
+      },
+      {
+        "slug": "grey_roof_tiles_02",
+        "name": "Grey Roof Tiles 02",
+        "categories": [
+          "roofing",
+          "outdoor",
+          "man made",
+          "clean"
+        ],
+        "tags": [
+          "slates",
+          "moss",
+          "tiles",
+          "cottage",
+          "roofing material",
+          "lichen",
+          "housing material",
+          "gray",
+          "traditional roof tiles",
+          "tiled roofing",
+          "gray roof",
+          "storm clips "
+        ]
+      },
+      {
+        "slug": "japanese_stone_wall",
+        "name": "Japanese Stone Wall",
+        "categories": [
+          "outdoor",
+          "man made",
+          "rock"
+        ],
+        "tags": [
+          "uneven",
+          "stones",
+          "wall",
+          "rocks",
+          "stone",
+          "rock"
+        ]
+      },
+      {
+        "slug": "large_pebbles",
+        "name": "Large Pebbles",
+        "categories": [
+          "outdoor",
+          "natural",
+          "man made",
+          "road"
+        ],
+        "tags": [
+          "old",
+          "worn",
+          "dirty",
+          "pebbles",
+          "large",
+          "sidewalk",
+          "parking",
+          "stones",
+          "rocks",
+          "gravel",
+          "garden walkway",
+          "driveway",
+          "stone floor",
+          "rough",
+          "bumpy",
+          "outdoor flooring",
+          "pathway",
+          "cobblestones",
+          "stone pathway"
+        ]
+      },
+      {
+        "slug": "monastery_stone_floor",
+        "name": "Monastery Stone Floor",
+        "categories": [
+          "rock",
+          "outdoor",
+          "floor",
+          "man made"
+        ],
+        "tags": [
+          "rock",
+          "rocks",
+          "stone",
+          "floor",
+          "pathway",
+          "slates",
+          "slate",
+          "path",
+          "walkway",
+          "weathered"
+        ]
+      },
+      {
+        "slug": "mossy_cobblestone",
+        "name": "Mossy Cobblestone",
+        "categories": [
+          "floor",
+          "outdoor",
+          "man made",
+          "cobblestone"
+        ],
+        "tags": [
+          "weathered",
+          "stone",
+          "earthy",
+          "moss",
+          "cobblestone",
+          "walkway",
+          "stonework",
+          "outdoor flooring",
+          "pathway"
+        ]
+      },
+      {
+        "slug": "mossy_stone_wall",
+        "name": "Mossy Stone Wall",
+        "categories": [
+          "wall",
+          "man made",
+          "rock"
+        ],
+        "tags": [
+          "discolored",
+          "weathered",
+          "uneven",
+          "exterior",
+          "moss",
+          "concrete",
+          "weatherbeaten",
+          "aged",
+          "worn",
+          "wall",
+          "outdoor",
+          "mosscovered",
+          "dungeon",
+          "stonework",
+          "dilapidated"
+        ]
+      },
+      {
+        "slug": "old_stone_wall",
+        "name": "Old Stone Wall",
+        "categories": [
+          "wall",
+          "outdoor"
+        ],
+        "tags": [
+          "stone",
+          "wall",
+          "rock wall",
+          "stone wall",
+          "fortress walls",
+          "stonework",
+          "ancient walls",
+          "fort",
+          "masonry",
+          "rough surface",
+          "uneven",
+          "weathered",
+          "weathered stone"
+        ]
+      },
+      {
+        "slug": "old_stone_wall_02",
+        "name": "Old Stone Wall 02",
+        "categories": [
+          "wall",
+          "rock"
+        ],
+        "tags": [
+          "rough",
+          "weathered",
+          "uneven",
+          "old",
+          "worn",
+          "wall",
+          "discolored",
+          "cracked",
+          "chipped",
+          "stone",
+          "rock",
+          "exterior",
+          "fortress walls",
+          "masonry",
+          "stone wall",
+          "rock wall"
+        ]
+      },
+      {
+        "slug": "patterned_cobblestone",
+        "name": "Patterned Cobblestone",
+        "categories": [
+          "man made",
+          "outdoor",
+          "cobblestone",
+          "floor",
+          "brick"
+        ],
+        "tags": [
+          "uneven",
+          "weathered",
+          "cobblestone",
+          "walkway",
+          "bricks",
+          "pattern",
+          "pavement",
+          "ground",
+          "pathway",
+          "driveway stones",
+          "pavement patterned",
+          "outdoor"
+        ]
+      },
+      {
+        "slug": "patterned_cobblestone_02",
+        "name": "Patterned Cobblestone 02",
+        "categories": [
+          "floor",
+          "cobblestone"
+        ],
+        "tags": [
+          "weathered",
+          "rough",
+          "cobblestone",
+          "cobblestones",
+          "pattern",
+          "pavement patterned",
+          "patterned",
+          "stones",
+          "stone",
+          "outdoor",
+          "rugged"
+        ]
+      },
+      {
+        "slug": "patterned_slate_tiles",
+        "name": "Patterned Slate Tiles",
+        "categories": [
+          "floor",
+          "man made"
+        ],
+        "tags": [
+          "weathered",
+          "rough",
+          "tiles",
+          "slates",
+          "slate",
+          "exterior",
+          "tiled",
+          "outdoor",
+          "natural",
+          "stone",
+          "patterned",
+          "stonework"
+        ]
+      }
+    ]
+  }
+}

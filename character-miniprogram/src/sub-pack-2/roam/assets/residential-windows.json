@@ -1,5 +1,5 @@
 {
-  "sourceSha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632",
+  "sourceSha256": "9b94e16bbd18587a1a00ffeba088dc2ac20dcc5ded3ce149640cfd6eb402af93",
   "method": "Connected dark-glass surfaces, road-facing axis and clear line-of-sight raycast against the real street; selected at street intervals where the facade has clear line of sight",
   "windows": [
     {
@@ -158,40 +158,6 @@
     {
       "position": [
         -5.647,
-        1.91,
-        -47.255
-      ],
-      "normal": [
-        1,
-        0,
-        0
-      ],
-      "width": 0.595,
-      "height": 1.195,
-      "zone": "north",
-      "side": -1,
-      "id": "resident-north-10"
-    },
-    {
-      "position": [
-        -5.647,
-        1.91,
-        -62.605
-      ],
-      "normal": [
-        1,
-        0,
-        0
-      ],
-      "width": 0.595,
-      "height": 1.195,
-      "zone": "north",
-      "side": -1,
-      "id": "resident-north-11"
-    },
-    {
-      "position": [
-        -5.647,
         4.76,
         -31.905
       ],
@@ -204,7 +170,7 @@
       "height": 0.895,
       "zone": "north",
       "side": -1,
-      "id": "resident-north-12"
+      "id": "resident-north-10"
     },
     {
       "position": [
@@ -221,7 +187,7 @@
       "height": 1.095,
       "zone": "north",
       "side": 1,
-      "id": "resident-north-13"
+      "id": "resident-north-11"
     },
     {
       "position": [
@@ -238,41 +204,7 @@
       "height": 1.095,
       "zone": "north",
       "side": 1,
-      "id": "resident-north-14"
-    },
-    {
-      "position": [
-        2.977,
-        5.16,
-        -39.535
-      ],
-      "normal": [
-        -1,
-        0,
-        0
-      ],
-      "width": 0.595,
-      "height": 1.095,
-      "zone": "north",
-      "side": 1,
-      "id": "resident-north-15"
-    },
-    {
-      "position": [
-        2.977,
-        5.16,
-        -54.885
-      ],
-      "normal": [
-        -1,
-        0,
-        0
-      ],
-      "width": 0.595,
-      "height": 1.095,
-      "zone": "north",
-      "side": 1,
-      "id": "resident-north-16"
+      "id": "resident-north-12"
     },
     {
       "position": [
@@ -289,7 +221,7 @@
       "height": 1.675,
       "zone": "east",
       "side": -1,
-      "id": "resident-east-17"
+      "id": "resident-east-13"
     },
     {
       "position": [
@@ -306,7 +238,7 @@
       "height": 1.675,
       "zone": "east",
       "side": -1,
-      "id": "resident-east-18"
+      "id": "resident-east-14"
     },
     {
       "position": [
@@ -323,7 +255,7 @@
       "height": 1.675,
       "zone": "east",
       "side": -1,
-      "id": "resident-east-19"
+      "id": "resident-east-15"
     },
     {
       "position": [
@@ -340,7 +272,7 @@
       "height": 1.675,
       "zone": "east",
       "side": -1,
-      "id": "resident-east-20"
+      "id": "resident-east-16"
     },
     {
       "position": [
@@ -357,7 +289,7 @@
       "height": 0.795,
       "zone": "east",
       "side": 1,
-      "id": "resident-east-21"
+      "id": "resident-east-17"
     },
     {
       "position": [
@@ -374,7 +306,7 @@
       "height": 0.795,
       "zone": "east",
       "side": 1,
-      "id": "resident-east-22"
+      "id": "resident-east-18"
     },
     {
       "position": [
@@ -391,7 +323,7 @@
       "height": 0.795,
       "zone": "east",
       "side": 1,
-      "id": "resident-east-23"
+      "id": "resident-east-19"
     },
     {
       "position": [
@@ -408,7 +340,7 @@
       "height": 0.795,
       "zone": "east",
       "side": 1,
-      "id": "resident-east-24"
+      "id": "resident-east-20"
     },
     {
       "position": [
@@ -425,7 +357,7 @@
       "height": 1.675,
       "zone": "west",
       "side": -1,
-      "id": "resident-west-25"
+      "id": "resident-west-21"
     },
     {
       "position": [
@@ -442,7 +374,7 @@
       "height": 1.675,
       "zone": "west",
       "side": -1,
-      "id": "resident-west-26"
+      "id": "resident-west-22"
     },
     {
       "position": [
@@ -459,7 +391,7 @@
       "height": 1.675,
       "zone": "west",
       "side": -1,
-      "id": "resident-west-27"
+      "id": "resident-west-23"
     },
     {
       "position": [
@@ -476,7 +408,7 @@
       "height": 1.675,
       "zone": "west",
       "side": -1,
-      "id": "resident-west-28"
+      "id": "resident-west-24"
     },
     {
       "position": [
@@ -493,7 +425,7 @@
       "height": 1.295,
       "zone": "west",
       "side": 1,
-      "id": "resident-west-29"
+      "id": "resident-west-25"
     },
     {
       "position": [
@@ -510,7 +442,7 @@
       "height": 1.295,
       "zone": "west",
       "side": 1,
-      "id": "resident-west-30"
+      "id": "resident-west-26"
     },
     {
       "position": [
@@ -527,7 +459,7 @@
       "height": 1.295,
       "zone": "west",
       "side": 1,
-      "id": "resident-west-31"
+      "id": "resident-west-27"
     },
     {
       "position": [
@@ -544,7 +476,7 @@
       "height": 0.795,
       "zone": "west",
       "side": 1,
-      "id": "resident-west-32"
+      "id": "resident-west-28"
     }
   ]
 }

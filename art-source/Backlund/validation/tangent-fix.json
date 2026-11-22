@@ -2,5 +2,5 @@
   "zero_length_tangents_repaired": 16,
   "geometry_unchanged": true,
   "fallback": "normal-orthogonal unit vector on UV-degenerate corners",
-  "sha256": "4327384ec2b6cd4b5dcfa50b2abb9e4c934519a905321b42fcdda68c261e9632"
+  "sha256": "9b94e16bbd18587a1a00ffeba088dc2ac20dcc5ded3ce149640cfd6eb402af93"
 }

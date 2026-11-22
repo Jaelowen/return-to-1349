@@ -1,0 +1,50 @@
+[
+  {
+    "label": "Gothic Cathedral / Gnemegorl",
+    "uid": "8b8f08c852e949ecba39ca0dd29448f0",
+    "url": "https://sketchfab.com/3d-models/gothic-cathedral-8b8f08c852e949ecba39ca0dd29448f0",
+    "name": "Gothic cathedral",
+    "author": "Gnemegorl",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 304315,
+    "faceCount": 537464,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "label": "Low Poly Medieval Gothic Church",
+    "uid": "b5eaf6f238b1490a80c682ed238a7230",
+    "url": "https://sketchfab.com/3d-models/low-poly-medieval-gothic-church-b5eaf6f238b1490a80c682ed238a7230",
+    "name": "Low Poly Medieval Gothic Church",
+    "author": "AlexFerrart3D",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 4897,
+    "faceCount": 9548,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "label": "Medieval Church / AnyRPG",
+    "uid": "c932bc5680854c8ea2f89d4556dce7f1",
+    "url": "https://sketchfab.com/3d-models/medieval-church-c932bc5680854c8ea2f89d4556dce7f1",
+    "name": "Medieval Church",
+    "author": "AnyRPG",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 26493,
+    "faceCount": 48167,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  },
+  {
+    "label": "Church / Tiago Lopes",
+    "uid": "867a847b67364484bf44912e1af190af",
+    "url": "https://sketchfab.com/3d-models/church-867a847b67364484bf44912e1af190af",
+    "name": "Church",
+    "author": "Tiago Lopes",
+    "license": "CC Attribution",
+    "isDownloadable": true,
+    "vertexCount": 7184,
+    "faceCount": 13382,
+    "unauthenticated_download_probe": "HTTP 401 Unauthorized (requires authenticated Sketchfab OAuth token)"
+  }
+]

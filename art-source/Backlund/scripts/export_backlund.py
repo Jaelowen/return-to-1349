@@ -15,6 +15,7 @@ for key,c in COL.items():
         evaluated=source.evaluated_get(deps)
         data=bpy.data.meshes.new_from_object(evaluated,preserve_all_data_layers=True,depsgraph=deps)
         o=bpy.data.objects.new(source.name+'_baked',data);exportcol.objects.link(o);o.matrix_world=source.matrix_world.copy();copies.append(o)
+    if not copies:continue
     bpy.ops.object.select_all(action='DESELECT')
     for o in copies:o.select_set(True)
     active=copies[0];bpy.context.view_layer.objects.active=active;bpy.ops.object.join();active.name=key

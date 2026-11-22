@@ -7,6 +7,7 @@ import { RoamHud } from './roam-hud';
 import { MODEL_ASSETS, type ModelAsset } from '../assets/model-assets';
 import { ModelFileCache } from './model-file-cache';
 import { RoamAudio } from './roam-audio';
+import { NIGHT } from './rainy-night-settings';
 
 /** Existing native page entry, now hosting third-person street exploration. */
 export class WalkPreview {
@@ -38,17 +39,27 @@ export class WalkPreview {
       if(this.disposed){logo.dispose();return;}
       this.hud=new RoamHud(logo);this.runtime.addHud(this.hud.root);
       await this.resize();
-      this.update({stage:'正在加载贝克兰德街景（约 59 MiB）',detail:'首次加载请稍候'});
+      this.update({stage:'正在加载贝克兰德街景（约 43 MiB）',detail:'首次加载请稍候'});
       const street=await this.loadGLB(MODEL_ASSETS.street);if(this.disposed)return;this.runtime.addStreet(street);
+      this.update({stage:'正在加载圣赛缪尔教堂（约 6.2 MiB）',detail:'准备教堂与双钟楼'});
+      const cathedral=await this.loadGLB(MODEL_ASSETS.cathedral);if(this.disposed)return;this.runtime.addCathedral(cathedral);
       this.update({stage:'正在加载奥黛丽与持伞动作',detail:'准备南巷出生点'});
       const character=await this.loadGLB(MODEL_ASSETS.character);if(this.disposed)return;this.runtime.addCharacter(character);
       try { this.audio=new RoamAudio(); }
       catch(error){this.audioError=error instanceof Error?error.message:JSON.stringify(error);console.warn('[Backlund audio]',this.audioError);}
       if(this.disposed)return;this.runtime.onFootstep=foot=>this.audio?.step(foot);this.runtime.onStopped=()=>this.audio?.stopSteps();
-      this.ready=true;this.update({stage:'南巷 → 街角 → 22 号',detail:'左侧摇杆移动 · 右侧拖动视角',loading:false});
+      this.runtime.onZoneChange=zone=>{
+        this.update({insideCathedral:zone.insideCathedral});
+        if(this.audio){
+          if(zone.insideCathedral)this.audio.setVolumes(NIGHT.audio.streetVolume*.28,0);
+          else this.audio.setVolumes(NIGHT.audio.streetVolume,NIGHT.audio.umbrellaVolume);
+        }
+      };
+      this.ready=true;this.update({stage:'南巷 → 街角 → 圣赛缪尔教堂',detail:'左侧摇杆移动 · 右侧拖动视角',loading:false});
       this.renderOnce();if(this.visible)this.resume();
     }catch(error){this.fail(error);}
   }
+  toggleCathedralDoors(){return this.runtime.toggleCathedralDoors();}
   private loadGLB(asset:ModelAsset) {
     return this.modelFiles.load(asset).then(bytes=>{
       if(this.disposed)throw new Error('页面已卸载');
@@ -98,6 +109,6 @@ export class WalkPreview {
       this.renderOnce();
     }catch(error){this.fail(error);}
   }
-  report(){return {...this.runtime.report(),audio:this.audio?.report(),audioError:this.audioError,error:this.error,ready:this.ready,visible:this.visible,running:!!this.frame,disposed:this.disposed,modelUrl:MODEL_ASSETS.character.url,streetUrl:MODEL_ASSETS.street.url,modelRequests:this.modelFiles.records.map(r=>({...r})),hud:this.hud?.report(),viewport:this.canvas&&{rect:this.canvas.canvas.getBoundingClientRect(),width:this.canvas.canvas.clientWidth,height:this.canvas.canvas.clientHeight,cameraAspect:this.runtime.camera.aspect},render:this.renderer&&{calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles}};}
+  report(){return {...this.runtime.report(),audio:this.audio?.report(),audioError:this.audioError,error:this.error,ready:this.ready,visible:this.visible,running:!!this.frame,disposed:this.disposed,modelUrl:MODEL_ASSETS.character.url,streetUrl:MODEL_ASSETS.street.url,cathedralUrl:MODEL_ASSETS.cathedral.url,modelRequests:this.modelFiles.records.map(r=>({...r})),hud:this.hud?.report(),viewport:this.canvas&&{rect:this.canvas.canvas.getBoundingClientRect(),width:this.canvas.canvas.clientWidth,height:this.canvas.canvas.clientHeight,cameraAspect:this.runtime.camera.aspect},render:this.renderer&&{calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles}};}
   dispose(){this.disposed=true;this.pause();this.audio?.dispose();this.modelFiles.dispose();this.runtime.dispose();this.hud=undefined;this.renderer?.dispose();this.renderer?.forceContextLoss();this.renderer=undefined;this.canvas=undefined;}
 }

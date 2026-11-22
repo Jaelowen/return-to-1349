@@ -6,17 +6,20 @@ import { RainyNight } from './rainy-night';
 import { FootstepPhase } from './footstep-phase';
 import { GroundFog } from './ground-fog';
 import { OvercastSky } from './overcast-sky';
+import { CathedralController, type CathedralZoneState } from './cathedral-controller';
 
 /** Shared scene/animation path for the native Canvas and local regression preview. */
 export class RoamScene {
   readonly scene = new THREE.Scene();
   readonly camera = new THREE.PerspectiveCamera(55,1,.06,200);
   readonly controller = new RoamController();
+  readonly cathedral = new CathedralController();
   private actor = new THREE.Group();
   private mixer?: THREE.AnimationMixer;
   private cycle?: WalkCycle;
   private character?: THREE.Object3D;
   private street?: THREE.Object3D;
+  private cathedralRoot?: THREE.Object3D;
   private bones=0;
   private night: RainyNight;
   private fog=new GroundFog();
@@ -24,6 +27,8 @@ export class RoamScene {
   private footsteps = new FootstepPhase();
   onFootstep: (foot: string) => void = () => {};
   onStopped: () => void = () => {};
+  onZoneChange: (state: CathedralZoneState) => void = () => {};
+  private lastZoneKey = '';
   private walking = false;
   private hud=new THREE.Scene();
   private hudCamera=new THREE.OrthographicCamera(0,1,1,0,-1,1);
@@ -41,6 +46,8 @@ export class RoamScene {
   }
   loadSky(){return this.sky.load();}
   addStreet(gltf: GLTF) { this.street=gltf.scene;this.night.tuneStreet(gltf.scene);this.fog.fitCity(gltf.scene);this.scene.add(gltf.scene); }
+  addCathedral(gltf: GLTF) { this.cathedralRoot=gltf.scene;this.cathedral.attach(gltf,this.controller.world);this.scene.add(gltf.scene); }
+  toggleCathedralDoors(){return this.cathedral.toggleDoors(this.controller.position);}
   addHud(object: THREE.Object3D) { this.hud.add(object); }
   addCharacter(gltf: GLTF) {
     this.character=gltf.scene;
@@ -82,7 +89,10 @@ export class RoamScene {
       this.cycle.update(dt*ROAM_SETTINGS.walkTimeScale*(this.controller.moving?Math.min(1,this.controller.actualSpeed/ROAM_SETTINGS.speed):1));
       this.footsteps.update(before,this.cycle.gaitTime,this.cycle.period,this.controller.actualSpeed*dt,this.controller.moving,this.onFootstep);
     }
-    if(this.walking&&!this.controller.moving)this.onStopped();this.walking=this.controller.moving;
+    if (this.walking&&!this.controller.moving)this.onStopped();this.walking=this.controller.moving;
+    const zone=this.cathedral.update(dt,this.controller.position);
+    const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.doorOpen}`;
+    if(zoneKey!==this.lastZoneKey){this.lastZoneKey=zoneKey;this.onZoneChange(zone);}
     this.night.update(dt,this.controller.position);
     this.fog.update(dt);this.sky.update();
     this.sync();
@@ -99,12 +109,12 @@ export class RoamScene {
     this.actor.position.copy(this.controller.position);this.actor.rotation.y=this.controller.heading;
     this.camera.position.copy(this.controller.cameraPosition);this.camera.lookAt(this.controller.target);
   }
-  report() { return { ...this.controller.report(),cycle:this.cycle?.report(),bones:this.bones,streetLoaded:!!this.street,characterLoaded:!!this.character,collisionSource:this.controller.world.sourceHash,
+  report() { return { ...this.controller.report(),cycle:this.cycle?.report(),bones:this.bones,streetLoaded:!!this.street,cathedralLoaded:!!this.cathedralRoot,cathedral:this.cathedral.report(),characterLoaded:!!this.character,collisionSource:this.controller.world.sourceHash,
     atmosphere:{...this.night.report(),fogEnabled:true,groundFog:this.fog.report(),sky:this.sky.report()},footsteps:{contacts:this.footsteps.count,lastFoot:this.footsteps.lastFoot} }; }
   dispose() {
     this.controller.input.clear();this.mixer?.stopAllAction();if(this.character)this.mixer?.uncacheRoot(this.character);
-    this.fog.dispose();this.sky.dispose();
-    releaseObject(this.scene);releaseObject(this.hud);this.scene.clear();this.hud.clear();this.actorMaterials=[];this.cycle=undefined;this.mixer=undefined;this.character=undefined;this.street=undefined;
+    this.cathedral.dispose();this.fog.dispose();this.sky.dispose();
+    releaseObject(this.scene);releaseObject(this.hud);this.scene.clear();this.hud.clear();this.actorMaterials=[];this.cycle=undefined;this.mixer=undefined;this.character=undefined;this.street=undefined;this.cathedralRoot=undefined;
   }
 }
 export function releaseObject(root: THREE.Object3D) {

@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-19T04:01:23.851Z",
+  "testedAt": "2026-11-22T15:27:19.284Z",
   "three": "172",
   "checks": [
     "Incomplete half-float framebuffer retries RGBA8 with a sampleable scene depth attachment",
@@ -37,7 +37,7 @@
   "corners": [
     {
       "x": -70,
-      "z": -70,
+      "z": -92,
       "clearance": 22
     },
     {
@@ -47,7 +47,7 @@
     },
     {
       "x": 70,
-      "z": -70,
+      "z": -92,
       "clearance": 22
     },
     {

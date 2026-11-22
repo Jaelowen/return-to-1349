@@ -1,0 +1,132 @@
+{
+  "glb_bytes": 6536088,
+  "reimported_tris": 85908,
+  "non_finite_verts": 0,
+  "extensions_used": [],
+  "extensions_required": [],
+  "door_left_hinge": [
+    -2.01,
+    5.1,
+    0.64
+  ],
+  "door_right_hinge": [
+    2.01,
+    5.1,
+    0.64
+  ],
+  "door_hinge_drift_m": 0.0,
+  "door_closed_center_gap_m": 0.0762,
+  "door_open_clear_gap_m": 3.5034,
+  "animations": {
+    "Door_Open": {
+      "Door_Left": {
+        "path": "rotation",
+        "t_start": 0.0,
+        "t_end": 1.875,
+        "keyframes": 46,
+        "rot_z_deg_start": 0.0,
+        "rot_z_deg_end": 95.0
+      },
+      "Door_Right": {
+        "path": "rotation",
+        "t_start": 0.0,
+        "t_end": 1.875,
+        "keyframes": 46,
+        "rot_z_deg_start": 0.0,
+        "rot_z_deg_end": -95.0
+      }
+    },
+    "Door_Close": {
+      "Door_Left": {
+        "path": "rotation",
+        "t_start": 0.0,
+        "t_end": 1.875,
+        "keyframes": 46,
+        "rot_z_deg_start": 95.0,
+        "rot_z_deg_end": 0.0
+      },
+      "Door_Right": {
+        "path": "rotation",
+        "t_start": 0.0,
+        "t_end": 1.875,
+        "keyframes": 46,
+        "rot_z_deg_start": -95.0,
+        "rot_z_deg_end": 0.0
+      }
+    }
+  },
+  "starlights": {
+    "StarLight_01": {
+      "present": true,
+      "material": "StarLight_Mat_01",
+      "location": [
+        -3.15,
+        35.35,
+        8.55
+      ]
+    },
+    "StarLight_02": {
+      "present": true,
+      "material": "StarLight_Mat_02",
+      "location": [
+        -2.1,
+        35.35,
+        9.35
+      ]
+    },
+    "StarLight_03": {
+      "present": true,
+      "material": "StarLight_Mat_03",
+      "location": [
+        -1.05,
+        35.35,
+        9.95
+      ]
+    },
+    "StarLight_04": {
+      "present": true,
+      "material": "StarLight_Mat_04",
+      "location": [
+        0.0,
+        35.35,
+        10.25
+      ]
+    },
+    "StarLight_05": {
+      "present": true,
+      "material": "StarLight_Mat_05",
+      "location": [
+        1.05,
+        35.35,
+        9.95
+      ]
+    },
+    "StarLight_06": {
+      "present": true,
+      "material": "StarLight_Mat_06",
+      "location": [
+        2.1,
+        35.35,
+        9.35
+      ]
+    },
+    "StarLight_07": {
+      "present": true,
+      "material": "StarLight_Mat_07",
+      "location": [
+        3.15,
+        35.35,
+        8.55
+      ]
+    }
+  },
+  "anchors": {
+    "Trigger_Church_Door": true,
+    "Trigger_Hall_Entry": true,
+    "Trigger_Altar_Sanctuary": true,
+    "Cam_Cutscene_Door": true,
+    "Cam_Cutscene_Sanctuary": true,
+    "Cam_Cutscene_StarLight": true,
+    "Cathedral_WalkFloor": true
+  }
+}

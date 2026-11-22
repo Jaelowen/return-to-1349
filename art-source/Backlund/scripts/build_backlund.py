@@ -110,8 +110,11 @@ def light(name,typ,loc,power,color,size=2,focus=None):
 
 # Road cross: clear carriageways, continuous pavement and proper rounded kerbs.
 box('ROAD_MAIN_6.5m',(0,0,-.12),(140,6.5,.24),road)
-box('ROAD_NORTH_4.5m',(0,36.625,-.12),(4.5,66.75,.24),road)
+box('ROAD_NORTH_4.5m',(0,19.125,-.12),(4.5,31.75,.24),road)
 box('ROAD_SOUTH_4.5m',(0,-36.625,-.12),(4.5,66.75,.24),road)
+box('North plaza road filler',(0,52.5,.08),(4.5,35.0,.16),paving)
+box('North cathedral ground extension',(0,81.0,.08),(140.0,22.0,.16),paving)
+mesh('North plaza entry apron',[(-2.25,34.0,0.0),(2.25,34.0,0.0),(2.25,35.0,0.16),(-2.25,35.0,0.16),(2.25,35.0,0.0),(-2.25,35.0,0.0)],[(0,1,2,3),(0,3,5),(1,4,2),(3,2,4,5),(0,5,4,1)],paving)
 for sx in [-1,1]:
     for sy in [-1,1]:
         arc=[(2.25+.7+.7*math.cos(a),3.25+.7+.7*math.sin(a))for a in [math.pi+i*math.pi/2/8 for i in range(9)]]
@@ -122,7 +125,8 @@ for sx in [-1,1]:
         for i in range(89):
             x=2.95+(i+.5)*.75
             box('Main kerbstone',(sx*x,sy*3.345,.105),(.735,.19,.21),stone,.018)
-        for i in range(87):
+        _lane_kerb_count=40 if sy>0 else 87
+        for i in range(_lane_kerb_count):
             y=3.95+(i+.5)*.75
             box('Lane kerbstone',(sx*2.345,sy*y,.105),(.19,.735,.21),stone,.018)
         for i in range(8):
@@ -132,7 +136,10 @@ for sx in [-1,1]:
             o.rotation_euler.z=math.atan2(sy*(b[1]-a[1]),sx*(b[0]-a[0]))
         # A contrasting back-edge strip makes the specified walkway width legible.
         box('Main pavement 1.6m back edge',(sx*36.7,sy*4.85,.17),(66.6,.045,.025),stone)
-        box('Lane pavement 1.2m back edge',(sx*3.45,sy*37,.17),(.045,65,.025),stone)
+        if sy>0:
+            box('Lane pavement 1.2m back edge',(sx*3.45,19.75,.17),(.045,30.5,.025),stone)
+        else:
+            box('Lane pavement 1.2m back edge',(sx*3.45,-37,.17),(.045,65,.025),stone)
 
 def import_asset(name):
     before=set(bpy.data.objects);bpy.ops.import_scene.gltf(filepath=str(R/'sources'/(name+'.glb')))
@@ -183,7 +190,7 @@ for x in [-35.65,-51.0]:terrace('C west main south '+str(x),x,-11.95,math.pi)
 for y in [-27.0,-42.35,-57.7]:
     terrace('C south west lane '+str(y),-10.54,y,math.pi/2)
     terrace('C south east lane '+str(y),10.54,y,-math.pi/2)
-for y in [27,42.35,57.7]:
+for y in [27]:
     terrace('C north west lane '+str(y),-10.54,y,math.pi/2)
     terrace('C north east lane '+str(y),10.54,y,-math.pi/2)
 for src in templates:bpy.data.objects.remove(src,do_unlink=True)
@@ -259,18 +266,7 @@ for side in [-1,1]:
     line('Tea sign saucer',[point(-.35,-.19),point(.35,-.19)],.025,gold)
     text('Tea sign face EDITABLE','TEA',center+Vector((0,0,-.35)),.19,ivory,angle,bold=True)
 
-# D: reuse a real gothic cathedral, preserve symmetric west towers and suppress centre spire.
-C=COL['05_Saint_Samuel'];church=import_asset('cathedral')
-churchstone=mat('Saint Samuel soot-dark limestone',(.10,.125,.14),.83)
-for o in church:
-    link(o);o.name='Saint Samuel | '+o.name
-    if 'Crossing spire' in o.name or 'Crosses' in o.name:
-        bpy.data.objects.remove(o,do_unlink=True);continue
-    o.scale=(.42,.42,.42);o.location=(-32,44,.16)
-    for i,m in enumerate(list(o.data.materials)):
-        if 'limestone' in m.name.lower():o.data.materials[i]=churchstone
-        elif 'lead' in m.name.lower():o.data.materials[i]=slate
-        elif 'gilded' in m.name.lower():o.data.materials[i]=dark
+# D: old placeholder cathedral removed; replaced by modular saint-samuel-cathedral.glb north of crossroads.
 
 # Five shared cast-iron gas lamps, including the hero corner lamp.
 C=COL['06_Street_Props'];lamps=import_asset('street-lamp');lamp=lamps[0];link(lamp)
@@ -301,7 +297,7 @@ for x,y in [(-11.9,-6),(-12,-6.6),(-25.6,5.4)]:
     for z in [.3,.84]:
         bpy.ops.mesh.primitive_torus_add(major_segments=12,minor_segments=4,location=(x,y,z),major_radius=.293,minor_radius=.018);o=link(bpy.context.object);o.name='Barrel iron hoop';o.data.materials.append(dark)
 # Far ends: genuine ground/buildings continue beyond all acceptance cameras.
-for sy in [-1,1]:
+for sy in [-1]:
     box('Far lane terminating frontage',(0,sy*68,5.1),(7.5,2.3,10),brick)
     for x in [-2,0,2]:facade('Far end sash',(x,sy*66.79,5.3),1,1.6,0 if sy>0 else math.pi)
 for sx in [-1,1]:box('Far main street skyline',(sx*67,0,5),(3,16,10),brick)
@@ -366,7 +362,7 @@ for c in COL.values():
     for o in c.objects:
         if o.type=='MESH' and c.name[:2] in ['01','02','03','04','05','06']:o['static_environment']=True
 (R/'validation'/'camera-route.json').write_text(json.dumps(camera_specs,indent=2))
-(R/'validation'/'layout.json').write_text(json.dumps({'blender_axes':'X east, Y north, Z up; glTF X east, Y up, Z south','main_carriageway_m':6.5,'main_sidewalk_m':1.6,'lane_carriageway_m':4.5,'lane_sidewalk_m':1.2,'foundation_entrance_recess_m':.65,'shop_chamfer_m':1.4,'lamp_positions_blender':lamp_positions,'terraces':terrace_placements,'church_uniform_scale':.42,'church_origin':[-32,44,.16]},indent=2))
+(R/'validation'/'layout.json').write_text(json.dumps({'blender_axes':'X east, Y north, Z up; glTF X east, Y up, Z south','main_carriageway_m':6.5,'main_sidewalk_m':1.6,'lane_carriageway_m':4.5,'lane_sidewalk_m':1.2,'foundation_entrance_recess_m':.65,'shop_chamfer_m':1.4,'lamp_positions_blender':lamp_positions,'terraces':terrace_placements,'cathedral_relocated':True,'cathedral_site_origin_blender':[0.0,42.0,0.16],'north_plaza_y_start':35.0},indent=2))
 bpy.ops.wm.save_as_mainfile(filepath=str(R/'backlund.blend'))
 
 # Export copies only; saved source objects and editable fonts are retained.
