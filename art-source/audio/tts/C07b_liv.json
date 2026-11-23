@@ -1,0 +1,55 @@
+{
+  "asset": "C07 丽芙倒下-丽芙（占位改写）",
+  "character": "丽芙",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "慈善医院就行。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话，你是洗衣妇丽芙，刚剧烈咳嗽完、胸口发紧气息很短，身体发软却仍惦记省钱，气短、虚弱但吐字清楚地说：“慈善医院就行。”与平时平稳语气明显不同，保留自然浅呼吸，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "4.480000",
+      "size": "222748"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "0c30e3bdce21dc62eac11c47a8d7a9d1ad56003fcb676f8a6258b7bc79eaccd0"
+}

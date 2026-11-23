@@ -1,0 +1,55 @@
+{
+  "asset": "C07 丽芙倒下-弗莱娅（占位改写）",
+  "character": "弗莱娅",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "妈，我扶你去医院。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话，你是十来岁的少女弗莱娅，看见妈妈刚扶住门就咳嗽倒下，又急又慌但努力稳住自己，急切扶住妈妈说：“妈，我扶你去医院。”语速略快、关切清楚。只念台词，保留干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Aoede"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "2.320000",
+      "size": "119068"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "d849ab383ac6183d1fe8163c24dc38c86ac35d7f1f3f834a94b4f22a9a6fcf10"
+}

@@ -7,6 +7,7 @@ import { RoamHud } from './roam-hud';
 import { MODEL_ASSETS, type ModelAsset } from '../assets/model-assets';
 import { ModelFileCache } from './model-file-cache';
 import { RoamAudio } from './roam-audio';
+import { SceneAudio } from './scene-audio';
 import { NIGHT } from './rainy-night-settings';
 
 /** Existing native page entry, now hosting third-person street exploration. */
@@ -16,6 +17,7 @@ export class WalkPreview {
   private runtime=new RoamScene();
   private hud?:RoamHud;
   private audio?:RoamAudio;
+  private sceneAudio?:SceneAudio;
   private audioError='';
   private frame?: {cancel:()=>void};
   private modelFiles=new ModelFileCache();
@@ -47,9 +49,14 @@ export class WalkPreview {
       const character=await this.loadGLB(MODEL_ASSETS.character);if(this.disposed)return;this.runtime.addCharacter(character);
       try { this.audio=new RoamAudio(); }
       catch(error){this.audioError=error instanceof Error?error.message:JSON.stringify(error);console.warn('[Backlund audio]',this.audioError);}
+      try { this.sceneAudio=new SceneAudio(); }
+      catch(error){console.warn('[Backlund scene audio]',error instanceof Error?error.message:JSON.stringify(error));}
       if(this.disposed)return;this.runtime.onFootstep=foot=>this.audio?.step(foot);this.runtime.onStopped=()=>this.audio?.stopSteps();
+      this.runtime.onDoorOpenStart=()=>this.sceneAudio?.playDoorOpen();
+      this.runtime.onAudioFrame=(dt,pos,yaw,zone)=>this.sceneAudio?.update(dt,pos,yaw,zone.insideCathedral);
       this.runtime.onZoneChange=zone=>{
         this.update({insideCathedral:zone.insideCathedral});
+        this.sceneAudio?.setInsideCathedral(zone.insideCathedral);
         if(this.audio){
           if(zone.insideCathedral)this.audio.setVolumes(NIGHT.audio.streetVolume*.28,0);
           else this.audio.setVolumes(NIGHT.audio.streetVolume,NIGHT.audio.umbrellaVolume);
@@ -97,8 +104,8 @@ export class WalkPreview {
     const local=(t: Finger):Finger=>({identifier:t.identifier,clientX:t.x??((t.clientX??t.pageX??0)-rect.left),clientY:t.y??((t.clientY??t.pageY??0)-rect.top)});
     this.runtime.controller.input.handle({type:event.type,touches:Array.from(event.touches).map(local),changedTouches:Array.from(event.changedTouches).map(local)});
   }
-  resume(){this.visible=true;if(this.disposed||this.error||!this.ready||!this.canvas||this.frame)return;this.frames=0;this.lastStats=Date.now();this.audio?.resume();this.frame=this.canvas.useFrame(this.render);}
-  pause(){this.visible=false;this.frame?.cancel();this.frame=undefined;this.runtime.suspend();this.audio?.pause();}
+  resume(){this.visible=true;if(this.disposed||this.error||!this.ready||!this.canvas||this.frame)return;this.frames=0;this.lastStats=Date.now();this.audio?.resume();this.sceneAudio?.resume();this.frame=this.canvas.useFrame(this.render);}
+  pause(){this.visible=false;this.frame?.cancel();this.frame=undefined;this.runtime.suspend();this.audio?.pause();this.sceneAudio?.pause();}
   async resize(){
     if(this.disposed||!this.canvas||!this.renderer)return;
     try{await this.canvas.recomputeSize();if(this.disposed)return;
@@ -109,6 +116,6 @@ export class WalkPreview {
       this.renderOnce();
     }catch(error){this.fail(error);}
   }
-  report(){return {...this.runtime.report(),audio:this.audio?.report(),audioError:this.audioError,error:this.error,ready:this.ready,visible:this.visible,running:!!this.frame,disposed:this.disposed,modelUrl:MODEL_ASSETS.character.url,streetUrl:MODEL_ASSETS.street.url,cathedralUrl:MODEL_ASSETS.cathedral.url,modelRequests:this.modelFiles.records.map(r=>({...r})),hud:this.hud?.report(),viewport:this.canvas&&{rect:this.canvas.canvas.getBoundingClientRect(),width:this.canvas.canvas.clientWidth,height:this.canvas.canvas.clientHeight,cameraAspect:this.runtime.camera.aspect},render:this.renderer&&{calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles}};}
-  dispose(){this.disposed=true;this.pause();this.audio?.dispose();this.modelFiles.dispose();this.runtime.dispose();this.hud=undefined;this.renderer?.dispose();this.renderer?.forceContextLoss();this.renderer=undefined;this.canvas=undefined;}
+  report(){return {...this.runtime.report(),audio:this.audio?.report(),sceneAudio:this.sceneAudio?.report(),audioError:this.audioError,error:this.error,ready:this.ready,visible:this.visible,running:!!this.frame,disposed:this.disposed,modelUrl:MODEL_ASSETS.character.url,streetUrl:MODEL_ASSETS.street.url,cathedralUrl:MODEL_ASSETS.cathedral.url,modelRequests:this.modelFiles.records.map(r=>({...r})),hud:this.hud?.report(),viewport:this.canvas&&{rect:this.canvas.canvas.getBoundingClientRect(),width:this.canvas.canvas.clientWidth,height:this.canvas.canvas.clientHeight,cameraAspect:this.runtime.camera.aspect},render:this.renderer&&{calls:this.renderer.info.render.calls,triangles:this.renderer.info.render.triangles}};}
+  dispose(){this.disposed=true;this.pause();this.audio?.dispose();this.sceneAudio?.dispose();this.modelFiles.dispose();this.runtime.dispose();this.hud=undefined;this.renderer?.dispose();this.renderer?.forceContextLoss();this.renderer=undefined;this.canvas=undefined;}
 }

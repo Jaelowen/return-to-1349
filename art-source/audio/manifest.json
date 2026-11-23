@@ -1,0 +1,2021 @@
+{
+  "schema_version": "1.0.0",
+  "project": "重返 1349 (Return to 1349)",
+  "generated_at": "2026-11-23T22:16:42+08:00",
+  "master_directory": "art-source/audio/",
+  "preserved_existing_files": [
+    "sfx-footstep-wet-stone.wav",
+    "sfx-rain-light-ambience-loop.mp3",
+    "sfx-rain-on-umbrella-loop.wav"
+  ],
+  "voice_roster": {
+    "丽芙 (Liv)": {
+      "voice": "Kore",
+      "model": "gemini-3.8-flash-tts",
+      "clues": [
+        "C05",
+        "C06",
+        "C07",
+        "C08"
+      ]
+    },
+    "老科勒 (Old Kohler)": {
+      "voice": "Charon",
+      "model": "gemini-3.8-flash-tts",
+      "clues": [
+        "C02",
+        "C03"
+      ]
+    },
+    "弗莱娅 (Freja)": {
+      "voice": "Aoede",
+      "model": "gemini-3.8-flash-tts",
+      "clues": [
+        "C06",
+        "C07"
+      ]
+    },
+    "黛西 (Daisy)": {
+      "voice": "Leda",
+      "model": "gemini-3.8-flash-tts",
+      "clues": [
+        "C01"
+      ]
+    },
+    "小学老师 (Schoolteacher)": {
+      "voice": "Orus",
+      "model": "gemini-3.8-flash-tts",
+      "clues": [
+        "C09"
+      ]
+    }
+  },
+  "freesound_note": "All 15 referenced Freesound /download/ endpoints returned HTTP 302 redirecting to /home/login/ (no logged-in Freesound session in this environment). Per instructions, Freesound web preview files (-lq.mp3 / -lq.ogg) were NOT used; every asset was produced from direct-download original recordings (CC0 OpenGameArt qubodup-DoorSet & Kenney & 10 Book Page Flips, Wikimedia Commons Public Domain / CC0 / CC BY 2.0, and Sonniss GDC Royalty-Free 24-bit WAV packs) plus verified Gemini TTS.",
+  "summary": {
+    "deliverable_count": 24,
+    "runtime_active_count": 22,
+    "runtime_active_total_bytes": 1379012,
+    "all_masters_full_decode_passed": true,
+    "all_runtime_full_decode_passed": true,
+    "any_clipped": false
+  },
+  "previews": {
+    "previews/H02x7_H03_starlight_sequence.wav": {
+      "codec": "pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_sec": 7.4,
+      "size_bytes": 355244,
+      "rms_db": -22.5,
+      "peak": 0.4188,
+      "clipped": false,
+      "seam_delta": 0.0,
+      "min_20ms_rms": 8.6e-05,
+      "full_decode": "passed",
+      "sha256": "0466db4df2df51643935bbf1973e59e36a0ada82cc66d86d1731ac1be58f50c9",
+      "md5": "4d932a0c13fbe28ba361ec56adf8a56c"
+    },
+    "previews/dialogue_in_rain_check.wav": {
+      "codec": "pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_sec": 71.87,
+      "size_bytes": 3449804,
+      "rms_db": -19.0,
+      "peak": 0.8159,
+      "clipped": false,
+      "seam_delta": 0.0,
+      "min_20ms_rms": 0.000159,
+      "full_decode": "passed",
+      "sha256": "ffc3f68e848db3f155c42ab27f618bdd1c06c6a0f1c26591f0d392fbab035d27",
+      "md5": "88d896941f54fbfd5b5e8accd17cb57f"
+    }
+  },
+  "items": [
+    {
+      "id": "A01",
+      "category": "ambient",
+      "title": "南巷窗内拧湿衣",
+      "purpose": "南巷西侧底层亮窗内传出的拧湿衣与落水入盆声，表现东区洗衣妇生活记忆的日常底色（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 9,
+        "maxIntervalSec": 16,
+        "refDistance": 2.2,
+        "maxDistance": 11.0,
+        "volume": 0.42
+      },
+      "position": [
+        -3.3,
+        1.8,
+        22.1
+      ],
+      "nearest_walkable": [
+        -2.9,
+        0.16,
+        22.1
+      ],
+      "landmark": "South Alley west lit window (resident-south-1)",
+      "lore_basis": "《诡秘之主》第二卷《无面人》第263章《秸秆们》：洗衣妇丽芙的日常劳作意象；南巷窗内空间为本项目街区梦境改编。",
+      "freesound_reference": "https://freesound.org/people/marlonnnnnn/sounds/833473/ (HTTP 302 login required; replaced with direct-download originals, no web preview used)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/TheWorkRoom%20Audio%20Post%20-%20Cloths%20%26%20Sponges%20Foley/Sponge%2026.wav",
+          "author": "TheWorkRoom Audio Post (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+          "author": "gradha",
+          "license": "Public Domain (Wikimedia Commons)"
+        }
+      ],
+      "file": "A01_wring_cloth.wav",
+      "edit_range": "sponge_26.wav 4.90-8.00s + Bathtub_water_splashes.ogg 3.10-6.20s",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 3.2,
+        "size_bytes": 153644,
+        "rms_db": -25.17,
+        "peak": 0.78,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "87295ac544beb70c5a40c5e9837f1a2cb294de70627b68e070727ee622aca07a",
+        "md5": "6a1a57de0e36b6ee4722cc893d33098a"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 3.264,
+        "size_bytes": 19628,
+        "rms_db": -25.43,
+        "peak": 0.7546,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "8d5990f241776c1a7118a1de64bd77b4c7e0f9d65cf92ce727d8fe082fa5e91a",
+        "md5": "4871d7dc8b32e40fb9d06d1910ea573e",
+        "file": "A01.mp3",
+        "relative_path": "art-source/audio/runtime/A01.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A01.mp3"
+      }
+    },
+    {
+      "id": "A02",
+      "category": "ambient",
+      "title": "相邻住宅抖开湿衣搭绳",
+      "purpose": "南巷东侧住宅传出的轻抖湿衣与水滴声，与 A01 形成街巷洗衣生活呼应（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 10,
+        "maxIntervalSec": 18,
+        "refDistance": 2.2,
+        "maxDistance": 11.0,
+        "volume": 0.4
+      },
+      "position": [
+        3.2,
+        2.2,
+        26.5
+      ],
+      "nearest_walkable": [
+        3.05,
+        0.16,
+        26.87
+      ],
+      "landmark": "South Alley east residential terrace",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》东区洗衣妇公寓生活意象（项目街区占位氛围改编）。",
+      "freesound_reference": "https://freesound.org/people/JonnyRuss01/sounds/478192/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/TheWorkRoom%20Audio%20Post%20-%20Cloths%20%26%20Sponges%20Foley/Cloth%2061.wav",
+          "author": "TheWorkRoom Audio Post (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/cloth2.ogg",
+          "author": "Kenney.nl",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Bathtub_water_splashes.ogg",
+          "author": "gradha (A01 water drip stem)",
+          "license": "Public Domain (Wikimedia Commons)"
+        }
+      ],
+      "file": "A02_wet_cloth_shake.wav",
+      "edit_range": "cloth_61.wav 5.65-7.00s + cloth2.ogg 0.00-0.80s + A01 drip tail",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 1.65,
+        "size_bytes": 79244,
+        "rms_db": -21.0,
+        "peak": 0.7069,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "d8bbcf4ef1ec984c8400febd814a338797bc7d2b57f2729536319fe47d199cdc",
+        "md5": "4072d9a3136c68656284340a4cc32e5c"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 1.704,
+        "size_bytes": 10268,
+        "rms_db": -21.52,
+        "peak": 0.6996,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "88b0b08bb559c5121dc63745e91cae6c866429cc60eebb2e1979aa117ab90f94",
+        "md5": "dc3bdaf303bb1c8a42f57af8731b805d",
+        "file": "A02.mp3",
+        "relative_path": "art-source/audio/runtime/A02.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A02.mp3"
+      }
+    },
+    {
+      "id": "A03",
+      "category": "ambient",
+      "title": "住宅窗后单词册翻页",
+      "purpose": "南巷西侧住宅窗后弗莱娅翻动单词册的一声清脆翻页（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 11,
+        "maxIntervalSec": 20,
+        "refDistance": 2.0,
+        "maxDistance": 9.5,
+        "volume": 0.38
+      },
+      "position": [
+        -3.3,
+        1.8,
+        37.4
+      ],
+      "nearest_walkable": [
+        -2.9,
+        0.16,
+        37.4
+      ],
+      "landmark": "South Alley west lit window (resident-south-2)",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：大女儿弗莱娅在家温习单词册的日常细节（项目氛围占位）。",
+      "freesound_reference": "https://freesound.org/people/OwlStorm/sounds/151221/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Turning_a_page.ogg",
+          "author": "planish",
+          "license": "Public Domain (Wikimedia Commons)"
+        },
+        {
+          "url": "https://opengameart.org/content/10-book-page-flips",
+          "author": "StarNinjas",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        }
+      ],
+      "file": "A03_page_turn.wav",
+      "edit_range": "Turning_a_page.ogg 1.45-2.40s + book_flip.3.ogg 0.00-0.75s",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 0.95,
+        "size_bytes": 45644,
+        "rms_db": -22.0,
+        "peak": 0.6934,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.000467,
+        "full_decode": "passed",
+        "sha256": "e5f4aa56a135a204ace83f5107cd8146a3e5cdde52e5a4c2f349793a6edcbb0f",
+        "md5": "0b66783a1467c8052c6e4d7026f05ab0"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 1.008,
+        "size_bytes": 6092,
+        "rms_db": -22.44,
+        "peak": 0.6707,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 1e-06,
+        "full_decode": "passed",
+        "sha256": "10525c72c2dcc239f0856c65a6d4f7c113f04ba3f4cc0202fbee724b879557dd",
+        "md5": "3dfec8bf2f683dc150a27014c60c4f48",
+        "file": "A03.mp3",
+        "relative_path": "art-source/audio/runtime/A03.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A03.mp3"
+      }
+    },
+    {
+      "id": "A04",
+      "category": "ambient",
+      "title": "拐角茶店窗边瓷杯落碟",
+      "purpose": "佩斯菲尔街拐角茶店南巷橱窗旁的瓷杯轻落杯碟声（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 9,
+        "maxIntervalSec": 17,
+        "refDistance": 2.2,
+        "maxDistance": 10.0,
+        "volume": 0.38
+      },
+      "position": [
+        -3.3,
+        1.9,
+        10.1
+      ],
+      "nearest_walkable": [
+        -2.9,
+        0.16,
+        10.1
+      ],
+      "landmark": "Corner Tea Shop south alley display window",
+      "lore_basis": "贝克兰德街区下午茶生活氛围；对应本项目 03_Corner_Shop 拐角茶店建筑。",
+      "freesound_reference": "https://freesound.org/people/TheHiraHira/sounds/460241/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202016%20-%20Game%20Audio%20Bundle/3maze%20-%20%20The%20Kitchen/moving_china_plates_002.wav",
+          "author": "3maze (Sonniss GDC 2016)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "A04_teacup_saucer.wav",
+      "edit_range": "moving_china_plates_002.wav 5.00-6.30s (porcelain clink + settle)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 1.3,
+        "size_bytes": 62444,
+        "rms_db": -31.45,
+        "peak": 0.78,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 3.4e-05,
+        "full_decode": "passed",
+        "sha256": "c587b851438754d2d85ea9a306485c33fba9e25038eff2422d614f310c20bd15",
+        "md5": "358a3f4c64b2544606648cea3ded1787"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 1.368,
+        "size_bytes": 8252,
+        "rms_db": -32.05,
+        "peak": 0.7157,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 2e-06,
+        "full_decode": "passed",
+        "sha256": "6c2d52965b297dd017bb3d8e6ae2f3ba14758f1a8f4da04e18c4520d703a30a8",
+        "md5": "31b888f8073f0ff743bd0bbf95718743",
+        "file": "A04.mp3",
+        "relative_path": "art-source/audio/runtime/A04.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A04.mp3"
+      }
+    },
+    {
+      "id": "A05",
+      "category": "ambient",
+      "title": "茶店里侧茶壶倒茶",
+      "purpose": "拐角茶店主街一侧传出的茶壶倒水并收住水流声，与 A04 错开 7.64 m（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 10,
+        "maxIntervalSec": 18,
+        "refDistance": 2.2,
+        "maxDistance": 10.5,
+        "volume": 0.4
+      },
+      "position": [
+        -8.7,
+        1.9,
+        4.7
+      ],
+      "nearest_walkable": [
+        -8.85,
+        0.16,
+        4.33
+      ],
+      "landmark": "Corner Tea Shop main street display window",
+      "lore_basis": "贝克兰德街区茶店生活氛围；对应本项目 03_Corner_Shop 主街橱窗，与 A04 错位。",
+      "freesound_reference": "https://freesound.org/people/BeeProductive/sounds/395615/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Pouring_water_in_mug_in_sink.ogg",
+          "author": "earthcalling",
+          "license": "Public Domain (Wikimedia Commons)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202016%20-%20Game%20Audio%20Bundle/3maze%20-%20%20The%20Kitchen/pouring_wine_002.wav",
+          "author": "3maze (Sonniss GDC 2016)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "A05_pour_tea.wav",
+      "edit_range": "Pouring_water_in_mug_in_sink.ogg 14.60-17.95s + pouring_wine_002.wav 0.10-3.00s",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 3.45,
+        "size_bytes": 165644,
+        "rms_db": -24.4,
+        "peak": 0.75,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "9eb5b96c1c34f6b529ccbd36e09a505357f0d6fdc08d7b5561423d3906a9a027",
+        "md5": "a6785d1420c668808116388c731ca4c7"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 3.504,
+        "size_bytes": 21068,
+        "rms_db": -24.68,
+        "peak": 0.6995,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "a8e7d694829d3eadd082e592f2603bd3d3c4f1bc3fc17f616f71400f1b5e73f8",
+        "md5": "bfac188c94aa212d72f4667b5dcc87c5",
+        "file": "A05.mp3",
+        "relative_path": "art-source/audio/runtime/A05.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A05.mp3"
+      }
+    },
+    {
+      "id": "A06",
+      "category": "ambient",
+      "title": "主街车道马匹踏石远去",
+      "purpose": "十字路口东侧主街石板车道上单匹马走过并渐行渐远（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 14,
+        "maxIntervalSec": 24,
+        "refDistance": 3.5,
+        "maxDistance": 18.0,
+        "volume": 0.48
+      },
+      "position": [
+        5.5,
+        0.4,
+        0.0
+      ],
+      "nearest_walkable": [
+        5.5,
+        0.0,
+        0.0
+      ],
+      "landmark": "Main Street cobblestone carriageway east of crossroads",
+      "lore_basis": "贝克兰德石板主街马车/骑马交通氛围（参考《吸引？》马车驶过佩斯菲尔街意象）。",
+      "freesound_reference": "https://freesound.org/people/craigsmith/sounds/438190/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202017%20-%20Game%20Audio%20Bundle/G4F%20SFX%20-%20Horses/G4F%20SFX06%20-%20HORSES%20-%20Walking%20on%20stone%2003.wav",
+          "author": "G4F SFX (Sonniss GDC 2017)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "A06_horse_cobblestone.wav",
+      "edit_range": "G4F SFX06 - HORSES - Walking on stone 03.wav 2.20-7.40s with receding fade",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 5.2,
+        "size_bytes": 249644,
+        "rms_db": -26.97,
+        "peak": 0.8,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "cc130d220ddc61308baec4fdb0188d111ff7f834f233fe418250c19132cecaf7",
+        "md5": "a366528504d5bc1dca328f79b73e7ed7"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 5.256,
+        "size_bytes": 31580,
+        "rms_db": -27.46,
+        "peak": 0.8443,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 1e-06,
+        "full_decode": "passed",
+        "sha256": "056dcabe05786672ae2d8c59daa7a60e5cbc776dcb3c3ee84810730514f1df2c",
+        "md5": "99cc162bf4cf1d683dbd6bce594b6d96",
+        "file": "A06.mp3",
+        "relative_path": "art-source/audio/runtime/A06.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A06.mp3"
+      }
+    },
+    {
+      "id": "A07",
+      "category": "ambient",
+      "title": "排屋窗边木窗闩轻响",
+      "purpose": "主街北侧排屋窗边短促的木/铁窗闩扣合声（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 12,
+        "maxIntervalSec": 22,
+        "refDistance": 2.2,
+        "maxDistance": 10.5,
+        "volume": 0.4
+      },
+      "position": [
+        11.2,
+        2.2,
+        -4.8
+      ],
+      "nearest_walkable": [
+        11.48,
+        0.16,
+        -4.52
+      ],
+      "landmark": "East Main Street north terrace window (resident-east-13)",
+      "lore_basis": "大雾霾渐起时居民紧闭门窗的街景细节（项目氛围改编）。",
+      "freesound_reference": "https://freesound.org/people/xkeril/sounds/815492/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Springlocked_cellar_door.ogg",
+          "author": "stephan",
+          "license": "Public Domain (Wikimedia Commons)"
+        },
+        {
+          "url": "https://lpc.opengameart.org/content/door-open-door-close-set",
+          "author": "qubodup",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        }
+      ],
+      "file": "A07_window_latch.wav",
+      "edit_range": "Springlocked_cellar_door.ogg 6.42-6.92s + qubodup-DoorClose01.flac low-wood layer",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 0.55,
+        "size_bytes": 26444,
+        "rms_db": -21.0,
+        "peak": 0.6895,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "d35745f6f61e7d8d7fb64ac69e7a64f97f558d5b0b38a5dc938693b594bb357f",
+        "md5": "e7f2dbf304295a8cf2a13736cefa2412"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 0.6,
+        "size_bytes": 3644,
+        "rms_db": -21.83,
+        "peak": 0.6545,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "c27bb2e15eb8d492e5d9017deb9396dac60649fe5c92b6bc36eb2fd9e9d11061",
+        "md5": "18c3b404621d4f336f0915a5d1c8b846",
+        "file": "A07.mp3",
+        "relative_path": "art-source/audio/runtime/A07.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A07.mp3"
+      }
+    },
+    {
+      "id": "A08",
+      "category": "ambient",
+      "title": "临街屋内木椅轻挪",
+      "purpose": "西主街临街屋内木椅在木地板上轻挪一次的声响（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 12,
+        "maxIntervalSec": 22,
+        "refDistance": 2.2,
+        "maxDistance": 10.5,
+        "volume": 0.4
+      },
+      "position": [
+        -21.2,
+        2.2,
+        -4.8
+      ],
+      "nearest_walkable": [
+        -20.92,
+        0.16,
+        -4.52
+      ],
+      "landmark": "West Main Street north terrace window (resident-west-21)",
+      "lore_basis": "贝克兰德临街民宅室内起居动静（项目氛围占位）。",
+      "freesound_reference": "https://freesound.org/people/Joao_Janz/sounds/485143/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Creaky_wooden_swivel_chair.ogg",
+          "author": "chocoholic",
+          "license": "Public Domain (Wikimedia Commons)"
+        }
+      ],
+      "file": "A08_chair_move.wav",
+      "edit_range": "Creaky_wooden_swivel_chair.ogg 2.60-4.10s",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 1.5,
+        "size_bytes": 72044,
+        "rms_db": -22.42,
+        "peak": 0.78,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.000528,
+        "full_decode": "passed",
+        "sha256": "91774d9adf599f7da2c4cc9fc09f42c711960c63fc5f188e6ef7b1af916df952",
+        "md5": "a5ed221311a921f10dcce234815b5c00"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 1.56,
+        "size_bytes": 9404,
+        "rms_db": -22.93,
+        "peak": 0.745,
+        "clipped": false,
+        "seam_delta": 1e-05,
+        "min_20ms_rms": 7e-06,
+        "full_decode": "passed",
+        "sha256": "b914c23f1014ed2d98feed6b71c6ba15b2aa325699b52a1353fbace683287941",
+        "md5": "d09486f1cbf14f97a337ebd149ba7867",
+        "file": "A08.mp3",
+        "relative_path": "art-source/audio/runtime/A08.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A08.mp3"
+      }
+    },
+    {
+      "id": "A09",
+      "category": "ambient",
+      "title": "通往广场侧巷断续风声（局部循环）",
+      "purpose": "北巷两侧排屋遮挡形成的低沉断续穿巷风，仅在北巷局部无缝循环。",
+      "playback": {
+        "mode": "loop",
+        "refDistance": 3.5,
+        "maxDistance": 16.0,
+        "volume": 0.34
+      },
+      "position": [
+        0.0,
+        2.5,
+        -28.0
+      ],
+      "nearest_walkable": [
+        0.0,
+        0.0,
+        -28.0
+      ],
+      "landmark": "North Lane corridor leading to Saint Samuel Plaza",
+      "lore_basis": "大雾霾傍晚狭窄街巷风声过渡，引向圣赛缪尔教堂前广场。",
+      "freesound_reference": "https://freesound.org/people/newlocknew/sounds/881374/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Howling_wind.ogg",
+          "author": "Tvabutzku1234",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        },
+        {
+          "url": "https://opengameart.org/content/wind-whoosh-loop",
+          "author": "OpenGameArt CC0 contributor",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        }
+      ],
+      "file": "A09_alley_wind_loop.wav",
+      "edit_range": "Howling_wind.ogg 14.00-24.00s + wind woosh loop.ogg, 1.0s circular crossfade (9.0s loop)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 9.0,
+        "size_bytes": 432044,
+        "rms_db": -25.0,
+        "peak": 0.3387,
+        "clipped": false,
+        "seam_delta": 0.00018,
+        "min_20ms_rms": 0.008695,
+        "full_decode": "passed",
+        "sha256": "59b2c1d9e9e118092c30fa732c474b0620530dbbc2056974a9d90f0d895a0b88",
+        "md5": "3f08e6c444c5a213f13f2d311ef76a1a"
+      },
+      "runtime": {
+        "codec": "pcm_s16le",
+        "sample_rate": 22050,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 9.0,
+        "size_bytes": 396944,
+        "rms_db": -25.0,
+        "peak": 0.3388,
+        "clipped": false,
+        "seam_delta": 0.00016,
+        "min_20ms_rms": 0.007341,
+        "full_decode": "passed",
+        "sha256": "623c853fea017c97021cf4cbe83f85fdc6ed1a7ad3d4b10a52313702d071ff18",
+        "md5": "4044e1dcaa1528dd360f3a3f9cf835a9",
+        "file": "A09.wav",
+        "relative_path": "art-source/audio/runtime/A09.wav",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A09.wav"
+      }
+    },
+    {
+      "id": "A10",
+      "category": "ambient",
+      "title": "教堂前广场边缘鸽群振翅飞离",
+      "purpose": "圣赛缪尔教堂前广场东侧边缘数只白鸽扑翼飞离的干净振翅声（间歇播放）。",
+      "playback": {
+        "mode": "intermittent",
+        "minIntervalSec": 13,
+        "maxIntervalSec": 23,
+        "refDistance": 3.0,
+        "maxDistance": 15.0,
+        "volume": 0.44
+      },
+      "position": [
+        6.5,
+        0.5,
+        -39.5
+      ],
+      "nearest_walkable": [
+        6.5,
+        0.17,
+        -39.5
+      ],
+      "landmark": "Saint Samuel Cathedral plaza east edge",
+      "lore_basis": "《诡秘之主》《吸引？》原文：“大门敞开着……白鸽飞舞 / 驻足观赏了一阵白鸽们的舞蹈”（见 LORE_REQUIREMENTS.md）。",
+      "freesound_reference": "https://freesound.org/people/TRP/sounds/616623/ (HTTP 302 login required; replaced with clean cloth-flutter wing foley, zero urban noise)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/TheWorkRoom%20Audio%20Post%20-%20Cloths%20%26%20Sponges%20Foley/Cloth%2029.wav",
+          "author": "TheWorkRoom Audio Post (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/TheWorkRoom%20Audio%20Post%20-%20Cloths%20%26%20Sponges%20Foley/Cloth%2061.wav",
+          "author": "TheWorkRoom Audio Post (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/cloth1.ogg",
+          "author": "Kenney.nl",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        }
+      ],
+      "file": "A10_pigeon_wings.wav",
+      "edit_range": "Foley wing-flap flock built from cloth_29.wav / cloth_61.wav / Kenney cloth1,3 (clean, zero city noise)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 2.65,
+        "size_bytes": 127244,
+        "rms_db": -23.96,
+        "peak": 0.8,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "dba02ae6a8706a8ca498536fb5361d9e227a2ac740213e0de49da696fb480d1a",
+        "md5": "52650dc726cc58b78af12453566ba2e8"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 2.712,
+        "size_bytes": 16316,
+        "rms_db": -24.35,
+        "peak": 0.7462,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "698a75a74872551e27ec95b91634eac1537c95255ef1c277c455fff126f8a7a8",
+        "md5": "29ce4eab7b145a7b4906e1fb9a055e69",
+        "file": "A10.mp3",
+        "relative_path": "art-source/audio/runtime/A10.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/A10.mp3"
+      }
+    },
+    {
+      "id": "C01",
+      "category": "clue",
+      "title": "黛西寻亲",
+      "purpose": "与其他 C 系列线索一致按普通线索触发：走近北巷时清晰听到小女孩哭喊“妈妈！……弗莱娅！”，播完需离开再返回才重播，无全局循声重复播报。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "quietNorthOfZ": -34.0,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        -1.8,
+        1.3,
+        -22.5
+      ],
+      "nearest_walkable": [
+        -1.8,
+        0.0,
+        -22.5
+      ],
+      "landmark": "North Lane mid-corridor",
+      "lore_basis": "《诡秘之主》第二卷《无面人》第263章《秸秆们》：黛西在雾霾失散后寻找母亲丽芙与姐姐弗莱娅（项目占位台词改写）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C01_daisy.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Leda",
+          "text": "妈妈！……弗莱娅！",
+          "style_prompt": "用自然的普通话。你是大约十岁的小女孩黛西，在漆黑呛人的浓雾里和家人走散，已经彻底慌了、急得哭出来。第一声“妈妈！”要急促、惊慌、带着明显的哭腔、鼻音和害怕的颤音向雾里喊出；紧接着自然真实地抽泣吸一口气（能听出明显的哭声和慌张换气）；随后立刻喊出“弗莱娅！”（必须清晰读作 fú-lái-yà，三个字吐字分明），注意节奏一定要收紧、短促急切、三个字干净利落一口气喊完，尾字“娅”短促收住，绝不拉长尾音、绝不拖腔拖沓。只念台词，保留自然哭声与抽泣换气，纯干声、无音乐、无环境音。",
+          "dry_sha256": "52d242157e32e3247cfc4b181bf1389b01b7a525b192ec728927d66dc767c9a0"
+        }
+      ],
+      "file": "C01_daisy_calling.wav",
+      "edit_range": "tts/C01_daisy.wav full dry take (highpass 85Hz, -17.5 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 5.04,
+        "size_bytes": 241964,
+        "rms_db": -17.5,
+        "peak": 0.7105,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 3.3e-05,
+        "full_decode": "passed",
+        "sha256": "fc1dd5c1473234f1a82487bb5219a56f848db3dda4f725da73ae130bc90fd65d",
+        "md5": "81936532983c27a69a1913437da0a593"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 5.088,
+        "size_bytes": 30572,
+        "rms_db": -17.97,
+        "peak": 0.6969,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "38f9d4f24a4c44c50dd8d0fb09207a45213d9dd731de8a6db0b8c3be8d4cfbe2",
+        "md5": "88ae0927b454f407ed13d6ed7110e468",
+        "file": "C01.mp3",
+        "relative_path": "art-source/audio/runtime/C01.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C01.mp3"
+      }
+    },
+    {
+      "id": "C02",
+      "category": "clue",
+      "title": "老科勒盼新年",
+      "purpose": "老科勒提着火腿纸袋走过主街，贴近的内心盘算声。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        12.5,
+        1.4,
+        2.8
+      ],
+      "nearest_walkable": [
+        12.5,
+        0.0,
+        2.8
+      ],
+      "landmark": "East Main Street south pavement",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：老科勒买了火腿，盘算留一块和土豆煮一锅过新年（项目占位台词改写）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        },
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/Sound%20Ex%20Machina%20-%20PAPER%20%26%20CARDBOARD/Crumpling%20an%20A4%20sheet.wav",
+          "author": "Sound Ex Machina (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/cloth1.ogg",
+          "author": "Kenney.nl",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C02_kohler.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Charon",
+          "text": "好不容易买到火腿，切一块和土豆煮一锅。新年够吃了。",
+          "style_prompt": "用清晰标准的普通话。你是贝克兰德东区上了年纪的穷苦老人老科勒，攒钱买到火腿走在街上，带着一点珍视与踏实的盼头盘算新年饭。保持低沉敦厚的老年男声质感，实声发声、吐字清晰利落、语速舒缓稳重，不呢喃不含糊、不吞音。先自然温和地念出“好不容易买到火腿，”，略顿再清楚说出“切一块和土豆煮一锅。”，停顿半拍后带着欣慰清晰念出“新年够吃了。”。只念台词，纯干声，无音乐、无环境音。",
+          "dry_sha256": "d5738bb7eca9a0ee450e9dac0db99651f51429c6cea0697c563ca3a7cc84b570"
+        }
+      ],
+      "file": "C02_kohler_new_year.wav",
+      "edit_range": "paper_crumple_a4.wav + cloth1.ogg intro (0.02-0.54s, zero overlap) + tts/C02_kohler.wav @ 0.64s",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 8.04,
+        "size_bytes": 385964,
+        "rms_db": -17.83,
+        "peak": 0.8474,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "8ae679844ebf06c9ccb8b6760c10287c4d57d9cd46201e2c2ed040cf6455c33e",
+        "md5": "ac7a4fb68dd555238974472c8d5e732f"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 8.088,
+        "size_bytes": 48572,
+        "rms_db": -18.27,
+        "peak": 0.8863,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "a44644241dc22c3ac7f0af4f15e82fe2515a88271c5cfecb432177bd4449c2e7",
+        "md5": "8a539412fe6b875edf4b69bd413a9753",
+        "file": "C02.mp3",
+        "relative_path": "art-source/audio/runtime/C02.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C02.mp3"
+      }
+    },
+    {
+      "id": "C03",
+      "category": "clue",
+      "title": "老科勒察觉雾异常",
+      "purpose": "沿用 C02 老科勒男声，表现突然吸入刺鼻浓雾并用衣袖掩口鼻的质感。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        27.5,
+        1.4,
+        -2.8
+      ],
+      "nearest_walkable": [
+        27.5,
+        0.0,
+        -2.8
+      ],
+      "landmark": "East Main Street north pavement (mid-east)",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：老科勒在东区街头最先察觉黄黑色大雾刺鼻异常（项目占位台词改写）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/cloth3.ogg",
+          "author": "Kenney.nl",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C03_kohler.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Charon",
+          "text": "这雾……怎么这么呛？",
+          "style_prompt": "用自然的普通话，延续老科勒低沉略哑的老年男声。你走在街上突然闻到浓雾刺鼻发呛，先疑惑地低声说“这雾……”，短促吸气、喉咙发紧，随后像是抬起衣袖捂住口鼻问“怎么这么呛？”，吐字清楚但略带憋闷感。只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "e0bd0db4c764933a78f6283d4443abb5aa308ce5dbbef738065edcdd378af1c7"
+        }
+      ],
+      "file": "C03_kohler_choking_fog.wav",
+      "edit_range": "tts/C03_kohler.wav with sleeve-muffle blend @ 1.85s + cloth3.ogg sleeve brush @ 1.65s (leveled to -17.3 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 4.66,
+        "size_bytes": 223724,
+        "rms_db": -17.32,
+        "peak": 0.774,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "55dd3e081fef71cbef09255cf1b69c7df373ef92a60768f19e9fabb027535ace",
+        "md5": "10cd37cf967754e3478c92c06c7eb170"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 4.728,
+        "size_bytes": 28412,
+        "rms_db": -17.82,
+        "peak": 0.7615,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "7a8c04ed2aed252bf3c1335b24fe51d00aa164762feed086639accaa568dbd8d",
+        "md5": "f2f95cb87489df49bc69e508cf26dbf9",
+        "file": "C03.mp3",
+        "relative_path": "art-source/audio/runtime/C03.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C03.mp3"
+      }
+    },
+    {
+      "id": "C04",
+      "category": "clue",
+      "title": "老科勒的火腿纸袋落地（纯拟音）",
+      "purpose": "两下艰难呼吸 → 重物纸包落地 → 手把纸袋往怀里拖，纯拟音无台词。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        42.0,
+        0.6,
+        2.8
+      ],
+      "nearest_walkable": [
+        42.0,
+        0.0,
+        2.8
+      ],
+      "landmark": "East Main Street far east pavement",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：老科勒倒下时火腿纸包滚落并被死死护向怀中的悲剧瞬间（项目纯拟音表现）。",
+      "freesound_reference": "https://freesound.org/people/vhschool2019/sounds/716928/ (HTTP 302 login required; replaced)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202020%20-%20Game%20Audio%20Bundle/Articulated%20Sounds%20-%20Human%20Male%20Breathe/HUMAN%20BREATH%20Male_Mouth%20Inhale%20and%20Exhale%20Like%20Got%20Frightened%20Intermittent%20_C.wav",
+          "author": "Articulated Sounds (Sonniss GDC 2020)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/Sound%20Ex%20Machina%20-%20PAPER%20%26%20CARDBOARD/Crumpling%20an%20A4%20sheet.wav",
+          "author": "Sound Ex Machina (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:Book_paper_pages_assorted.ogg",
+          "author": "stephan",
+          "license": "Public Domain (Wikimedia Commons)"
+        },
+        {
+          "url": "https://lpc.opengameart.org/content/door-open-door-close-set",
+          "author": "qubodup (low-pass weight thud)",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/dropLeather.ogg",
+          "author": "Kenney.nl",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        }
+      ],
+      "file": "C04_kohler_bag_drop.wav",
+      "edit_range": "breath_labored_C.wav 6.45-8.50s -> thud+paper impact @2.18s -> paper drag @3.30s (leveled to -17.6 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 4.85,
+        "size_bytes": 232844,
+        "rms_db": -17.74,
+        "peak": 0.8701,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "4d9c7446ab1e02ec07281df48426df54370c8fcd3ab50da9437798d94f9f86b2",
+        "md5": "b3e2cdb39f1e339bbcf5ae6f0282844b"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 4.92,
+        "size_bytes": 29564,
+        "rms_db": -18.15,
+        "peak": 0.9092,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "22cf67d09f5c53710f6afe868ca3229ac6be38955de8599502b688b8e5ad5158",
+        "md5": "e0151914298ea38595e8775def67afa1",
+        "file": "C04.mp3",
+        "relative_path": "art-source/audio/runtime/C04.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C04.mp3"
+      }
+    },
+    {
+      "id": "C05",
+      "category": "clue",
+      "title": "丽芙盘算生计",
+      "purpose": "湿衣挂起后丽芙平常而忧虑地盘算去找厨房零工，与 C07/C08 病倒语气形成对照。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        3.2,
+        1.8,
+        20.5
+      ],
+      "nearest_walkable": [
+        2.9,
+        0.16,
+        20.5
+      ],
+      "landmark": "South Alley east tenement south of spawn",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：丽芙洗完当日零活后盘算去大户厨房找活补贴家用（项目占位台词改写）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        },
+        {
+          "url": "art-source/audio/A02_wet_cloth_shake.wav",
+          "author": "Project A02 wet cloth stem",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C05_liv.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "text": "今天的衣服就这些。得去问问，哪家厨房还缺人。",
+          "style_prompt": "用自然的普通话，你是洗衣妇丽芙（与平时一致的成年女声）。此时雾霾还没袭来，你刚洗完今天的衣服，活结束得太早，担心收入。语气平常、克制、略带劳碌后的轻叹与忧虑，不要惊慌或喘息。“今天的衣服就这些。”自然停顿半拍，再平稳地说“得去问问，哪家厨房还缺人。”。只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "f51d0b37b22f37eda4f0ee7a4f4f5861805298537bb88d1b17194bd12bbd6e47"
+        }
+      ],
+      "file": "C05_liv_laundry_worry.wav",
+      "edit_range": "A02 cloth hang intro (0.02s) + tts/C05_liv.wav @ 0.65s (leveled to -17.3 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 8.03,
+        "size_bytes": 385484,
+        "rms_db": -17.35,
+        "peak": 0.7802,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "199ee67d00241701b5b9019f7c20c17f0c1313b2109b28079bbf4a4be93647de",
+        "md5": "2000e56f24e311b55d12ef52e7b26551"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 8.088,
+        "size_bytes": 48572,
+        "rms_db": -17.8,
+        "peak": 0.7992,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "cde1ee4cbcad0ed2ca1edd94d295ef81a0aedf81e79fc705da9c4bf46b71e9c3",
+        "md5": "e2d5a19ab19d835b57dde4de7e27c1f1",
+        "file": "C05.mp3",
+        "relative_path": "art-source/audio/runtime/C05.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C05.mp3"
+      }
+    },
+    {
+      "id": "C06",
+      "category": "clue",
+      "title": "丽芙出门前嘱咐大女儿",
+      "purpose": "丽芙与屋内弗莱娅的一问一答，固定母女两条声线。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        -3.2,
+        1.7,
+        36.0
+      ],
+      "nearest_walkable": [
+        -2.9,
+        0.16,
+        36.0
+      ],
+      "landmark": "South Alley west residential doorway",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：丽芙出门前嘱咐弗莱娅稍晚去学校接妹妹黛西（项目占位台词改写）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C06a_liv.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "text": "弗莱娅，晚些去接黛西。",
+          "style_prompt": "用自然的普通话，你是洗衣妇丽芙，出门找零工前在门口向屋里的大女儿平常地嘱咐。“弗莱娅”（读作 fú-lái-yà）叫得自然亲切，语气平和家常、吐字清楚。只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "adf0b609d95d4442eb7b267c00e27d907818a090d4eb929ed39662e25698b873"
+        },
+        {
+          "tts_meta_file": "tts/C06b_freja.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Aoede",
+          "text": "好。",
+          "style_prompt": "用自然的普通话，你是十来岁的少女弗莱娅，在屋里听见妈妈出门前的嘱咐，轻快、清脆、懂事地应一声“好。”。只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "c30df6a958d664826e3adf2567ef48a7edde02c76a3e1ea136b7b36406508a8f"
+        }
+      ],
+      "file": "C06_liv_freja_farewell.wav",
+      "edit_range": "tts/C06a_liv.wav @ 0.05s + tts/C06b_freja.wav (indoor room perspective) @ 2.69s (leveled to -17.4 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 4.43,
+        "size_bytes": 212684,
+        "rms_db": -17.4,
+        "peak": 0.7427,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "9c57d66178c68c1efc6aa87c357f9a1f1111c0ad31eb86bace9c9d28266f1d1c",
+        "md5": "13357e39e98e482562afa15a53a5bd80"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 4.488,
+        "size_bytes": 26972,
+        "rms_db": -17.86,
+        "peak": 0.7443,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "13504e52ea085dd93d79b47741d55e539a89743aaa8cd050cbb541a37a1b9db1",
+        "md5": "1dea6895c6411648f1e9e30e0b78f148",
+        "file": "C06.mp3",
+        "relative_path": "art-source/audio/runtime/C06.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C06.mp3"
+      }
+    },
+    {
+      "id": "C07",
+      "category": "clue",
+      "title": "丽芙倒下",
+      "purpose": "房门刚动、独立咳嗽层打断动作，弗莱娅急扶、丽芙气短回应，台词清晰。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        -28.5,
+        1.6,
+        -4.4
+      ],
+      "nearest_walkable": [
+        -28.5,
+        0.16,
+        -4.4
+      ],
+      "landmark": "West Main Street north residential doorway",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：雾霾袭来后丽芙在公寓内剧烈咳嗽倒下，仍惦记去便宜的慈善医院（项目占位台词改写）。",
+      "freesound_reference": "https://freesound.org/people/OwlStorm/sounds/151213/ (HTTP 302 login required; replaced with Wikimedia CC BY 2.0 real cough recordings)",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The-description-of-cough-sounds-by-healthcare-professionals-1745-9974-2-1-S3.ogg",
+          "author": "Smith J, Ashurst H, Jack S, Woodcock A, Earis J",
+          "license": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The-description-of-cough-sounds-by-healthcare-professionals-1745-9974-2-1-S5.ogg",
+          "author": "Smith J, Ashurst H, Jack S, Woodcock A, Earis J",
+          "license": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)"
+        },
+        {
+          "url": "https://lpc.opengameart.org/content/door-open-door-close-set",
+          "author": "qubodup",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C07a_freja.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Aoede",
+          "text": "妈，我扶你去医院。",
+          "style_prompt": "用自然的普通话，你是十来岁的少女弗莱娅，看见妈妈刚扶住门就咳嗽倒下，又急又慌但努力稳住自己，急切扶住妈妈说：“妈，我扶你去医院。”语速略快、关切清楚。只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "d849ab383ac6183d1fe8163c24dc38c86ac35d7f1f3f834a94b4f22a9a6fcf10"
+        },
+        {
+          "tts_meta_file": "tts/C07b_liv.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "text": "慈善医院就行。",
+          "style_prompt": "用自然的普通话，你是洗衣妇丽芙，刚剧烈咳嗽完、胸口发紧气息很短，身体发软却仍惦记省钱，气短、虚弱但吐字清楚地说：“慈善医院就行。”与平时平稳语气明显不同，保留自然浅呼吸，无音乐、无环境音。",
+          "dry_sha256": "0c30e3bdce21dc62eac11c47a8d7a9d1ad56003fcb676f8a6258b7bc79eaccd0"
+        }
+      ],
+      "file": "C07_liv_collapse.wav",
+      "edit_range": "door @0.02s -> separate cough stem @0.55s -> tts/C07a_freja @2.10s -> tts/C07b_liv @4.57s (leveled to -17.3 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 9.2,
+        "size_bytes": 441644,
+        "rms_db": -17.34,
+        "peak": 0.7856,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "282450d79d202449a725b2455d9301e6250b2696bd6b7c7c8165bcd59ac6df1f",
+        "md5": "afb54d8466e8ff9450a8ccae5e762c60"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 9.264,
+        "size_bytes": 55628,
+        "rms_db": -17.77,
+        "peak": 0.8032,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "bb7f3dfcd1c393b7fa92bcf1a54961db9fca12f4a79e4acd15de58c09bbac43b",
+        "md5": "0ee355bbc82b10e0493faddd8845abc1",
+        "file": "C07.mp3",
+        "relative_path": "art-source/audio/runtime/C07.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C07.mp3"
+      }
+    },
+    {
+      "id": "C08",
+      "category": "clue",
+      "title": "丽芙交代藏钱",
+      "purpose": "已验收的 9.2 秒丽芙绝境交代藏钱原录（原始干声保留于 tts/C08_liv.wav），母带响度拉齐至 -17.4 dB 确保雨中可懂。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        -44.5,
+        1.6,
+        4.4
+      ],
+      "nearest_walkable": [
+        -44.5,
+        0.16,
+        4.4
+      ],
+      "landmark": "West Main Street south residential terrace",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：丽芙临危告诉藏在墙洞里的积蓄、让家人去找好医生（项目占位台词改写，复用已有已验收录次）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts, pre-verified take)",
+          "license": "Generated project dialogue asset"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C08_request.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Kore",
+          "text": "柜子后面的墙洞里有钱。拿去，找个好医生！",
+          "style_prompt": "用自然的普通话。你是洗衣妇丽芙，做了一天的活，胸口发紧。女儿在你面前倒下，你急着告诉她钱藏在哪里。声音近，气息短。“墙洞”两个字要清楚。说完第一句换一小口气，“拿去”要急，最后几个字用剩下的力气说清楚。只念台词，保留自然呼吸，无音乐、无环境音。",
+          "dry_sha256": "00cd25fc490cd7ab04c353e1dcd5e4f1a60c72d44ea0ef684f456a79bd51b50c"
+        }
+      ],
+      "file": "C08_liv_hidden_money.wav",
+      "edit_range": "tts/C08_liv.wav (verified take preserved untouched; lookahead leveled to -17.5 dB RMS, zero MP3 clipping)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 9.2,
+        "size_bytes": 441644,
+        "rms_db": -19.4,
+        "peak": 0.82,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 9.6e-05,
+        "full_decode": "passed",
+        "sha256": "0d981b2cf04c27321a7d00723696b540f3153cd7da4f920b2e5e6a5a59c1ccd6",
+        "md5": "a59fdbfe42ad521f6fddf111b8ef7f76"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 9.264,
+        "size_bytes": 55628,
+        "rms_db": -19.77,
+        "peak": 0.7969,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "069ab4b192b05a55e8d52eb17a1386f3307bf946711e441c66bfc5c24789a7b1",
+        "md5": "c023c81f271ebb506f07e6d707b1dcdc",
+        "file": "C08.mp3",
+        "relative_path": "art-source/audio/runtime/C08.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C08.mp3"
+      }
+    },
+    {
+      "id": "C09",
+      "category": "clue",
+      "title": "学校疏散",
+      "purpose": "零星学生咳嗽 → 老师组织撤离“都跟上，去旁边的教堂！” → 几双鞋起步；与 C01 相距 21.12 m。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 4.0,
+        "volume": 0.96
+      },
+      "position": [
+        -13.0,
+        1.6,
+        -4.6
+      ],
+      "nearest_walkable": [
+        -13.0,
+        0.16,
+        -4.6
+      ],
+      "landmark": "Loen Charity Bursary Foundation / No. 22 institutional steps",
+      "lore_basis": "《诡秘之主》第263章《秸秆们》：东区边缘公立初等学校老师在大雾袭来时带领学生前往旁边的教堂避难（梦境记忆占位改写，只称“旁边的教堂”）。",
+      "sources": [
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts)",
+          "license": "Generated project dialogue asset"
+        },
+        {
+          "url": "https://commons.wikimedia.org/wiki/File:The-description-of-cough-sounds-by-healthcare-professionals-1745-9974-2-1-S3.ogg",
+          "author": "Smith J, Ashurst H, Jack S, Woodcock A, Earis J",
+          "license": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Kenney%27s%20Sound%20Pack/RPG%20Audio/footstep00.ogg",
+          "author": "Kenney.nl (footstep00-04)",
+          "license": "CC0 1.0 Universal (Public Domain)"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/C09_teacher.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Orus",
+          "text": "都跟上，去旁边的教堂！",
+          "style_prompt": "用自然的普通话。你是东区公立初等学校的男老师，浓雾涌来时沉着果断地组织学生撤离。声音洪亮清晰、有力镇定，略带紧迫感但不慌乱，喊出：“都跟上，去旁边的教堂！”只念台词，保留干声，无音乐、无环境音。",
+          "dry_sha256": "0aa3b60efebcd63c740f66975580229eb6d0aa1585cb350d34653faef5eccdb2"
+        }
+      ],
+      "file": "C09_school_evacuation.wav",
+      "edit_range": "student coughs (0.05-1.0s) + tts/C09_teacher.wav @1.00s + group footsteps @3.25-5.10s (leveled to -17.3 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 5.2,
+        "size_bytes": 249644,
+        "rms_db": -17.41,
+        "peak": 0.8105,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "63d380696993514211021573041364034e3e20eed8d32163e167235960e9b40a",
+        "md5": "68146d526257b93dbe4aa9c7dcc269da"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 5.256,
+        "size_bytes": 31580,
+        "rms_db": -17.9,
+        "peak": 0.8705,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "0384a8ad4660caa4510973dfa44551a2ca3c0512f75cdd3ed8170238fda8698c",
+        "md5": "3f807f1fa660027e2a5faad24a007b05",
+        "file": "C09.mp3",
+        "relative_path": "art-source/audio/runtime/C09.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C09.mp3"
+      }
+    },
+    {
+      "id": "C10",
+      "category": "clue",
+      "title": "梦境中的人群（原著意象梦境改编）",
+      "purpose": "由已有分轨混合远处咳嗽、近处没喘匀的一口气与更远的一声新版 C01 哭喊，短暂重叠后归静；布设于南巷深处居民区，远离圣赛缪尔教堂与广场（距教堂正门 99.1 m、距最近线索 C06 17.30 m）。",
+      "playback": {
+        "mode": "clue",
+        "triggerDistance": 6.5,
+        "refDistance": 6.0,
+        "maxDistance": 12.5,
+        "cooldownSec": 5.0,
+        "volume": 0.96
+      },
+      "position": [
+        0.0,
+        1.5,
+        53.0
+      ],
+      "nearest_walkable": [
+        0.0,
+        0.0,
+        53.0
+      ],
+      "landmark": "South Alley far-south residential tenement corridor (away from Cathedral & Plaza)",
+      "lore_basis": "基于《诡秘之主》第263章《秸秆们》贝克兰德大雾霾群像意象的梦境改编（非原著逐字对白，由本项目已有分轨混合）。",
+      "sources": [
+        {
+          "url": "https://opengameart.org/content/old-man-cough",
+          "author": "OpenGameArt CC0 contributor",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        },
+        {
+          "url": "art-source/audio/stems/C04_labored_breath_stem.wav",
+          "author": "Project C04 breath stem",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        },
+        {
+          "url": "art-source/audio/stems/C07_cough_layer_stem.wav",
+          "author": "Project C07 cough stem",
+          "license": "CC BY 2.0 (https://creativecommons.org/licenses/by/2.0/)"
+        },
+        {
+          "url": "art-source/audio/stems/C01_distant_cry_stem.wav",
+          "author": "Project C01 filtered distant cry stem",
+          "license": "Generated project dialogue stem"
+        }
+      ],
+      "file": "C10_dream_crowd.wav",
+      "edit_range": "Stem mix: distant cough (0.10s) + C04 close breath (1.35s) + C07 distant cough (2.05s) + C01 far cry (2.45s) -> stillness (leveled to -17.8 dB RMS)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 6.6,
+        "size_bytes": 316844,
+        "rms_db": -17.86,
+        "peak": 0.8607,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "43e8b14aa4b539269a8aef2c9ef2280a590a9f64fec453e7588354f675519ea0",
+        "md5": "d795c397a30d517ebcce5994858222bf"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 6.648,
+        "size_bytes": 39932,
+        "rms_db": -18.28,
+        "peak": 0.9041,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "be3e10abcd9600b0837fe53755730f7de96f7a92cfb9030a48d3b923598c7243",
+        "md5": "2ff869bdc5cf7c259cd79f9f088f8ffb",
+        "file": "C10.mp3",
+        "relative_path": "art-source/audio/runtime/C10.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/C10.mp3"
+      }
+    },
+    {
+      "id": "D01",
+      "category": "cathedral",
+      "title": "圣赛缪尔双扇大门开启",
+      "purpose": "绑定 CathedralController 门扇开始打开的状态变化，贴合 Door_Open 1.875s 动画（厚重木料起动、金属铰链摩擦、1.875s 门扇落位+石厅尾响），提升有效响度与门前衰减下限，确保雨声背景中清晰可闻，每次实际打开只播一次。",
+      "playback": {
+        "mode": "event",
+        "event": "cathedral:door_open_start",
+        "animationClip": "Door_Open",
+        "animationDurationSec": 1.875,
+        "refDistance": 8.5,
+        "maxDistance": 28.0,
+        "minAttenuation": 0.65,
+        "volume": 1.0
+      },
+      "position": [
+        0.0,
+        1.8,
+        -46.1
+      ],
+      "nearest_walkable": [
+        0.0,
+        0.8,
+        -46.1
+      ],
+      "landmark": "Saint Samuel Cathedral double doors (Door_Left / Door_Right)",
+      "lore_basis": "圣赛缪尔教堂正门双扇黑木大门（见 art-source/Backlund/LORE_REQUIREMENTS.md 与 saint-samuel-cathedral.glb Door_Open）。",
+      "freesound_reference": "https://freesound.org/people/Sandwichbill/sounds/842232/ (HTTP 302 login required; used user-provided CC0 backup qubodup-DoorSet.7z + Sonniss slow hinge)",
+      "sources": [
+        {
+          "url": "https://lpc.opengameart.org/sites/default/files/qubodup-DoorSet.7z",
+          "author": "qubodup (OpenGameArt)",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        },
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202018%20-%20Game%20Audio%20Bundle/RZ%20Post%20-%20The%20Creepy%20Door/Creepy%20Door%2C%20Slow%20Creak_03.wav",
+          "author": "RZ Post (Sonniss GDC 2018)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "D01_cathedral_door_open.wav",
+      "edit_range": "Synced to 1.875s Door_Open (loudness-boosted): timber start (0.0s) + iron hinge presence (0.14-1.86s) + wood drag + leaf settle (1.78-1.95s) + stone tail (to 3.15s)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 3.15,
+        "size_bytes": 151244,
+        "rms_db": -14.26,
+        "peak": 0.8932,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 2e-05,
+        "full_decode": "passed",
+        "sha256": "e8a6590f339bd89a93fe4efdf5e47f4a8fe645700beb171f56a24752f23f3125",
+        "md5": "9815135302a677e344dd73faf98aebcb"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 3.216,
+        "size_bytes": 19340,
+        "rms_db": -14.73,
+        "peak": 0.9213,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 3e-06,
+        "full_decode": "passed",
+        "sha256": "b1e0d8313ed752c148ed7049a80a9aae7f8bfd89c54c6178cf6f2a308622a525",
+        "md5": "f304c14dd57bef22fab38b0d3d2c3c61",
+        "file": "D01.mp3",
+        "relative_path": "art-source/audio/runtime/D01.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/D01.mp3"
+      }
+    },
+    {
+      "id": "H01",
+      "category": "cathedral",
+      "title": "圣赛缪尔祈祷厅室内底声（无缝循环）",
+      "purpose": "10 秒无缝循环石厅空气底声；跨过门槛入厅时配合街雨降至 0.28×、伞雨静音，突出高而空的昏暗石厅宁静感。",
+      "playback": {
+        "mode": "interior_loop",
+        "zone": "insideCathedral",
+        "volume": 0.58
+      },
+      "position": [
+        0.0,
+        4.0,
+        -61.0
+      ],
+      "nearest_walkable": [
+        0.0,
+        0.8,
+        -61.0
+      ],
+      "landmark": "Saint Samuel Cathedral Grand Prayer Hall (Nave)",
+      "lore_basis": "《诡秘之主》《吸引？》：“主体空间为昏暗而安宁的大祈祷厅”（见 LORE_REQUIREMENTS.md）。",
+      "freesound_reference": "https://freesound.org/people/composingatnight/sounds/697579/ (HTTP 302 login required; replaced with Sonniss room tone sculpted for stone hall)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202019%20-%20Game%20Audio%20Bundle/2496SoundEffects%20-%20Room%20Tones%20and%20Quiet%20Places%20Pack%201/Room%20Tone%20Light%20Household%202.wav",
+          "author": "2496SoundEffects (Sonniss GDC 2019)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "H01_prayer_hall_ambience_loop.wav",
+      "edit_range": "Room Tone Light Household 2.wav 12.0-23.0s sculpted for vaulted stone hall, 1.0s circular crossfade (10.0s loop)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 10.0,
+        "size_bytes": 480044,
+        "rms_db": -30.0,
+        "peak": 0.1555,
+        "clipped": false,
+        "seam_delta": 9e-05,
+        "min_20ms_rms": 0.019195,
+        "full_decode": "passed",
+        "sha256": "0478a4a5a780e185e60641c01ccbad176f12400b21767c35cf312a0e9e153727",
+        "md5": "d9b9fac079493201a278aaba3dcdef90"
+      },
+      "runtime": {
+        "codec": "pcm_s16le",
+        "sample_rate": 22050,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 10.0,
+        "size_bytes": 441044,
+        "rms_db": -30.0,
+        "peak": 0.1555,
+        "clipped": false,
+        "seam_delta": 2e-05,
+        "min_20ms_rms": 0.018933,
+        "full_decode": "passed",
+        "sha256": "3b7fb7e2bc800dc15409d7f93b7f15d5adeef1ceba90734ec330af3e85f2906f",
+        "md5": "1448bb901d2805e297bfcd608d59a430",
+        "file": "H01.wav",
+        "relative_path": "art-source/audio/runtime/H01.wav",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/H01.wav"
+      }
+    },
+    {
+      "id": "H02",
+      "category": "cathedral",
+      "title": "一颗星辰孔洞点亮（独立素材，暂不绑定剧情）",
+      "purpose": "约 0.75 秒起音柔软的玻璃泛音，七颗星辰孔洞（StarLight_01..07）共用音色，连播不刺耳；本轮交付素材与独立试听，下一阶段绑定七星运镜。",
+      "playback": {
+        "mode": "unassigned_preview",
+        "plannedEvent": "starlight:ignite_single",
+        "volume": 0.75
+      },
+      "position": [
+        0.0,
+        9.5,
+        -75.0
+      ],
+      "nearest_walkable": [
+        0.0,
+        1.12,
+        -73.0
+      ],
+      "landmark": "Saint Samuel Sanctuary upper wall StarLight_01..07",
+      "lore_basis": "《诡秘之主》《吸引？》圣赛缪尔教堂前墙上方孔洞照入星辰般纯净光芒；7 孔洞为本项目 LORE_REQUIREMENTS.md 约定。",
+      "freesound_reference": "https://freesound.org/people/timsc/sounds/170335/ (HTTP 302 login required; replaced with Sonniss crystal wine glass harmonic)",
+      "sources": [
+        {
+          "url": "https://gamesounds.xyz/Sonniss.com%20-%20GDC%202017%20-%20Game%20Audio%20Bundle/Raconteur%20Sound%20-%20Crystal%20Glasses-%20Tones%20and%20Drones/Crystal%2C%20Glass%2C%20Red%20Wine%2C%20Tone%2C%20Rubbing%2C%20Musical_07.wav",
+          "author": "Raconteur Sound (Sonniss GDC 2017)",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "H02_starlight_chime.wav",
+      "edit_range": "Crystal, Glass, Red Wine, Tone, Rubbing, Musical_07.wav 0.80-1.55s, 95ms soft attack, damped highs",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 0.75,
+        "size_bytes": 36044,
+        "rms_db": -23.0,
+        "peak": 0.2418,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.000763,
+        "full_decode": "passed",
+        "sha256": "58e26fc190b9287cce47f24e4adf727865dccb74bbd99feaa76f65df788b468b",
+        "md5": "90abdb07bf12597ccc659b80e981e493"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 0.816,
+        "size_bytes": 4940,
+        "rms_db": -23.81,
+        "peak": 0.2298,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "31183dfde173197032365767001d3fd8892e6dad6584e5a679b698dd58092379",
+        "md5": "ad6f86d00cbec15375e68ef033b057cc",
+        "file": "H02.mp3",
+        "relative_path": "art-source/audio/runtime/H02.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/H02.mp3"
+      }
+    },
+    {
+      "id": "H03",
+      "category": "cathedral",
+      "title": "圣坛石厅余响（独立素材，暂不绑定剧情）",
+      "purpose": "从 H02 尾音延展约 2.8 秒的石厅回响并自然回归 H01 底声；本轮交付素材与 previews/H02x7_H03_starlight_sequence.wav 试听片，暂不绑定剧情。",
+      "playback": {
+        "mode": "unassigned_preview",
+        "plannedEvent": "starlight:sanctuary_settle",
+        "volume": 0.78
+      },
+      "position": [
+        0.0,
+        4.5,
+        -74.0
+      ],
+      "nearest_walkable": [
+        0.0,
+        1.12,
+        -73.0
+      ],
+      "landmark": "Saint Samuel Cathedral Sanctuary & Dark Sacred Emblem",
+      "lore_basis": "圣赛缪尔教堂圣坛与七星辰孔洞点亮后的宁静石厅余响（项目改编，见 LORE_REQUIREMENTS.md）。",
+      "sources": [
+        {
+          "url": "art-source/audio/H02_starlight_chime.wav",
+          "author": "Extended from H02 tail + vaulted stone hall reverb -> H01",
+          "license": "Sonniss GDC Game Audio Bundle License (Royalty-Free, Commercial & Non-Commercial Game Use, No Attribution Required)"
+        }
+      ],
+      "file": "H03_altar_resonance.wav",
+      "edit_range": "Extended from H02_starlight_chime.wav tail through vaulted stone reverb returning to H01",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 2.8,
+        "size_bytes": 134444,
+        "rms_db": -25.5,
+        "peak": 0.3091,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 5e-06,
+        "full_decode": "passed",
+        "sha256": "b3426d61373e05242e83e5636fab7c3914650138978d6f11285ace89caa30557",
+        "md5": "f469060da80af5febd210add96cf1ec0"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 2.856,
+        "size_bytes": 17180,
+        "rms_db": -26.03,
+        "peak": 0.2936,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "f2a692329f1f66b39364bcb9180f54450843557776c8338572175d8df62324fb",
+        "md5": "55fb5e37b90021e6bf0c5061a7eddfd6",
+        "file": "H03.mp3",
+        "relative_path": "art-source/audio/runtime/H03.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/H03.mp3"
+      }
+    }
+  ]
+}

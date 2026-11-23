@@ -1,0 +1,55 @@
+{
+  "asset": "C09 学校疏散-老师（占位改写）",
+  "character": "小学老师",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "都跟上，去旁边的教堂！",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话。你是东区公立初等学校的男老师，浓雾涌来时沉着果断地组织学生撤离。声音洪亮清晰、有力镇定，略带紧迫感但不慌乱，喊出：“都跟上，去旁边的教堂！”只念台词，保留干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Orus"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "2.400000",
+      "size": "122908"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "0aa3b60efebcd63c740f66975580229eb6d0aa1585cb350d34653faef5eccdb2"
+}

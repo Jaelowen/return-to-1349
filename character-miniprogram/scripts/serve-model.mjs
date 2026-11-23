@@ -55,6 +55,14 @@ const server = createServer((req, res) => {
     res.writeHead(200, { 'Content-Type': 'application/javascript' }); res.end(req.method === 'HEAD' ? undefined : js); return;
   }
   let file = files.get(pathname);
+  const audioDir = resolve(root, '../art-source/audio/runtime');
+  if (pathname.startsWith('/audio/')) {
+    const audioName = pathname.slice(7);
+    if (/^[A-Za-z0-9._-]+\.(?:mp3|wav)$/.test(audioName)) {
+      const candidate = resolve(audioDir, audioName);
+      if (candidate.startsWith(audioDir + sep)) file = candidate;
+    }
+  }
   if (pathname.startsWith('/three/')) {
     const candidate = resolve(three, pathname.slice(7));
     if (candidate.startsWith(three + sep) && candidate.endsWith('.js')) file = candidate;
@@ -62,7 +70,13 @@ const server = createServer((req, res) => {
   if (!file) { res.writeHead(404); res.end('Not found'); return; }
   try {
     const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
-    const type = file.endsWith('.jpg') ? 'image/jpeg' : file.endsWith('.glb') ? 'model/gltf-binary' : file.endsWith('.html') ? 'text/html; charset=utf-8' : file.endsWith('.json') ? 'application/json' : 'application/javascript';
+    const type = file.endsWith('.jpg') ? 'image/jpeg'
+      : file.endsWith('.glb') ? 'model/gltf-binary'
+      : file.endsWith('.mp3') ? 'audio/mpeg'
+      : file.endsWith('.wav') ? 'audio/wav'
+      : file.endsWith('.html') ? 'text/html; charset=utf-8'
+      : file.endsWith('.json') ? 'application/json'
+      : 'application/javascript';
     res.writeHead(200, { 'Content-Type': type, 'Content-Length': stat.size });
     if (req.method === 'HEAD') res.end(); else createReadStream(file).pipe(res);
   } catch { res.writeHead(404); res.end('Not found'); }

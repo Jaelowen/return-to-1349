@@ -1,0 +1,55 @@
+{
+  "asset": "C05 丽芙盘算生计（占位改写）",
+  "character": "丽芙",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "今天的衣服就这些。得去问问，哪家厨房还缺人。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话，你是洗衣妇丽芙（与平时一致的成年女声）。此时雾霾还没袭来，你刚洗完今天的衣服，活结束得太早，担心收入。语气平常、克制、略带劳碌后的轻叹与忧虑，不要惊慌或喘息。“今天的衣服就这些。”自然停顿半拍，再平稳地说“得去问问，哪家厨房还缺人。”。只念台词，保留干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "7.280000",
+      "size": "357148"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "f51d0b37b22f37eda4f0ee7a4f4f5861805298537bb88d1b17194bd12bbd6e47"
+}

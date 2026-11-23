@@ -1,0 +1,55 @@
+{
+  "asset": "C01 黛西寻亲（占位改写）",
+  "character": "黛西",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "妈妈！……弗莱娅！",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话。你是大约十岁的小女孩黛西，在漆黑呛人的浓雾里和家人走散，已经彻底慌了、急得哭出来。第一声“妈妈！”要急促、惊慌、带着明显的哭腔、鼻音和害怕的颤音向雾里喊出；紧接着自然真实地抽泣吸一口气（能听出明显的哭声和慌张换气）；随后立刻喊出“弗莱娅！”（必须清晰读作 fú-lái-yà，三个字吐字分明），注意节奏一定要收紧、短促急切、三个字干净利落一口气喊完，尾字“娅”短促收住，绝不拉长尾音、绝不拖腔拖沓。只念台词，保留自然哭声与抽泣换气，纯干声、无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Leda"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "5.040000",
+      "size": "249628"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "52d242157e32e3247cfc4b181bf1389b01b7a525b192ec728927d66dc767c9a0"
+}

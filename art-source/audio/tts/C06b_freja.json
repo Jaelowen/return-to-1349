@@ -1,0 +1,55 @@
+{
+  "asset": "C06 丽芙嘱咐大女儿-弗莱娅（占位改写）",
+  "character": "弗莱娅",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "好。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话，你是十来岁的少女弗莱娅，在屋里听见妈妈出门前的嘱咐，轻快、清脆、懂事地应一声“好。”。只念台词，保留干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Aoede"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "1.240000",
+      "size": "67228"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "c30df6a958d664826e3adf2567ef48a7edde02c76a3e1ea136b7b36406508a8f"
+}

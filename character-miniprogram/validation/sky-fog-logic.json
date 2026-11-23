@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-22T15:27:19.284Z",
+  "testedAt": "2026-11-23T14:13:54.464Z",
   "three": "172",
   "checks": [
     "Incomplete half-float framebuffer retries RGBA8 with a sampleable scene depth attachment",

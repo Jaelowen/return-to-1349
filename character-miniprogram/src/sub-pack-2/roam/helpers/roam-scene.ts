@@ -28,6 +28,8 @@ export class RoamScene {
   onFootstep: (foot: string) => void = () => {};
   onStopped: () => void = () => {};
   onZoneChange: (state: CathedralZoneState) => void = () => {};
+  onDoorOpenStart: () => void = () => {};
+  onAudioFrame: (dt: number, position: THREE.Vector3, yaw: number, zone: CathedralZoneState) => void = () => {};
   private lastZoneKey = '';
   private walking = false;
   private hud=new THREE.Scene();
@@ -46,7 +48,7 @@ export class RoamScene {
   }
   loadSky(){return this.sky.load();}
   addStreet(gltf: GLTF) { this.street=gltf.scene;this.night.tuneStreet(gltf.scene);this.fog.fitCity(gltf.scene);this.scene.add(gltf.scene); }
-  addCathedral(gltf: GLTF) { this.cathedralRoot=gltf.scene;this.cathedral.attach(gltf,this.controller.world);this.scene.add(gltf.scene); }
+  addCathedral(gltf: GLTF) { this.cathedralRoot=gltf.scene;this.cathedral.attach(gltf,this.controller.world);this.cathedral.onDoorOpenStart=()=>this.onDoorOpenStart();this.scene.add(gltf.scene); }
   toggleCathedralDoors(){return this.cathedral.toggleDoors(this.controller.position);}
   addHud(object: THREE.Object3D) { this.hud.add(object); }
   addCharacter(gltf: GLTF) {
@@ -93,6 +95,7 @@ export class RoamScene {
     const zone=this.cathedral.update(dt,this.controller.position);
     const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.doorOpen}`;
     if(zoneKey!==this.lastZoneKey){this.lastZoneKey=zoneKey;this.onZoneChange(zone);}
+    this.onAudioFrame(dt,this.controller.position,this.controller.yaw,zone);
     this.night.update(dt,this.controller.position);
     this.fog.update(dt);this.sky.update();
     this.sync();

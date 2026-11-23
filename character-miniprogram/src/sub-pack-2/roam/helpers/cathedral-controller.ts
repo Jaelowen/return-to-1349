@@ -113,6 +113,7 @@ export class CathedralController {
   private geometries: THREE.BufferGeometry[] = [];
   private materials: THREE.Material[] = [];
   private interiorFactor = 0;
+  onDoorOpenStart?: () => void;
   private state: CathedralZoneState = {
     insideCathedral: false,
     nearDoor: false,
@@ -372,6 +373,7 @@ export class CathedralController {
       this.openAction.time = THREE.MathUtils.clamp(this.openProgress, 0, 1) * this.clipDuration;
       this.openAction.play();
     }
+    this.onDoorOpenStart?.();
     return true;
   }
 

@@ -1,0 +1,55 @@
+{
+  "asset": "C02 老科勒盼新年（占位改写）",
+  "character": "老科勒",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "好不容易买到火腿，切一块和土豆煮一锅。新年够吃了。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用清晰标准的普通话。你是贝克兰德东区上了年纪的穷苦老人老科勒，攒钱买到火腿走在街上，带着一点珍视与踏实的盼头盘算新年饭。保持低沉敦厚的老年男声质感，实声发声、吐字清晰利落、语速舒缓稳重，不呢喃不含糊、不吞音。先自然温和地念出“好不容易买到火腿，”，略顿再清楚说出“切一块和土豆煮一锅。”，停顿半拍后带着欣慰清晰念出“新年够吃了。”。只念台词，纯干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Charon"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "7.520000",
+      "size": "368668"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "d5738bb7eca9a0ee450e9dac0db99651f51429c6cea0697c563ca3a7cc84b570"
+}

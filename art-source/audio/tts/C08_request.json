@@ -1,0 +1,53 @@
+{
+  "asset": "C08 丽芙（占位改写）",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "柜子后面的墙洞里有钱。拿去，找个好医生！",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话。你是洗衣妇丽芙，做了一天的活，胸口发紧。女儿在你面前倒下，你急着告诉她钱藏在哪里。声音近，气息短。“墙洞”两个字要清楚。说完第一句换一小口气，“拿去”要急，最后几个字用剩下的力气说清楚。只念台词，保留自然呼吸，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Kore"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "9.200000",
+      "size": "449308"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "00cd25fc490cd7ab04c353e1dcd5e4f1a60c72d44ea0ef684f456a79bd51b50c"
+}

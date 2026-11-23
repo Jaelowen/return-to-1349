@@ -10,6 +10,7 @@ project.private.config.json
 
 # Dependencies and generated output
 /tmp/
+art-source/audio/raw/
 node_modules/
 dist/
 miniprogram_npm/

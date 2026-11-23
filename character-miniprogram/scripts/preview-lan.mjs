@@ -13,7 +13,7 @@ const port=Number(values.port);if(!Number.isInteger(port)||port<1024||port>65535
 const root=new URL('../',import.meta.url),base=`http://${host}:${port}`;
 const pkg=JSON.parse(readFileSync(new URL('node_modules/weapp-vite/package.json',root)));
 const bin=typeof pkg.bin==='string'?pkg.bin:pkg.bin['weapp-vite'];
-const build=spawn(process.execPath,[fileURLToPath(new URL(`node_modules/weapp-vite/${bin}`,root)),'build'],{cwd:fileURLToPath(root),stdio:'inherit',env:{...process.env,WALK_MODEL_URL:`${base}/audrey-walk-variants.glb`,STREET_MODEL_URL:`${base}/backlund-street.glb`,CATHEDRAL_MODEL_URL:`${base}/saint-samuel-cathedral.glb`}});
+const build=spawn(process.execPath,[fileURLToPath(new URL(`node_modules/weapp-vite/${bin}`,root)),'build'],{cwd:fileURLToPath(root),stdio:'inherit',env:{...process.env,WALK_MODEL_URL:`${base}/audrey-walk-variants.glb`,STREET_MODEL_URL:`${base}/backlund-street.glb`,CATHEDRAL_MODEL_URL:`${base}/saint-samuel-cathedral.glb`,AUDIO_BASE_URL:`${base}/audio`}});
 let child=build;
 for(const signal of ['SIGINT','SIGTERM'])process.on(signal,()=>child.kill(signal));
 await new Promise((resolve,reject)=>{build.on('error',reject);build.on('exit',code=>code===0?resolve():reject(Error(`构建失败 ${code}`)))});

@@ -10,6 +10,7 @@ export default defineConfig({
     __WALK_MODEL_URL__: JSON.stringify(process.env.WALK_MODEL_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audrey-walk-variants.glb'),
     __STREET_MODEL_URL__: JSON.stringify(process.env.STREET_MODEL_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/backlund-street.glb'),
     __CATHEDRAL_MODEL_URL__: JSON.stringify(process.env.CATHEDRAL_MODEL_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/saint-samuel-cathedral.glb'),
+    __AUDIO_BASE_URL__: JSON.stringify(process.env.AUDIO_BASE_URL || 'https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio'),
   },
   weapp: {
     srcRoot: 'src',

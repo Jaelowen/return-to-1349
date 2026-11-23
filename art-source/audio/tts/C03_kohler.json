@@ -1,0 +1,55 @@
+{
+  "asset": "C03 老科勒察觉雾异常（占位改写）",
+  "character": "老科勒",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "这雾……怎么这么呛？",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用自然的普通话，延续老科勒低沉略哑的老年男声。你走在街上突然闻到浓雾刺鼻发呛，先疑惑地低声说“这雾……”，短促吸气、喉咙发紧，随后像是抬起衣袖捂住口鼻问“怎么这么呛？”，吐字清楚但略带憋闷感。只念台词，保留干声，无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Charon"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "programs": [],
+    "stream_groups": [],
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "4.560000",
+      "size": "226588"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "e0bd0db4c764933a78f6283d4443abb5aa308ce5dbbef738065edcdd378af1c7"
+}
