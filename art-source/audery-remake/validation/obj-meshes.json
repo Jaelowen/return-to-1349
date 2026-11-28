@@ -1,0 +1,50 @@
+{
+  "3D_ScanStore_Free+Head/OBJ/Brows.obj": {
+    "v": 121586,
+    "f": 87922
+  },
+  "3D_ScanStore_Free+Head/OBJ/Eye Wet.obj": {
+    "v": 478,
+    "vt": 239,
+    "f": 394
+  },
+  "3D_ScanStore_Free+Head/OBJ/Head.obj": {
+    "v": 12466,
+    "vt": 12608,
+    "f": 12410
+  },
+  "3D_ScanStore_Free+Head/OBJ/Lashes.obj": {
+    "v": 50120,
+    "f": 36195
+  },
+  "3D_ScanStore_Free+Head/OBJ/Lens Left.obj": {
+    "v": 1666,
+    "vt": 1730,
+    "f": 1664
+  },
+  "3D_ScanStore_Free+Head/OBJ/Lens Right.obj": {
+    "v": 1666,
+    "vt": 1730,
+    "f": 1664
+  },
+  "3D_ScanStore_Free+Head/OBJ/Realtime Eyeball Left.obj": {
+    "v": 1666,
+    "vt": 1730,
+    "f": 1664
+  },
+  "3D_ScanStore_Free+Head/OBJ/Realtime Eyeball Right.obj": {
+    "v": 1666,
+    "vt": 1730,
+    "f": 1664
+  },
+  "Full-Body-A-Pose-Sample-02/DRLIP-8513-subdiv1.obj": {
+    "v": 23639,
+    "vt": 24512,
+    "f": 23640
+  },
+  "Full-Body-A-Pose-Sample-02/DRLIP-8513-subdiv5.obj": {
+    "v": 6051458,
+    "vt": 6065366,
+    "f": 6051456
+  }
+}

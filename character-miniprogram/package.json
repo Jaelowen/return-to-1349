@@ -20,7 +20,9 @@
     "lights:build": "node scripts/build-residential-lights.mjs",
     "test:lighting": "node scripts/test-lighting.mjs",
     "test:rain-audio": "node scripts/test-rain-audio.mjs",
-    "test:scene-audio": "node scripts/test-scene-audio.mjs"
+    "test:scene-audio": "node scripts/test-scene-audio.mjs",
+    "test:storm": "node scripts/test-storm-cutscene.mjs",
+    "test:cathedral": "node scripts/test-cathedral-cutscene.mjs"
   },
   "devDependencies": {
     "@minisheep/mini-program-polyfill-core": "1.1.4",

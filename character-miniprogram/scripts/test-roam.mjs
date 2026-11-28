@@ -121,6 +121,97 @@ test('Saint Samuel Cathedral steps, portico flanks, toggleable doors, aisles & s
  assert.ok(vis.size>4000,`Unexpectedly small cathedral interior reachable area: ${vis.size}`);
  assert.equal(drops.length,0,`Interior floor drops found: ${JSON.stringify(drops.slice(0,5))}`);
 });
+test('North lane flanking houses, south lane houses/gaps, main south camera & cathedral exterior buttresses',()=>{
+ const c=new RoamController();
+ // 1. North lane houses (C north west lane 27 & C north east lane 27):
+ //    a) Pushing west/east from north lane (z = -22, -27, -32) stops at |x| <= 2.585
+ for (const z of [-22, -27, -32]) {
+  for (const dir of [-1, 1]) {
+   const p = { x: 0, y: 0, z };
+   let hit = false;
+   for (let n = 0; n < 120; n++) hit = c.world.move(p, dir * 0.05, 0) || hit;
+   assert.ok(hit && Math.abs(p.x) <= 2.586 && Math.abs(p.x) >= 2.55, `North lane wall stop wrong at z=${z}, dir=${dir}: x=${p.x}`);
+  }
+  //    b) Pushing inward from exterior west/east sides stops at |x| >= 18.495
+  for (const side of [-1, 1]) {
+   const p = { x: side * 19.5, y: 0.16, z };
+   let hit = false;
+   for (let n = 0; n < 80; n++) hit = c.world.move(p, -side * 0.05, 0) || hit;
+   assert.ok(hit && side * p.x >= 18.494, `North lane exterior wall stop wrong at z=${z}, side=${side}: x=${p.x}`);
+  }
+ }
+ //    c) Plaza side (north face, z = -35.5 pushing south) stops flush at z <= -34.355 and reaches near -34.4 (no 0.60m air wall)
+ for (const x of [-10.5, 10.5]) {
+  const p = { x, y: 0.172, z: -35.5 };
+  let hit = false;
+  for (let n = 0; n < 60; n++) hit = c.world.move(p, 0, 0.05) || hit;
+  assert.ok(hit && p.z <= -34.354 && p.z >= -34.42, `North lane plaza wall stop wrong at x=${x}: z=${p.z}`);
+ }
+ //    d) North lane camera retraction at (0, 1.8, -27) looking west/east: camera stays within |x| <= 2.855
+ for (const dir of [-1, 1]) {
+  const frac = c.world.cameraFraction({ x: 0, y: 1.8, z: -27 }, { x: dir * 4.5, y: 1.8, z: -27 });
+  const endX = dir * 4.5 * frac;
+  assert.ok(frac < 0.7 && Math.abs(endX) <= 2.855, `North lane camera clipped wall dir=${dir}: frac=${frac}, endX=${endX}`);
+ }
+
+ // 2. South lane houses (character & camera) and narrow inter-terrace gaps (z = 34.7, 50.0, 65.7)
+ for (const z of [27, 42, 57]) {
+  for (const dir of [-1, 1]) {
+   const p = { x: 0, y: 0, z };
+   let hit = false;
+   for (let n = 0; n < 120; n++) hit = c.world.move(p, dir * 0.05, 0) || hit;
+   assert.ok(hit && Math.abs(p.x) <= 2.586, `South lane wall stop wrong at z=${z}, dir=${dir}: x=${p.x}`);
+   const frac = c.world.cameraFraction({ x: 0, y: 1.8, z }, { x: dir * 4.5, y: 1.8, z });
+   assert.ok(frac < 0.7 && Math.abs(dir * 4.5 * frac) <= 2.855, `South lane camera clipped at z=${z}, dir=${dir}: frac=${frac}`);
+  }
+ }
+ for (const zGap of [34.7, 50.0, 65.7]) {
+  for (const dir of [-1, 1]) {
+   const p = { x: 0, y: 0, z: zGap };
+   let hit = false;
+   for (let n = 0; n < 120; n++) hit = c.world.move(p, dir * 0.05, 0) || hit;
+   assert.ok(hit && Math.abs(p.x) <= 2.84, `Escaped south lane gap at z=${zGap}, dir=${dir}: x=${p.x}`);
+  }
+ }
+
+ // 3. Main street south-side terraces: street-facing high wall retracts camera at y = 2.2
+ for (const x of [-51.0, -35.65, -20.3, 12.0, 27.35, 42.7, 58.05]) {
+  const frac = c.world.cameraFraction({ x, y: 2.2, z: 2.0 }, { x, y: 2.2, z: 7.0 });
+  const endZ = 2.0 + 5.0 * frac;
+  assert.ok(frac < 0.7 && endZ <= 4.865, `Main street south camera clipped wall at x=${x}: frac=${frac}, endZ=${endZ}`);
+ }
+
+ // 4. Cathedral exterior buttresses (|x| = 11.78, north z = -79.10) block character & exterior walkaround remains open
+ for (const side of [-1, 1]) {
+  for (const z of [-55, -65, -75]) {
+   const p = { x: side * 13.0, y: 0.16, z };
+   let hit = false;
+   for (let n = 0; n < 60; n++) hit = c.world.move(p, -side * 0.05, 0) || hit;
+   assert.ok(hit && side * p.x >= 12.049, `Cathedral exterior aisle buttress penetrated at side=${side}, z=${z}: x=${p.x}`);
+  }
+ }
+ for (const x of [-5.3, 5.3]) {
+  const p = { x, y: 0.16, z: -80.5 };
+  let hit = false;
+  for (let n = 0; n < 60; n++) hit = c.world.move(p, 0, 0.05) || hit;
+  assert.ok(hit && p.z <= -79.369, `Cathedral north exterior buttress penetrated at x=${x}: z=${p.z}`);
+ }
+
+ // 5. Key narrative routes (spawn -> C01, spawn -> C10) remain 100% passable
+ const walkTo = (start, waypoints) => {
+  const p = { x: start[0], y: start[1], z: start[2] };
+  for (const [tx, tz] of waypoints) {
+   for (let n = 0; n < 2500; n++) {
+    const dx = tx - p.x, dz = tz - p.z, len = Math.hypot(dx, dz);
+    if (len < 0.04) break;
+    c.world.move(p, dx / len * 0.05, dz / len * 0.05);
+   }
+   near(p.x, tx, 0.06); near(p.z, tz, 0.06);
+  }
+ };
+ walkTo([-2.9, 0.16, 14.0], [[0, 14.0], [0, -22.5], [-1.8, -22.5]]); // spawn -> C01
+ walkTo([-2.9, 0.16, 14.0], [[0, 14.0], [0, 53.0]]);                // spawn -> C10
+});
 // Headless real saint-samuel-cathedral.glb checks (strip binary textures for Node GLTFLoader)
 const cathRaw=readFileSync(new URL('../../art-source/Backlund/saint-samuel-cathedral.glb',import.meta.url));
 const cathJlen=cathRaw.readUInt32LE(12),cathJson=JSON.parse(cathRaw.subarray(20,20+cathJlen));
@@ -138,9 +229,9 @@ const initC=scene.report().cathedral;
 assert.equal(initC.doorState,'closed');
 assert.equal(initC.doorOpen,false);
 assert.equal(initC.openProgress,0);
-assert.equal(initC.doorMode,'auto-open');
+assert.equal(initC.doorMode,'locked');
+assert.ok(initC.starLights.length===7&&initC.starLights.every(s=>s.normalized===0&&s.emissive===0&&s.shaftOpacity===0),'StarLights should start dark before clue 7');
 assert.ok(dl&&dr&&Math.abs(dl.quaternion.y)<0.01&&Math.abs(dr.quaternion.y)<0.01&&Math.abs(dl.rotation.y)<0.01&&Math.abs(dr.rotation.y)<0.01,'Doors did not rest closed');
-scene.cathedral.setDoorMode('locked');
 sc.position.set(0,.80,-46.1);
 for(let n=0;n<20;n++)scene.tick(1/60);
 assert.equal(scene.report().cathedral.doorState,'closed');

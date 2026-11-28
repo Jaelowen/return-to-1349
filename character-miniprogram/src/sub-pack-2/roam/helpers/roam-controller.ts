@@ -50,5 +50,15 @@ export class RoamController {
     const floor=this.world.ground(this.cameraPosition.x,this.cameraPosition.z,this.target.y);
     if(floor!==undefined)this.cameraPosition.y=Math.max(this.cameraPosition.y,floor+.2);
   }
+  restorePose(pose: { position: [number, number, number]; heading: number; yaw: number; pitch: number }) {
+    this.position.set(pose.position[0], pose.position[1], pose.position[2]);
+    this.heading = pose.heading;
+    this.yaw = pose.yaw;
+    this.pitch = pose.pitch;
+    this.input.clear();
+    this.moving = false;
+    this.actualSpeed = 0;
+    this.updateCamera(0, true);
+  }
   report() { return {position:this.position.toArray(),heading:this.heading,yaw:this.yaw,pitch:this.pitch,moving:this.moving,blocked:this.blocked,actualSpeed:this.actualSpeed,camera:this.cameraPosition.toArray(),cameraDistance:this.cameraDistance,input:this.input.report()}; }
 }

@@ -1,8 +1,10 @@
 {
-  "testedAt": "2026-11-23T14:13:53.005Z",
+  "testedAt": "2026-11-28T09:48:20.860Z",
   "kind": "Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator",
   "checks": [
     "All three real Walk clips share shoe contact frames 20/44 followed by a planted sole",
+    "Remake character loads all 33 primitive meshes (29 SkinnedMeshes, 26 materials, 200 bones), UmbrellaSocket_R, frustumCulled=false & grounded soles",
+    "Remake hair cards use MASK (alphaTest=0.25, opaque depthWrite) and brows/lashes/eye-wet keep single-pass BLEND renderOrder>=1",
     "Actual displacement and 2.4x mixer gait generate alternating contacts at landing phases",
     "Release stops both animation contacts and movement",
     "Fully blocked wall produces no in-place footstep",
@@ -13,7 +15,9 @@
     "Background pauses rain and all footsteps",
     "Foreground reuses original contexts",
     "Unload destroys all contexts and cannot restart them",
-    "Volume pass does not add global distance fog or planar fog geometry"
+    "Volume pass does not add global distance fog or planar fog geometry",
+    "Near-camera fade preserves close face inspection, fades smoothly inside 0.72m, and restores all material flags cleanly",
+    "Dispose clears character stats and releases scene cleanly"
   ],
   "soles": {
     "Walk_Lift": [

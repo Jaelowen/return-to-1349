@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Build all 24 master WAVs (24 kHz mono PCM16), stems, previews, runtime assets, and manifest.json.
+"""Build all 25 master WAVs (24 kHz mono PCM16), stems, previews, runtime assets, and manifest.json.
 
 Uses local ffmpeg/ffprobe + Python stdlib only. Preserves all pre-existing files in art-source/audio/.
 """
 from __future__ import annotations
 
+import argparse
 import array
 import hashlib
 import json
@@ -103,6 +104,71 @@ def trim_lead(buf: list[float], thresh_db: float = -36.0, pad_sec: float = 0.06,
             onset = max(0, i - round(pad_sec * rate))
             break
     return buf[onset:]
+
+
+def trim_silence(
+    buf: list[float],
+    thresh_db: float = -38.0,
+    lead_pad_sec: float = 0.04,
+    tail_pad_sec: float = 0.08,
+    rate: int = RATE,
+) -> list[float]:
+    step = max(1, round(0.02 * rate))
+    n = len(buf)
+    onset = 0
+    for i in range(0, n, step):
+        seg = buf[i:i + step]
+        if 20.0 * math.log10(max(rms_val(seg), 1e-9)) > thresh_db:
+            onset = max(0, i - round(lead_pad_sec * rate))
+            break
+    offset = n
+    for i in range(n - step, -1, -step):
+        seg = buf[i:i + step]
+        if 20.0 * math.log10(max(rms_val(seg), 1e-9)) > thresh_db:
+            offset = min(n, i + step + round(tail_pad_sec * rate))
+            break
+    if offset <= onset:
+        return list(buf)
+    return buf[onset:offset]
+
+
+def active_rms_db(buf: list[float], thresh_db: float = -35.0, win_sec: float = 0.05, rate: int = RATE) -> float:
+    step = max(1, round(win_sec * rate))
+    active_sq: list[float] = []
+    for i in range(0, len(buf), step):
+        seg = buf[i:i + step]
+        if not seg:
+            continue
+        r = rms_val(seg)
+        if 20.0 * math.log10(max(r, 1e-9)) > thresh_db:
+            active_sq.extend(x * x for x in seg)
+    if not active_sq:
+        return 20.0 * math.log10(max(rms_val(buf), 1e-9))
+    return 20.0 * math.log10(max(math.sqrt(sum(active_sq) / len(active_sq)), 1e-9))
+
+
+def normalize_active(
+    buf: list[float],
+    target_active_rms_db: float = -16.5,
+    peak_limit: float = 0.85,
+) -> list[float]:
+    cur_db = active_rms_db(buf)
+    gain = 10.0 ** ((target_active_rms_db - cur_db) / 20.0)
+    out = []
+    knee = 0.72
+    for x in buf:
+        v = x * gain
+        av = abs(v)
+        if av > knee:
+            av = knee + (peak_limit - knee) * math.tanh((av - knee) / 0.30)
+            out.append(math.copysign(av, v))
+        else:
+            out.append(v)
+    pk = max((abs(x) for x in out), default=0.0)
+    if pk > peak_limit:
+        scale = peak_limit / pk
+        out = [x * scale for x in out]
+    return out
 
 
 def mix_layers(total_sec: float, layers: list[tuple[float, list[float], float]], rate: int = RATE) -> list[float]:
@@ -258,12 +324,253 @@ def encode_runtime(master_wav: Path, asset_id: str, is_loop: bool) -> dict:
     return meta
 
 
+def build_d02_samples(doors: Path) -> list[float]:
+    d02_low = fade(
+        normalize(
+            decode_f32(
+                doors / "qubodup-DoorClose06.flac",
+                start=0.0,
+                duration=0.42,
+                af="asetrate=44100*0.62,aresample=24000,highpass=f=40,lowpass=f=680,equalizer=f=125:width_type=o:width=1.4:g=3.5",
+            ),
+            -18.0,
+            0.85,
+        ),
+        0.005,
+        0.12,
+    )
+    d02_wood = fade(
+        normalize(
+            decode_f32(
+                doors / "qubodup-DoorClose01.flac",
+                start=0.0,
+                duration=0.28,
+                af="asetrate=96000*0.68,aresample=24000,highpass=f=140,lowpass=f=1600",
+            ),
+            -21.0,
+            0.80,
+        ),
+        0.004,
+        0.08,
+    )
+    d02_dry = mix_layers(0.45, [
+        (0.00, d02_low, 0.95),
+        (0.005, d02_wood, 0.62),
+    ])
+    d02_wet = stone_reverb(d02_dry, tail_sec=0.25, wet=0.16, decay=0.8)[:round(0.55 * RATE)]
+    thud = normalize(fade(d02_wet, 0.004, 0.08), -18.5, 0.78)
+
+    voice_raw = decode_f32(TTS / "D02_cathedral_guide.wav", af="highpass=f=90,lowpass=f=7200")
+    voice_trimmed = trim_silence(voice_raw, thresh_db=-38.0, lead_pad_sec=0.04, tail_pad_sec=0.08)
+    voice_leveled = fade(normalize_active(voice_trimmed, target_active_rms_db=-16.5, peak_limit=0.84), 0.012, 0.04)
+    voice_wet = fade(stone_reverb(voice_leveled, tail_sec=1.35, wet=0.34, decay=1.85), 0.008, 0.45)
+
+    total_sec = max(0.55, 0.32 + len(voice_wet) / RATE)
+    mixed = mix_layers(total_sec, [
+        (0.00, thud, 0.92),
+        (0.32, voice_wet, 1.00),
+    ])
+    return normalize_active(fade(mixed, 0.004, 0.35), target_active_rms_db=-16.5, peak_limit=0.85)
+
+
+def build_h02_samples(sn: Path) -> list[float]:
+    h02_base = decode_f32(
+        sn / "crystal_wine_glass_07.wav",
+        start=0.80,
+        duration=0.75,
+        af="highpass=f=280,lowpass=f=6500",
+    )
+    h02_oct = decode_f32(
+        sn / "crystal_wine_glass_07.wav",
+        start=0.80,
+        duration=0.75,
+        af="asetrate=384000,aresample=24000,highpass=f=900,lowpass=f=4800",
+    )
+    n_h2 = min(len(h02_base), len(h02_oct))
+    h02_raw = [h02_base[i] + 0.265 * h02_oct[i] for i in range(n_h2)]
+    h02_shaped = []
+    att = round(0.095 * RATE)
+    for i, x in enumerate(h02_raw):
+        if i < att:
+            e = 0.5 * (1.0 - math.cos(math.pi * i / att))
+        else:
+            e = math.exp(-3.4 * (i - att) / max(1, n_h2 - att))
+        h02_shaped.append(x * e)
+    return normalize(fade(h02_shaped, 0.01, 0.06), -18.2, 0.46)
+
+
+def build_h03_samples(h02: list[float], h01: list[float]) -> list[float]:
+    h02_tail_seed = fade(h02[round(0.18 * RATE):], 0.08, 0.12)
+    h03_rev = stone_reverb(h02_tail_seed, tail_sec=2.35, wet=0.88, decay=2.4)
+    h03_len = round(2.80 * RATE)
+    h03_rev = h03_rev[:h03_len]
+    h03_mix = mix_layers(2.80, [
+        (0.0, fade(normalize(h03_rev, -20.0, 0.65), 0.06, 0.65), 0.90),
+        (0.0, fade(h01[:h03_len], 0.85, 0.25), 0.65),
+    ])
+    return normalize(fade(h03_mix, 0.03, 0.18), -19.8, 0.60)
+
+
+def build_starlight_preview(h01: list[float], h02: list[float], h03: list[float]) -> dict:
+    seq_layers: list[tuple[float, list[float], float]] = [
+        (0.0, fade(h01[:round(7.8 * RATE)], 0.2, 0.4), 0.58),
+    ]
+    for k in range(7):
+        seq_layers.append((0.35 + k * 0.62, h02, 0.90))
+    seq_layers.append((0.35 + 3.90, h03, 0.92))
+    prev_stars = normalize(fade(mix_layers(7.6, seq_layers), 0.04, 0.35), -19.0, 0.80)
+    return save_wav(PREVIEWS / "H02x7_H03_starlight_sequence.wav", prev_stars)
+
+
+def build_cathedral_cutscene_preview(h01: list[float], h02: list[float], h03: list[float]) -> dict:
+    """Full 12.65s+ confirmation mix matching the 5-beat 7th-clue cathedral cutscene timeline."""
+    total_sec = 14.0
+    rain_s_unit = decode_f32(REPO / "character-miniprogram/src/sub-pack-2/roam/static/audio/sfx-rain-light-ambience-loop.wav")
+    rain_u_unit = decode_f32(REPO / "character-miniprogram/src/sub-pack-2/roam/static/audio/sfx-rain-on-umbrella-loop.wav")
+    d01_seg = decode_f32(ROOT / "D01_cathedral_door_open.wav")
+
+    n_total = round(total_sec * RATE)
+    reps_s = math.ceil(n_total / max(1, len(rain_s_unit))) + 1
+    reps_u = math.ceil(n_total / max(1, len(rain_u_unit))) + 1
+    reps_h = math.ceil(n_total / max(1, len(h01))) + 1
+    rain_s_raw = (rain_s_unit * reps_s)[:n_total]
+    rain_u_raw = (rain_u_unit * reps_u)[:n_total]
+    h01_raw = (h01 * reps_h)[:n_total]
+
+    rain_s_env = [0.0] * n_total
+    rain_u_env = [0.0] * n_total
+    h01_env = [0.0] * n_total
+    for i in range(n_total):
+        t = i / RATE
+        # Street rain: 0.55 exterior, 4.85->5.70s fades to 0.154 interior, 12.65s restores 0.55
+        if t < 4.85:
+            sg = 0.55
+        elif t < 5.70:
+            u = (t - 4.85) / 0.85
+            sg = 0.55 + (0.154 - 0.55) * u
+        elif t < 12.65:
+            sg = 0.154
+        else:
+            sg = 0.55
+        # Umbrella rain: 0.23 in beat 0, 0.65->1.00s fades to 0, 12.65->13.30s fades back to 0.23
+        if t < 0.65:
+            ug = 0.23
+        elif t < 1.00:
+            ug = 0.23 * (1.0 - (t - 0.65) / 0.35)
+        elif t < 12.65:
+            ug = 0.0
+        else:
+            ug = 0.23 * min(1.0, (t - 12.65) / 0.65)
+        # H01 stone hall loop: fades in 4.85->5.70s (0->0.58), fades out after 12.65s
+        if t < 4.85:
+            hg = 0.0
+        elif t < 5.70:
+            hg = 0.58 * ((t - 4.85) / 0.85)
+        elif t < 12.65:
+            hg = 0.58
+        else:
+            hg = 0.58 * max(0.0, 1.0 - (t - 12.65) / 0.45)
+        rain_s_env[i] = rain_s_raw[i] * sg
+        rain_u_env[i] = rain_u_raw[i] * ug
+        h01_env[i] = h01_raw[i] * hg
+
+    layers: list[tuple[float, list[float], float]] = [
+        (0.0, rain_s_env, 1.0),
+        (0.0, rain_u_env, 1.0),
+        (0.0, h01_env, 1.0),
+        (2.35, d01_seg, 0.88),
+    ]
+    for k in range(7):
+        layers.append((5.45 + k * 0.62, h02, 0.90))
+    layers.append((9.35, h03, 0.92))
+    combo = fade(mix_layers(total_sec, layers), 0.02, 0.45)
+    return save_wav(PREVIEWS / "cathedral_cutscene_confirm.wav", combo)
+
+
 def main() -> None:
+    parser = argparse.ArgumentParser(description="Build audio master/runtime assets.")
+    parser.add_argument(
+        "--only",
+        type=str,
+        default="",
+        help="Comma-separated asset IDs to rebuild (e.g. H02,H03,D02) while preserving all other assets byte-for-byte.",
+    )
+    args = parser.parse_args()
+    only_ids = {x.strip().upper() for x in args.only.split(",") if x.strip()}
+
     wm = RAW / "wikimedia"
     sn = RAW / "sonniss"
     oga = RAW / "opengameart"
     ken = RAW / "kenney_rpg"
     doors = RAW / "qubodup-DoorSet/qubodup-DoorSet/flac"
+
+    if only_ids:
+        summary_path = ROOT / "build-summary.json"
+        if not summary_path.is_file():
+            raise FileNotFoundError("--only requires existing art-source/audio/build-summary.json")
+        summary = json.loads(summary_path.read_text(encoding="utf-8"))
+        built = summary["masters"]
+        runtime_summary = summary["runtime"]
+        previews = summary.get("previews", {})
+
+        h01 = decode_f32(ROOT / "H01_prayer_hall_ambience_loop.wav")
+        h02: list[float] | None = None
+        h03: list[float] | None = None
+
+        if "D02" in only_ids:
+            d02 = build_d02_samples(doors)
+            built["D02"] = {
+                "file": "D02_cathedral_door_locked.wav",
+                "metrics": save_wav(ROOT / "D02_cathedral_door_locked.wav", d02),
+                "edit_range": "0.00s dark wood thud (qubodup-DoorClose06/01 + light reverb) + 0.32s tts/D02_cathedral_guide.wav (Sulafat, 90-7200Hz, stone_reverb tail=1.35s wet=0.34 decay=1.85, active RMS -16.5 dBFS, peak<=0.85)",
+            }
+            runtime_summary["D02"] = encode_runtime(ROOT / "D02_cathedral_door_locked.wav", "D02", is_loop=False)
+
+        if "H02" in only_ids:
+            h02 = build_h02_samples(sn)
+            built["H02"] = {
+                "file": "H02_starlight_chime.wav",
+                "metrics": save_wav(ROOT / "H02_starlight_chime.wav", h02),
+                "edit_range": "M1: Crystal_wine_glass_07.wav 0.80-1.55s base (280-6500Hz) + 0.80-2.30s 2x octave (asetrate=384000, 900-4800Hz) x0.265, 95ms soft attack, -18.2 dBFS peak<=0.46",
+            }
+            runtime_summary["H02"] = encode_runtime(ROOT / "H02_starlight_chime.wav", "H02", is_loop=False)
+
+        if "H03" in only_ids:
+            if h02 is None:
+                h02 = decode_f32(ROOT / "H02_starlight_chime.wav")
+            h03 = build_h03_samples(h02, h01)
+            built["H03"] = {
+                "file": "H03_altar_resonance.wav",
+                "metrics": save_wav(ROOT / "H03_altar_resonance.wav", h03),
+                "edit_range": "M1: Extended from new H02 tail (@0.18s) via stone_reverb(2.35s, wet=0.88, decay=2.4) into H01 stone floor (2.80s, -19.8 dBFS, peak<=0.60)",
+            }
+            runtime_summary["H03"] = encode_runtime(ROOT / "H03_altar_resonance.wav", "H03", is_loop=False)
+
+        if "H02" in only_ids or "H03" in only_ids:
+            if h02 is None:
+                h02 = decode_f32(ROOT / "H02_starlight_chime.wav")
+            if h03 is None:
+                h03 = decode_f32(ROOT / "H03_altar_resonance.wav")
+            previews["H02x7_H03_starlight_sequence.wav"] = build_starlight_preview(h01, h02, h03)
+            previews["cathedral_cutscene_confirm.wav"] = build_cathedral_cutscene_preview(h01, h02, h03)
+
+        total_active_bytes = sum(rt["size_bytes"] for rt in runtime_summary.values())
+        out_summary = {
+            "master_count": len(built),
+            "masters": {k: built[k] for k in sorted(built)},
+            "runtime_active_25_bytes": total_active_bytes,
+            "runtime": {k: runtime_summary[k] for k in sorted(runtime_summary)},
+            "previews": previews,
+        }
+        summary_path.write_text(json.dumps(out_summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+        print(f"Rebuilt {sorted(only_ids)} while preserving {len(built) - len(only_ids)} existing assets byte-for-byte.")
+        print(f"Total runtime size ({len(runtime_summary)} active assets): {total_active_bytes:,} bytes ({total_active_bytes/1024:.1f} KB)")
+        for aid in sorted(only_ids):
+            if aid in built:
+                m = built[aid]["metrics"]
+                rt = runtime_summary[aid]
+                print(f"  {aid} {built[aid]['file']:34s} master={m['duration_sec']:5.2f}s {m['size_bytes']:7d}B rms={m['rms_db']:6.1f}dB pk={m['peak']:.3f} | rt={rt['file']:8s} {rt['size_bytes']:7d}B md5={rt['md5']} ver={rt['sha256'][:16]}")
+        return
 
     built: dict[str, dict] = {}
 
@@ -695,6 +1002,16 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
+    # D02 - Saint Samuel Cathedral locked door heavy timber bump (Candidate A, pure CC0, no metal latch)
+    # ------------------------------------------------------------------
+    d02 = build_d02_samples(doors)
+    built["D02"] = {
+        "file": "D02_cathedral_door_locked.wav",
+        "metrics": save_wav(ROOT / "D02_cathedral_door_locked.wav", d02),
+        "edit_range": "0.00s dark wood thud (qubodup-DoorClose06/01 + light reverb) + 0.32s tts/D02_cathedral_guide.wav (Sulafat, 90-7200Hz, stone_reverb tail=1.35s wet=0.34 decay=1.85, active RMS -16.5 dBFS, peak<=0.85)",
+    }
+
+    # ------------------------------------------------------------------
     # H01 - Prayer hall interior room tone (10.0s SEAMLESS LOOP)
     # ------------------------------------------------------------------
     h01_src = decode_f32(sn / "room_tone_light_2.wav", start=12.0, duration=11.0, af="highpass=f=38,lowpass=f=1800,equalizer=f=110:width_type=o:width=1.6:g=4.0,equalizer=f=320:width_type=o:width=1.5:g=1.5")
@@ -709,56 +1026,30 @@ def main() -> None:
     }
 
     # ------------------------------------------------------------------
-    # H02 - One starlight aperture lighting up (~0.75s soft-attack glass harmonic)
+    # H02 - One starlight aperture lighting up (M1: ~0.75s base + 2x octave shimmer, -18.2 dBFS)
     # ------------------------------------------------------------------
-    h02_raw = decode_f32(sn / "crystal_wine_glass_07.wav", start=0.80, duration=0.75, af="highpass=f=280,lowpass=f=4800,equalizer=f=3600:width_type=o:width=1.2:g=-4.5")
-    # Soft attack (95 ms swell) + luminous smooth decay so 7 consecutive hits never sound piercing
-    n_h2 = len(h02_raw)
-    h02_shaped = []
-    att = round(0.095 * RATE)
-    for i, x in enumerate(h02_raw):
-        if i < att:
-            e = 0.5 * (1.0 - math.cos(math.pi * i / att))
-        else:
-            e = math.exp(-3.4 * (i - att) / max(1, n_h2 - att))
-        h02_shaped.append(x * e)
-    h02 = normalize(fade(h02_shaped, 0.01, 0.06), -23.0, 0.68)
+    h02 = build_h02_samples(sn)
     built["H02"] = {
         "file": "H02_starlight_chime.wav",
         "metrics": save_wav(ROOT / "H02_starlight_chime.wav", h02),
-        "edit_range": "Crystal, Glass, Red Wine, Tone, Rubbing, Musical_07.wav 0.80-1.55s, 95ms soft attack, damped highs",
+        "edit_range": "M1: Crystal_wine_glass_07.wav 0.80-1.55s base (280-6500Hz) + 0.80-2.30s 2x octave (asetrate=384000, 900-4800Hz) x0.265, 95ms soft attack, -18.2 dBFS peak<=0.46",
     }
 
     # ------------------------------------------------------------------
-    # H03 - Altar stone hall resonance (~2.8s extended from H02 tail returning to H01)
+    # H03 - Altar stone hall resonance (M1: ~2.8s extended from new H02 tail returning to H01, -19.8 dBFS)
     # ------------------------------------------------------------------
-    h02_tail_seed = fade(h02[round(0.18 * RATE):], 0.08, 0.12)
-    h03_rev = stone_reverb(h02_tail_seed, tail_sec=2.35, wet=0.88, decay=2.4)
-    # Gentle low-pass warm stone decay + blend softly into H01 stone floor at end
-    h03_len = round(2.80 * RATE)
-    h03_rev = h03_rev[:h03_len]
-    h03_mix = mix_layers(2.80, [
-        (0.0, fade(normalize(h03_rev, -25.0, 0.65), 0.06, 0.65), 0.90),
-        (0.0, fade(h01[:h03_len], 0.85, 0.25), 0.65),
-    ])
-    h03 = normalize(fade(h03_mix, 0.03, 0.18), -25.5, 0.68)
+    h03 = build_h03_samples(h02, h01)
     built["H03"] = {
         "file": "H03_altar_resonance.wav",
         "metrics": save_wav(ROOT / "H03_altar_resonance.wav", h03),
-        "edit_range": "Extended from H02_starlight_chime.wav tail through vaulted stone reverb returning to H01",
+        "edit_range": "M1: Extended from new H02 tail (@0.18s) via stone_reverb(2.35s, wet=0.88, decay=2.4) into H01 stone floor (2.80s, -19.8 dBFS, peak<=0.60)",
     }
 
     # ------------------------------------------------------------------
-    # Preview 1: 7x H02 followed by H03 (independent preview in previews/)
+    # Preview 1: 7x H02 (0.62s cadence) followed by H03 (+3.90s from star 1) over H01
     # ------------------------------------------------------------------
-    seq_layers: list[tuple[float, list[float], float]] = [
-        (0.0, fade(h01[:round(7.8 * RATE)], 0.2, 0.4), 0.65),
-    ]
-    for k in range(7):
-        seq_layers.append((0.35 + k * 0.58, h02, 0.82))
-    seq_layers.append((0.35 + 7 * 0.58 - 0.15, h03, 0.95))
-    prev_stars = normalize(fade(mix_layers(7.4, seq_layers), 0.04, 0.35), -22.5, 0.78)
-    prev_stars_meta = save_wav(PREVIEWS / "H02x7_H03_starlight_sequence.wav", prev_stars)
+    prev_stars_meta = build_starlight_preview(h01, h02, h03)
+    prev_cathedral_meta = build_cathedral_cutscene_preview(h01, h02, h03)
 
     # ------------------------------------------------------------------
     # Preview 2: Representative dialogue clues + C10 + D01 mixed over project street rain (0.55 runtime gain)
@@ -779,7 +1070,7 @@ def main() -> None:
     prev_rain_meta = save_wav(PREVIEWS / "dialogue_in_rain_check.wav", prev_rain)
 
     # ------------------------------------------------------------------
-    # Runtime encoded versions for all 24 items (22 active + H02/H03 ready)
+    # Runtime encoded versions for all 25 items (all active)
     # ------------------------------------------------------------------
     runtime_summary = {}
     total_active_bytes = 0
@@ -787,22 +1078,22 @@ def main() -> None:
         is_loop = aid in ("A09", "H01")
         rt = encode_runtime(ROOT / info["file"], aid, is_loop=is_loop)
         runtime_summary[aid] = rt
-        if aid not in ("H02", "H03"):
-            total_active_bytes += rt["size_bytes"]
+        total_active_bytes += rt["size_bytes"]
 
     summary = {
         "master_count": len(built),
         "masters": built,
-        "runtime_active_22_bytes": total_active_bytes,
+        "runtime_active_25_bytes": total_active_bytes,
         "runtime": runtime_summary,
         "previews": {
             "H02x7_H03_starlight_sequence.wav": prev_stars_meta,
+            "cathedral_cutscene_confirm.wav": prev_cathedral_meta,
             "dialogue_in_rain_check.wav": prev_rain_meta,
         },
     }
     (ROOT / "build-summary.json").write_text(json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"Built {len(built)} masters + 2 previews + {len(runtime_summary)} runtime assets.")
-    print(f"Total runtime size (22 active assets): {total_active_bytes:,} bytes ({total_active_bytes/1024:.1f} KB)")
+    print(f"Total runtime size (25 active assets): {total_active_bytes:,} bytes ({total_active_bytes/1024:.1f} KB)")
     for aid in sorted(built):
         m = built[aid]["metrics"]
         rt = runtime_summary[aid]

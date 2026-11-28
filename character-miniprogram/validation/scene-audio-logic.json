@@ -1,9 +1,9 @@
 {
-  "testedAt": "2026-11-23T14:17:17.290Z",
+  "testedAt": "2026-11-28T09:48:18.576Z",
   "checks": [
-    "All 22 active runtime audio files match catalog byteLength & MD5",
+    "All 28 active runtime audio files match catalog byteLength & MD5",
     "All 10 clues spaced >= 15m apart, C01/C09 >= 20m, and zero C-clues near Cathedral/Plaza",
-    "All 22 runtime audio assets download, verify MD5, and cache cleanly",
+    "All 28 runtime audio assets download, verify MD5, and cache cleanly",
     "C01 is a normal clue and stays silent at spawn (36.5m away)",
     "Walking spawn -> cathedral triggers C01 exactly once at loud clear volume",
     "Normal clue C05 triggers loudly (>= 0.84) right at 6.5m edge",
@@ -21,7 +21,7 @@
     "active": false,
     "disposed": true,
     "insideCathedral": false,
-    "assetCount": 22,
+    "assetCount": 28,
     "loopBackend": "closed",
     "loops": {
       "A09": {
@@ -39,9 +39,35 @@
     },
     "activeClue": null,
     "activeClueVolume": 0,
+    "activeClueValidListenSec": 0,
+    "activeClueConfirmed": false,
+    "heardClues": [
+      "C01"
+    ],
+    "heardClueCount": 1,
+    "stormTriggerThreshold": 5,
+    "stormTriggerState": "idle",
+    "armedClueId": null,
+    "cathedralTriggerThreshold": 7,
+    "cathedralTriggerState": "idle",
+    "armedCathedralClueId": null,
+    "cluesSuspended": false,
+    "stormPlays": {
+      "S01": 0,
+      "S02": 0,
+      "S03": 0
+    },
+    "activeStormTracks": [],
     "doorPlaying": false,
     "doorVolume": 0,
     "doorOpenPlays": 1,
+    "doorLockedPlays": 0,
+    "doorLockedCooldown": 0,
+    "starChimePlays": 0,
+    "starActiveSlots": 0,
+    "altarResonancePlays": 0,
+    "altarResonancePlaying": false,
+    "hallLoopOverride": null,
     "cluePlays": 7,
     "ambientPlays": 10,
     "activeAmbients": [],
@@ -130,11 +156,11 @@
       }
     ],
     "cache": {
-      "totalTracked": 22,
-      "ready": 22,
+      "totalTracked": 28,
+      "ready": 28,
       "failed": 0,
-      "downloads": 22,
-      "saved": 22,
+      "downloads": 28,
+      "saved": 28,
       "cacheHits": 0,
       "failedItems": []
     },

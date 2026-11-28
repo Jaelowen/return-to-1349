@@ -1,0 +1,63 @@
+{
+  "version": "2.0",
+  "meshes": [
+    "Umbrella_Open_9608tris",
+    "base.003"
+  ],
+  "actions": [
+    "Idle",
+    "Walk_Lift",
+    "Walk_Outward",
+    "Walk_Swing"
+  ],
+  "skins": [
+    200
+  ],
+  "images": [
+    [
+      "ivory-silk",
+      "image/png",
+      34
+    ],
+    [
+      "emerald-brocade",
+      "image/png",
+      49
+    ],
+    [
+      "golden-hair",
+      "image/png",
+      85
+    ],
+    [
+      "floral_jacquard_nor_gl_1k",
+      "image/jpeg",
+      93
+    ],
+    [
+      "V2-emerald-floral-jacquard",
+      "image/png",
+      94
+    ],
+    [
+      "V2-ivory-floral-embroidery",
+      "image/png",
+      102
+    ],
+    [
+      "Fabric_Lace_040_normal",
+      "image/png",
+      110
+    ],
+    [
+      "V2-ivory-openwork-lace",
+      "image/png",
+      111
+    ],
+    [
+      "V2-ivory-lace-on-silk",
+      "image/png",
+      119
+    ]
+  ]
+}

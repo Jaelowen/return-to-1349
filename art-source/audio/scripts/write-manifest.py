@@ -385,13 +385,13 @@ ITEMS = [
             {"url": "art-source/audio/stems/C01_distant_cry_stem.wav", "author": "Project C01 filtered distant cry stem", "license": "Generated project dialogue stem"},
         ],
     },
-    # --- D01, H01 - H03 ---
+    # --- D01, D02, H01 - H03 ---
     {
         "id": "D01",
         "category": "cathedral",
         "title": "圣赛缪尔双扇大门开启",
-        "purpose": "绑定 CathedralController 门扇开始打开的状态变化，贴合 Door_Open 1.875s 动画（厚重木料起动、金属铰链摩擦、1.875s 门扇落位+石厅尾响），提升有效响度与门前衰减下限，确保雨声背景中清晰可闻，每次实际打开只播一次。",
-        "playback": {"mode": "event", "event": "cathedral:door_open_start", "animationClip": "Door_Open", "animationDurationSec": 1.875, "refDistance": 8.5, "maxDistance": 28.0, "minAttenuation": 0.65, "volume": 1.0},
+        "purpose": "绑定 CathedralController 门扇开始打开的状态变化（第 7 条线索过场 t=2.35s 固定增益 0.88，自由漫游门前满音量），贴合 Door_Open 1.875s 动画（厚重木料起动、金属铰链摩擦、1.875s 门扇落位+石厅尾响），每次实际打开只播一次。",
+        "playback": {"mode": "event", "event": "cathedral:door_open_start", "animationClip": "Door_Open", "animationDurationSec": 1.875, "refDistance": 8.5, "maxDistance": 28.0, "minAttenuation": 0.65, "volume": 1.0, "cutsceneVolume": 0.88},
         "position": [0.0, 1.8, -46.1],
         "nearest_walkable": [0.0, 0.8, -46.1],
         "landmark": "Saint Samuel Cathedral double doors (Door_Left / Door_Right)",
@@ -403,10 +403,26 @@ ITEMS = [
         ],
     },
     {
+        "id": "D02",
+        "category": "cathedral",
+        "title": "圣赛缪尔锁门撞击与神殿引导语音",
+        "purpose": "收集满 7 条线索前教堂门处于 locked 状态时，玩家走到教堂大门前推门受阻触发一次黑木闷响（t=0.00s），并于 t=0.32s 接续门后圣赛缪尔石厅传出的低语引导「谛听七次呓语，神会指引迷途的羔羊」（11.0s 冷却防刷屏，零文字/零弹窗）。",
+        "playback": {"mode": "event", "event": "cathedral:door_locked_bump", "cooldownSec": 11.0, "volume": 0.90},
+        "position": [0.0, 1.6, -46.1],
+        "nearest_walkable": [0.0, 0.8, -45.6],
+        "landmark": "Saint Samuel Cathedral locked double doors (Door_Left / Door_Right)",
+        "lore_basis": "第 7 条线索解锁前圣赛缪尔教堂紧闭黑木大门的物理阻隔触感与门后黑夜圣殿低语引导。",
+        "sources": [
+            {"url": "https://lpc.opengameart.org/sites/default/files/qubodup-DoorSet.7z", "author": "qubodup (OpenGameArt, qubodup-DoorClose06.flac & qubodup-DoorClose01.flac)", "license": CC0_LIC},
+            {"url": "https://generativelanguage.googleapis.com/v1beta/interactions", "author": "Google Gemini TTS (gemini-3.8-flash-tts, Sulafat)", "license": "Generated project dialogue asset"},
+        ],
+        "tts": [load_tts_meta("D02_cathedral_guide.json")],
+    },
+    {
         "id": "H01",
         "category": "cathedral",
         "title": "圣赛缪尔祈祷厅室内底声（无缝循环）",
-        "purpose": "10 秒无缝循环石厅空气底声；跨过门槛入厅时配合街雨降至 0.28×、伞雨静音，突出高而空的昏暗石厅宁静感。",
+        "purpose": "10 秒无缝循环石厅空气底声；跨过门槛入厅（及第 7 过场 t=4.85s 跨门槛入殿）时配合街雨降至 0.28×、伞雨静音，突出高而空的昏暗石厅宁静感。",
         "playback": {"mode": "interior_loop", "zone": "insideCathedral", "volume": 0.58},
         "position": [0.0, 4.0, -61.0],
         "nearest_walkable": [0.0, 0.8, -61.0],
@@ -420,9 +436,9 @@ ITEMS = [
     {
         "id": "H02",
         "category": "cathedral",
-        "title": "一颗星辰孔洞点亮（独立素材，暂不绑定剧情）",
-        "purpose": "约 0.75 秒起音柔软的玻璃泛音，七颗星辰孔洞（StarLight_01..07）共用音色，连播不刺耳；本轮交付素材与独立试听，下一阶段绑定七星运镜。",
-        "playback": {"mode": "unassigned_preview", "plannedEvent": "starlight:ignite_single", "volume": 0.75},
+        "title": "单颗星辰孔洞点亮（M1 方案）",
+        "purpose": "约 0.75 秒起音柔软且带 2× 高八度玻璃泛音的星辰点亮声（-18.2 dBFS），第 7 条线索过场中 StarLight_01..07 每 0.62 秒从左到右依次触发，使用 2 个交替槽位防截尾。",
+        "playback": {"mode": "event", "event": "starlight:ignite_single", "slots": 2, "intervalSec": 0.62, "volume": 0.90},
         "position": [0.0, 9.5, -75.0],
         "nearest_walkable": [0.0, 1.12, -73.0],
         "landmark": "Saint Samuel Sanctuary upper wall StarLight_01..07",
@@ -435,9 +451,9 @@ ITEMS = [
     {
         "id": "H03",
         "category": "cathedral",
-        "title": "圣坛石厅余响（独立素材，暂不绑定剧情）",
-        "purpose": "从 H02 尾音延展约 2.8 秒的石厅回响并自然回归 H01 底声；本轮交付素材与 previews/H02x7_H03_starlight_sequence.wav 试听片，暂不绑定剧情。",
-        "playback": {"mode": "unassigned_preview", "plannedEvent": "starlight:sanctuary_settle", "volume": 0.78},
+        "title": "圣坛石厅余响（M1 方案）",
+        "purpose": "从新版 H02 尾音延展约 2.8 秒的石厅回响并自然回归 H01 底声（-19.8 dBFS）；第 7 过场 t=9.35s 紧咬第 7 颗星尾音触发。",
+        "playback": {"mode": "event", "event": "starlight:sanctuary_settle", "triggerAtSec": 9.35, "volume": 0.92},
         "position": [0.0, 4.5, -74.0],
         "nearest_walkable": [0.0, 1.12, -73.0],
         "landmark": "Saint Samuel Cathedral Sanctuary & Dark Sacred Emblem",
@@ -479,6 +495,7 @@ manifest = {
         "弗莱娅 (Freja)": {"voice": "Aoede", "model": "gemini-3.8-flash-tts", "clues": ["C06", "C07"]},
         "黛西 (Daisy)": {"voice": "Leda", "model": "gemini-3.8-flash-tts", "clues": ["C01"]},
         "小学老师 (Schoolteacher)": {"voice": "Orus", "model": "gemini-3.8-flash-tts", "clues": ["C09"]},
+        "黑夜圣殿低语 (Cathedral Guide)": {"voice": "Sulafat", "model": "gemini-3.8-flash-tts", "assets": ["D02"]},
     },
     "freesound_note": (
         "All 15 referenced Freesound /download/ endpoints returned HTTP 302 redirecting to /home/login/ "
@@ -489,15 +506,15 @@ manifest = {
     ),
     "summary": {
         "deliverable_count": len(manifest_items),
-        "runtime_active_count": 22,
-        "runtime_active_total_bytes": SUMMARY["runtime_active_22_bytes"],
+        "runtime_active_count": len(manifest_items),
+        "runtime_active_total_bytes": SUMMARY["runtime_active_25_bytes"],
         "all_masters_full_decode_passed": all(x["master"]["full_decode"] == "passed" for x in manifest_items),
         "all_runtime_full_decode_passed": all(x["runtime"]["full_decode"] == "passed" for x in manifest_items),
         "any_clipped": any(x["master"]["clipped"] or x["runtime"]["clipped"] for x in manifest_items),
     },
     "previews": {
-        "previews/H02x7_H03_starlight_sequence.wav": SUMMARY["previews"]["H02x7_H03_starlight_sequence.wav"],
-        "previews/dialogue_in_rain_check.wav": SUMMARY["previews"]["dialogue_in_rain_check.wav"],
+        f"previews/{name}": meta
+        for name, meta in SUMMARY["previews"].items()
     },
     "items": manifest_items,
 }

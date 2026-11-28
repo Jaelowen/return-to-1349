@@ -1,0 +1,346 @@
+{
+  "glb_bytes": 19308396,
+  "blend_bytes": 41595331,
+  "armature_bones": 200,
+  "mesh_count": 15,
+  "total_verts": 94198,
+  "total_tris": 139350,
+  "meshes": {
+    "Audrey_Acc_back_pearls": {
+      "verts": 854,
+      "tris": 1120,
+      "mats": [
+        "Pearl and white rose"
+      ]
+    },
+    "Audrey_Acc_earrings": {
+      "verts": 746,
+      "tris": 864,
+      "mats": [
+        "Pearl and white rose",
+        "Jade green gemstones"
+      ]
+    },
+    "Audrey_Acc_rose_ribbon": {
+      "verts": 3577,
+      "tris": 2731,
+      "mats": [
+        "Pearl and white rose",
+        "V2 delicate ivory silk and lace",
+        "V2 emerald satin ribbons",
+        "V2 layered ivory rose petals",
+        "V2 satin green rose leaves"
+      ]
+    },
+    "Audrey_Brows": {
+      "verts": 128,
+      "tris": 180,
+      "mats": [
+        "Audrey_Eyebrows"
+      ]
+    },
+    "Audrey_Eye_L": {
+      "verts": 1730,
+      "tris": 3328,
+      "mats": [
+        "Audrey_Eye_Emerald_Iris"
+      ]
+    },
+    "Audrey_Eye_R": {
+      "verts": 1730,
+      "tris": 3328,
+      "mats": [
+        "Audrey_Eye_Emerald_Iris"
+      ]
+    },
+    "Audrey_EyeWet": {
+      "verts": 478,
+      "tris": 788,
+      "mats": [
+        "Audrey_Eye_Wet"
+      ]
+    },
+    "Audrey_Hair_Braids": {
+      "verts": 1932,
+      "tris": 3240,
+      "mats": [
+        "Audrey_Golden_Hair_Braid"
+      ]
+    },
+    "Audrey_Hair_Cards": {
+      "verts": 12292,
+      "tris": 17308,
+      "mats": [
+        "Audrey_Golden_Hair_Cards"
+      ]
+    },
+    "Audrey_Hair_Scalp": {
+      "verts": 2473,
+      "tris": 4720,
+      "mats": [
+        "Audrey_Hair_Scalp_Mat"
+      ]
+    },
+    "Audrey_Head_New": {
+      "verts": 11638,
+      "tris": 22874,
+      "mats": [
+        "Audrey_Face_Skin"
+      ]
+    },
+    "Audrey_Lashes": {
+      "verts": 560,
+      "tris": 792,
+      "mats": [
+        "Audrey_Eyelashes"
+      ]
+    },
+    "Umbrella_Open": {
+      "verts": 6183,
+      "tris": 9608,
+      "mats": [
+        "Umbrella | Bechland forest silk",
+        "Umbrella | Ebony fittings",
+        "Umbrella | Aged brass",
+        "Umbrella | Polished walnut"
+      ]
+    },
+    "AudreyHall_V3_SkinnedMesh": {
+      "verts": 49835,
+      "tris": 68389,
+      "mats": [
+        "Porcelain warm skin",
+        "Ivory woven silk",
+        "Lashes and dark leather",
+        "Emerald floral brocade",
+        "Pearl and white rose",
+        "Antique gold piping",
+        "Jade green gemstones",
+        "V2 dark emerald floral brocade",
+        "V2 ivory embroidered front skirt",
+        "V2 ivory scalloped lace edges",
+        "V2 delicate ivory silk and lace",
+        "V2 emerald satin ribbons"
+      ]
+    },
+    "Icosphere": {
+      "verts": 42,
+      "tris": 80,
+      "mats": []
+    }
+  },
+  "materials_count": 26,
+  "materials": [
+    "Antique gold piping",
+    "Audrey_Eye_Emerald_Iris",
+    "Audrey_Eye_Wet",
+    "Audrey_Eyebrows",
+    "Audrey_Eyelashes",
+    "Audrey_Face_Skin",
+    "Audrey_Golden_Hair_Braid",
+    "Audrey_Golden_Hair_Cards",
+    "Audrey_Hair_Scalp_Mat",
+    "Emerald floral brocade",
+    "Ivory woven silk",
+    "Jade green gemstones",
+    "Lashes and dark leather",
+    "Pearl and white rose",
+    "Porcelain warm skin",
+    "Umbrella | Aged brass",
+    "Umbrella | Bechland forest silk",
+    "Umbrella | Ebony fittings",
+    "Umbrella | Polished walnut",
+    "V2 dark emerald floral brocade",
+    "V2 delicate ivory silk and lace",
+    "V2 emerald satin ribbons",
+    "V2 ivory embroidered front skirt",
+    "V2 ivory scalloped lace edges",
+    "V2 layered ivory rose petals",
+    "V2 satin green rose leaves"
+  ],
+  "embedded_images_count": 18,
+  "embedded_images": [
+    [
+      "audrey_brows",
+      [
+        512,
+        128
+      ]
+    ],
+    [
+      "audrey_eye_emerald",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "audrey_eye_normal",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "audrey_face_albedo",
+      [
+        2048,
+        2048
+      ]
+    ],
+    [
+      "audrey_face_normal",
+      [
+        2048,
+        2048
+      ]
+    ],
+    [
+      "audrey_face_roughness",
+      [
+        2048,
+        2048
+      ]
+    ],
+    [
+      "audrey_hair_cards_diff",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "audrey_hair_cards_norm",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "audrey_hair_scalp_diff",
+      [
+        512,
+        512
+      ]
+    ],
+    [
+      "audrey_lashes",
+      [
+        512,
+        256
+      ]
+    ],
+    [
+      "emerald-brocade",
+      [
+        512,
+        512
+      ]
+    ],
+    [
+      "Fabric_Lace_040_normal",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "floral_jacquard_nor_gl_1k",
+      [
+        1024,
+        1553
+      ]
+    ],
+    [
+      "ivory-silk",
+      [
+        512,
+        512
+      ]
+    ],
+    [
+      "V2-emerald-floral-jacquard",
+      [
+        1024,
+        1553
+      ]
+    ],
+    [
+      "V2-ivory-floral-embroidery",
+      [
+        1024,
+        1553
+      ]
+    ],
+    [
+      "V2-ivory-lace-on-silk",
+      [
+        1024,
+        1024
+      ]
+    ],
+    [
+      "V2-ivory-openwork-lace",
+      [
+        1024,
+        1024
+      ]
+    ]
+  ],
+  "actions": [
+    "Idle",
+    "Walk_Lift",
+    "Walk_Outward",
+    "Walk_Swing"
+  ],
+  "animation_roundtrip": {
+    "Idle": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "all_vertices_finite": true,
+      "head_z_range": [
+        1.4543,
+        1.4543
+      ]
+    },
+    "Walk_Swing": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "all_vertices_finite": true,
+      "head_z_range": [
+        1.4441,
+        1.4599
+      ]
+    },
+    "Walk_Lift": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "all_vertices_finite": true,
+      "head_z_range": [
+        1.4441,
+        1.4599
+      ]
+    },
+    "Walk_Outward": {
+      "present": true,
+      "frame_range": [
+        0.0,
+        48.0
+      ],
+      "all_vertices_finite": true,
+      "head_z_range": [
+        1.4441,
+        1.4599
+      ]
+    }
+  }
+}

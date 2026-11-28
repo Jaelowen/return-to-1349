@@ -1,0 +1,53 @@
+{
+  "asset": "D02 圣赛缪尔锁门撞击与神殿引导语音",
+  "character": "黑夜圣殿低语",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "谛听七次呓语，神会指引迷途的羔羊",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "标准清晰普通话；黑夜女神圣赛缪尔教堂深处传出的沉静、安宁、庄严而克制的神圣女声低语，语速从容舒缓、吐字分明——确保“谛听（dì-tīng）”“七次呓语（qī cì yì-yǔ）”清晰自然，逗号处略微停顿，随后以温和笃定的落调念出“神会指引迷途的羔羊（shén huì zhǐ-yǐn mí-tú de gāo-yáng）”；纯干声、无音乐、无环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Sulafat"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "verification": {
+    "streams": [
+      {
+        "codec_name": "pcm_s16le",
+        "sample_rate": "24000",
+        "channels": 1,
+        "bits_per_sample": 16
+      }
+    ],
+    "format": {
+      "duration": "6.810000",
+      "size": "334588"
+    }
+  },
+  "full_decode": "passed",
+  "sha256": "c4788513ae251367cdbc03e2470baba3502f4a7191a47f0b872bf1d801d18fe3"
+}

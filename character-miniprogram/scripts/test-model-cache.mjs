@@ -82,11 +82,12 @@ async function test(name, fn) {
 }
 
 await test('Configured sizes, MD5 and versions match all three delivered GLBs', async () => {
-  for (const [key, path] of Object.entries({street: '../../art-source/Backlund/backlund-street.glb', cathedral: '../../art-source/Backlund/saint-samuel-cathedral.glb', character: '../../art-source/audrey-walk-variants/audrey-walk-variants.glb'})) {
+  for (const [key, path] of Object.entries({street: '../../art-source/Backlund/backlund-street.glb', cathedral: '../../art-source/Backlund/saint-samuel-cathedral.glb', character: '../../art-source/audery-remake/audrey-remake.glb'})) {
     const bytes = readFileSync(new URL(path, import.meta.url)); const asset = MODEL_ASSETS[key];
     assert.equal(bytes.length, asset.byteLength); assert.equal(md5(bytes), asset.md5);
     assert.equal(createHash('sha256').update(bytes).digest('hex').slice(0, 16), asset.version);
   }
+  assert.notEqual(MODEL_ASSETS.character.version, '6153975afb69f4da');
 });
 await test('First launch saves all three; new loader with retained disk makes zero downloads', async () => {
   reset(); const first = new ModelFileCache();

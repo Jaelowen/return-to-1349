@@ -2,22 +2,35 @@ import * as THREE from '../../three-setup';
 import { NIGHT } from './rainy-night-settings';
 import { ResidentialLighting } from './residential-lighting';
 
+const BASE_MOON_POS = new THREE.Vector3(-10, 25, 10);
+const FLASH_LIGHT_POS = new THREE.Vector3(48, 24, -4);
+const BASE_MOON_COLOR = new THREE.Color(0xafc5e0);
+const FLASH_LIGHT_COLOR = new THREE.Color(0xd8e8ff);
+
 /** Batched rain and window panes; rain buffers are retained throughout the scene. */
 export class RainyNight {
   readonly root = new THREE.Group();
   private drops = new Float32Array(NIGHT.rain.count * 3);
   private dropAttribute = new THREE.InstancedBufferAttribute(this.drops, 3).setUsage(THREE.DynamicDrawUsage);
   private center = new THREE.Vector3(-2.9, .16, 14);
+  private umbrellaCenter = new THREE.Vector3(-2.9, .16, 14);
   private elapsed = 0;
   private recycled = 0;
   private randomState = 1349;
+  private rainIntensity = 0;
+  private lightningIntensity = 0;
   private rainMaterial: THREE.ShaderMaterial;
+  private rainMesh: THREE.Mesh;
+  private hemiLight: THREE.HemisphereLight;
+  private moonLight: THREE.DirectionalLight;
   private residential: ResidentialLighting;
   constructor(scene: THREE.Scene) {
     scene.background = new THREE.Color(NIGHT.sky);
-    scene.add(new THREE.HemisphereLight(NIGHT.ambient.sky, NIGHT.ambient.ground, NIGHT.ambient.intensity));
-    const moon = new THREE.DirectionalLight(0xafc5e0, NIGHT.ambient.moon);
-    moon.position.set(-10, 25, 10); this.root.add(moon);
+    this.hemiLight = new THREE.HemisphereLight(NIGHT.ambient.sky, NIGHT.ambient.ground, NIGHT.ambient.intensity);
+    scene.add(this.hemiLight);
+    this.moonLight = new THREE.DirectionalLight(BASE_MOON_COLOR.getHex(), NIGHT.ambient.moon);
+    this.moonLight.position.copy(BASE_MOON_POS);
+    this.root.add(this.moonLight);
     for (const lamp of NIGHT.lamps) {
       const light = new THREE.PointLight(0xffbb78, lamp.power, lamp.range, 2);
       light.name = lamp.name; light.position.set(lamp.x, lamp.y, lamp.z); this.root.add(light);
@@ -32,10 +45,14 @@ export class RainyNight {
     this.rainMaterial = new THREE.ShaderMaterial({
       transparent: true, depthWrite: false, side: THREE.DoubleSide,
       uniforms: {
-        player: { value: this.center }, direction: { value: new THREE.Vector3(r.slantX, -1, r.slantZ).normalize() },
+        rainCenter: { value: this.center },
+        player: { value: this.umbrellaCenter },
+        umbrellaDryEnabled: { value: 1 },
+        direction: { value: new THREE.Vector3(r.slantX, -1, r.slantZ).normalize() },
         lamps: { value: NIGHT.lamps.map(l => new THREE.Vector3(l.x, l.y, l.z)) },
         radius: { value: r.radius }, edge: { value: r.edgeFade }, nearFade: { value: r.nearFade },
         streakLength: { value: r.length }, streakWidth: { value: r.width }, opacity: { value: r.opacity },
+        opacityScale: { value: 0 },
         lampBrightness: { value: r.lampBrightness },
       },
       vertexShader: `attribute vec3 drop; attribute float seed;
@@ -47,15 +64,16 @@ export class RainyNight {
           vWorld=drop+direction*position.y*streakLength*(.7+seed*.6)+side*position.x*streakWidth;
           vUv=uv;gl_Position=projectionMatrix*viewMatrix*vec4(vWorld,1.);
         }`,
-      fragmentShader: `uniform vec3 player,lamps[${NIGHT.lamps.length}];
-        uniform float radius,edge,nearFade,opacity,lampBrightness;
+      fragmentShader: `uniform vec3 rainCenter,player,lamps[${NIGHT.lamps.length}];
+        uniform float radius,edge,nearFade,opacity,opacityScale,lampBrightness,umbrellaDryEnabled;
         varying vec2 vUv;varying vec3 vWorld;
         void main(){
-          float rim=1.-smoothstep(radius-edge,radius,length(vWorld.xz-player.xz));
+          float rim=1.-smoothstep(radius-edge,radius,length(vWorld.xz-rainCenter.xz));
           float nearMask=smoothstep(nearFade,nearFade+1.2,distance(cameraPosition,vWorld));
-          // A small dry volume under the umbrella also keeps the silhouette readable.
+          // A small dry volume under Audrey's umbrella keeps the silhouette readable.
           float dry=smoothstep(.8,1.18,length(vWorld.xz-player.xz));
           dry=mix(dry,1.,smoothstep(player.y+2.1,player.y+2.55,vWorld.y));
+          dry=mix(1.,dry,umbrellaDryEnabled);
           // Suppress rain streaks inside the enclosed Saint Samuel Cathedral interior.
           float inCathZ=(1.-smoothstep(-47.4,-46.8,vWorld.z))*smoothstep(-78.8,-77.8,vWorld.z);
           float inCathX=1.-smoothstep(9.8,10.5,abs(vWorld.x));
@@ -65,15 +83,19 @@ export class RainyNight {
           }
           float plazaMoon=smoothstep(-47.4,-46.0,vWorld.z)*(1.-smoothstep(-44.0,-36.0,vWorld.z))*(1.-smoothstep(10.0,13.5,abs(vWorld.x)));
           float shape=pow(max(0.,1.-abs(vUv.x*2.-1.)),1.3)*sin(vUv.y*3.14159);
-          float a=shape*rim*nearMask*dry*(opacity+min(light,1.)*lampBrightness+plazaMoon*.10);
+          float a=shape*rim*nearMask*dry*opacityScale*(opacity+min(light,1.)*lampBrightness+plazaMoon*.10);
           vec3 baseCol=mix(vec3(.60,.69,.78),vec3(.78,.86,.98),plazaMoon*.75);
           gl_FragColor=vec4(mix(baseCol,vec3(1.,.78,.49),min(light,1.)),a);
           #include <tonemapping_fragment>
           #include <colorspace_fragment>
         }`,
     });
-    const rain = new THREE.Mesh(geometry, this.rainMaterial); rain.name = 'World-space light rain';
-    rain.frustumCulled = false; rain.renderOrder = 3; this.root.add(rain);
+    this.rainMesh = new THREE.Mesh(geometry, this.rainMaterial);
+    this.rainMesh.name = 'World-space light rain';
+    this.rainMesh.frustumCulled = false;
+    this.rainMesh.renderOrder = 3;
+    this.rainMesh.visible = false; // Opening weather has fog only until the 3rd-clue storm.
+    this.root.add(this.rainMesh);
 
     scene.add(this.root);
   }
@@ -84,15 +106,48 @@ export class RainyNight {
     this.drops[i*3+1]=this.center.y+(initial?this.random()*r.height:r.height);
     this.drops[i*3+2]=this.center.z+Math.sin(angle)*radius;this.recycled++;
   }
-  update(dt: number, player: THREE.Vector3) {
-    this.elapsed+=dt; this.center.copy(player); const r=NIGHT.rain;
+  /** Set visible rain intensity (0..1) and whether Audrey's umbrella dry cone is active. */
+  setRainIntensity(intensity: number, umbrellaDry = true) {
+    this.rainIntensity = Math.max(0, Math.min(1, intensity));
+    this.rainMaterial.uniforms.opacityScale.value = this.rainIntensity;
+    this.rainMaterial.uniforms.umbrellaDryEnabled.value = umbrellaDry ? 1 : 0;
+    this.rainMesh.visible = this.rainIntensity > 0.001;
+  }
+  /** Repopulate all drops immediately around a new rain coverage center (e.g. main street cutscene). */
+  recenterRain(center: THREE.Vector3) {
+    this.center.copy(center);
+    for (let i = 0; i < NIGHT.rain.count; i++) this.recycle(i, true);
+    this.dropAttribute.needsUpdate = true;
+  }
+  /** Reuse existing directional moonlight & hemisphere fill to flash east-facing eaves, walls, and wet cobblestones. */
+  setLightningFlash(intensity: number) {
+    const k = Math.max(0, Math.min(1, intensity));
+    this.lightningIntensity = k;
+    if (k <= 0.0005) {
+      this.moonLight.position.copy(BASE_MOON_POS);
+      this.moonLight.color.copy(BASE_MOON_COLOR);
+      this.moonLight.intensity = NIGHT.ambient.moon;
+      this.hemiLight.intensity = NIGHT.ambient.intensity;
+      return;
+    }
+    this.moonLight.position.copy(FLASH_LIGHT_POS);
+    this.moonLight.color.copy(BASE_MOON_COLOR).lerp(FLASH_LIGHT_COLOR, Math.min(1, k * 1.15));
+    this.moonLight.intensity = NIGHT.ambient.moon + k * 1.55;
+    this.hemiLight.intensity = NIGHT.ambient.intensity + k * 0.28;
+  }
+  update(dt: number, player: THREE.Vector3, rainCenterOverride?: THREE.Vector3) {
+    this.elapsed+=dt;
+    this.umbrellaCenter.copy(player);
+    const activeCenter = rainCenterOverride ?? player;
+    this.center.copy(activeCenter);
+    const r=NIGHT.rain;
     for(let i=0;i<r.count;i++) {
       const j=i*3;this.drops[j]+=r.slantX*r.speed*dt;this.drops[j+1]-=r.speed*dt;this.drops[j+2]+=r.slantZ*r.speed*dt;
-      const dx=this.drops[j]-player.x,dz=this.drops[j+2]-player.z;
-      if(this.drops[j+1]<player.y-.3||dx*dx+dz*dz>(r.radius+1)*(r.radius+1))this.recycle(i);
+      const dx=this.drops[j]-activeCenter.x,dz=this.drops[j+2]-activeCenter.z;
+      if(this.drops[j+1]<activeCenter.y-.3||dx*dx+dz*dz>(r.radius+1)*(r.radius+1))this.recycle(i);
     }
     this.dropAttribute.needsUpdate=true;
-    this.residential.update(dt,player);
+    this.residential.update(dt,activeCenter);
   }
   tuneStreet(street: THREE.Object3D) {
     // The GLB intentionally merges buildings; authored material names survive export.
@@ -113,7 +168,22 @@ export class RainyNight {
       }
     });
   }
-  report() { return { rainCount:NIGHT.rain.count,recycled:this.recycled,time:this.elapsed,localLights:NIGHT.lamps.length+NIGHT.windows.maxLights,
-    streetLights:NIGHT.lamps.length,residential:this.residential.report(),
-    fogEnabled:false,rainBufferBytes:this.drops.byteLength }; }
+  report() {
+    return {
+      rainCount: NIGHT.rain.count,
+      rainVisible: this.rainMesh.visible,
+      rainIntensity: +this.rainIntensity.toFixed(4),
+      rainCenter: this.center.toArray().map(n => +n.toFixed(2)),
+      lightningIntensity: +this.lightningIntensity.toFixed(4),
+      moonIntensity: +this.moonLight.intensity.toFixed(3),
+      hemiIntensity: +this.hemiLight.intensity.toFixed(3),
+      recycled: this.recycled,
+      time: this.elapsed,
+      localLights: NIGHT.lamps.length + NIGHT.windows.maxLights,
+      streetLights: NIGHT.lamps.length,
+      residential: this.residential.report(),
+      fogEnabled: false,
+      rainBufferBytes: this.drops.byteLength,
+    };
+  }
 }

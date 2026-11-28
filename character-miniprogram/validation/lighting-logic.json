@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-11-23T14:13:53.251Z",
+  "testedAt": "2026-11-28T09:48:21.051Z",
   "checks": [
     "Every light aligns with an actual GLB mantle",
     "Window positions use the current GLB",
@@ -25,6 +25,16 @@
     {
       "zone": "south",
       "rainCount": 1350,
+      "rainVisible": false,
+      "rainIntensity": 0,
+      "rainCenter": [
+        0,
+        0,
+        24
+      ],
+      "lightningIntensity": 0,
+      "moonIntensity": 0.48,
+      "hemiIntensity": 0.9,
       "recycled": 3441,
       "time": 2.499999999999996,
       "localLights": 9,
@@ -84,6 +94,16 @@
     {
       "zone": "north",
       "rainCount": 1350,
+      "rainVisible": false,
+      "rainIntensity": 0,
+      "rainCenter": [
+        0,
+        0,
+        -34
+      ],
+      "lightningIntensity": 0,
+      "moonIntensity": 0.48,
+      "hemiIntensity": 0.9,
       "recycled": 6141,
       "time": 4.999999999999988,
       "localLights": 9,
@@ -134,6 +154,16 @@
     {
       "zone": "east",
       "rainCount": 1350,
+      "rainVisible": false,
+      "rainIntensity": 0,
+      "rainCenter": [
+        30,
+        0,
+        0
+      ],
+      "lightningIntensity": 0,
+      "moonIntensity": 0.48,
+      "hemiIntensity": 0.9,
       "recycled": 8841,
       "time": 7.499999999999979,
       "localLights": 9,
@@ -184,6 +214,16 @@
     {
       "zone": "west",
       "rainCount": 1350,
+      "rainVisible": false,
+      "rainIntensity": 0,
+      "rainCenter": [
+        -30,
+        0,
+        0
+      ],
+      "lightningIntensity": 0,
+      "moonIntensity": 0.48,
+      "hemiIntensity": 0.9,
       "recycled": 11541,
       "time": 10.000000000000076,
       "localLights": 9,

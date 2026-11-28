@@ -11,8 +11,8 @@ precision highp sampler3D;
 uniform sampler3D noiseField;
 uniform sampler2D sceneDepth;
 uniform mat4 worldFromView, viewFromClip;
-uniform vec2 wind, center, halfSize;
-uniform float fogTime, speed, roll, ground, height, density, edgeFade;
+uniform vec2 wind, windTravel, center, halfSize;
+uniform float fogTime, billowTime, rollTime, alongPhase, roll, ground, height, density, edgeFade, clearFrontX, clearWidth;
 uniform int steps;
 uniform vec3 fogColor;
 uniform vec3 lamps[LAMP_COUNT];
@@ -22,34 +22,34 @@ vec3 windCoord(vec3 p, float stretch) {
   return p + dir * dot(p, dir) * (stretch - 1.);
 }
 vec3 drift(float angle, float rate) {
-  vec2 dir = cos(angle) * wind + sin(angle) * vec2(-wind.y, wind.x);
-  return -vec3(dir.x, 0., dir.y) * (fogTime * speed * rate);
+  vec2 travel = cos(angle) * windTravel + sin(angle) * vec2(-windTravel.y, windTravel.x);
+  return -vec3(travel.x, 0., travel.y) * rate;
 }
 float densityAt(vec3 p) {
   vec2 margin = halfSize - abs(p.xz - center);
   float edge = smoothstep(0., edgeFade, min(margin.x, margin.y));
   p.y -= ground;
-  float t = fogTime * (.09 + .17 * speed);
+  float t = billowTime;
   vec3 billow = vec3(sin(p.z*.075 + t*.90 + p.y*.055),
                      sin(p.x*.068 - t*.72 + p.y*.04),
                      sin((p.x+p.z)*.050 + t*.58)) * (.016 * roll);
   // Overturn the noise domain in the vertical wind plane. Neighbouring
   // filaments rise and fall out of phase as the bank travels down the street.
   vec2 crosswind = vec2(-wind.y, wind.x);
-  float along = dot(p.xz, wind) - fogTime*speed;
+  float along = dot(p.xz, wind) - alongPhase;
   float across = dot(p.xz, crosswind);
   float phase = along*.72 + .9*sin(across*.53 + t) + p.y*1.7;
   vec3 q = p;
   q.xz += wind * (.65*roll*cos(phase));
   q.y += .38*roll*sin(phase);
   vec3 mediumCoord = windCoord(q * vec3(1.,2.,1.), .42) * .064
-                   + drift(.32, .035) + billow*.65 + vec3(0., fogTime*.003*roll, 0.);
+                   + drift(.32, .035) + billow*.65 + vec3(0., rollTime*.003, 0.);
   float medium = textureLod(noiseField, mediumCoord, 0.).r;
   vec3 largeCoord = windCoord(q * vec3(1.,2.15,1.), .30) * .028
-                  + drift(0., .0084) + billow + (medium-.5)*.055 + vec3(0., fogTime*.0015*roll, 0.);
+                  + drift(0., .0084) + billow + (medium-.5)*.055 + vec3(0., rollTime*.0015, 0.);
   float large = textureLod(noiseField, largeCoord, 0.).r;
   float fine1 = textureLod(noiseField, windCoord(q*vec3(1.,2.2,1.),.16)*.095
-              + drift(-.26,.053) + billow*1.65 + vec3(.02,fogTime*.004*roll,0.), 0.).r;
+              + drift(-.26,.053) + billow*1.65 + vec3(.02,rollTime*.004,0.), 0.).r;
   float fine2 = textureLod(noiseField, windCoord(q*vec3(1.,2.,1.),.22)*.15
               + drift(.62,.088) + billow*2. + vec3(.27,0.,.61), 0.).r;
   float body = .60*large + .40*medium;
@@ -66,7 +66,11 @@ float densityAt(vec3 p) {
   float inCathZ = (1. - smoothstep(-47.4, -46.8, p.z)) * smoothstep(-78.8, -77.8, p.z);
   float inCathX = 1. - smoothstep(9.8, 10.5, abs(p.x));
   float outdoorMask = mix(1., .08, inCathZ * inCathX);
-  return smoothstep(0.,.82,d*profile*crest) * mix(.16,1.,bank) * edge * outdoorMask;
+  // World-space west-to-east clearing front driven by the storm gust.
+  // Everything west of clearFrontX remains clear; soft noisy edge pushes fog east.
+  float frontRipple = (medium - .5) * 6.8 + sin(p.z * .22 + fogTime * 1.4) * 1.6;
+  float clearMask = smoothstep(clearFrontX - clearWidth * .5, clearFrontX + clearWidth * .5, p.x + frontRipple);
+  return smoothstep(0.,.82,d*profile*crest) * mix(.16,1.,bank) * edge * outdoorMask * clearMask;
 }
 
 vec4 march(vec2 uv, float rawDepth) {

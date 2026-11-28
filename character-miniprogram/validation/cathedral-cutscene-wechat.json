@@ -1,0 +1,198 @@
+{
+  "observedAt": "2026-11-27T10:44:13+08:00",
+  "project": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram",
+  "expectedAudioBaseUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio",
+  "checks": [
+    "PASS All 28 COS audio assets (incl. H02/H03/D02) passed cold MD5 download (28/28) and warm cache hit (28/28)",
+    "PASS Pre-7 cathedral stays locked with preserved moonlight (86/12.5), dark stars, and D02 bump with 8.0s cooldown",
+    "PASS 5-clue Storm -> 7-clue Cathedral 5-beat cutscene, mid-cutscene onHide/onShow, exact cutback, North Lane open view, prayer hall walk-in, glError=0 & clean console verified"
+  ],
+  "screenshots": {
+    "pre7LockedPlaza": {
+      "file": "cathedral-01-pre7-locked-plaza.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-01-pre7-locked-plaza.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat0PlayerBreath": {
+      "file": "cathedral-02-beat0-player-breath.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-02-beat0-player-breath.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat1PlazaApproach": {
+      "file": "cathedral-03-beat1-plaza-approach.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-03-beat1-plaza-approach.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat2DoorOpening": {
+      "file": "cathedral-04-beat2-door-opening.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-04-beat2-door-opening.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat3aEarlyStars": {
+      "file": "cathedral-05-beat3-early-stars.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-05-beat3-early-stars.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat3bMidStars": {
+      "file": "cathedral-06-beat3-mid-stars.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-06-beat3-mid-stars.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "beat4SanctuaryHold": {
+      "file": "cathedral-07-beat4-sanctuary-hold.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-07-beat4-sanctuary-hold.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "cutbackAudrey": {
+      "file": "cathedral-08-cutback-audrey.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-08-cutback-audrey.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "northLaneOpenView": {
+      "file": "cathedral-09-north-lane-open-view.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-09-north-lane-open-view.jpg",
+      "width": 960,
+      "height": 430
+    },
+    "insidePrayerHall": {
+      "file": "cathedral-10-inside-prayer-hall.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/cathedral-10-inside-prayer-hall.jpg",
+      "width": 960,
+      "height": 430
+    }
+  },
+  "stages": {
+    "cos28ColdAndWarm": {
+      "clearedBeforeCold": 28,
+      "coldCache": {
+        "totalTracked": 28,
+        "ready": 28,
+        "failed": 0,
+        "downloads": 28,
+        "saved": 28,
+        "cacheHits": 0,
+        "failedItems": []
+      },
+      "warmCache": {
+        "totalTracked": 28,
+        "ready": 28,
+        "failed": 0,
+        "downloads": 0,
+        "saved": 0,
+        "cacheHits": 28,
+        "failedItems": []
+      }
+    },
+    "pre7LockedAndD02": {
+      "moonlight": {
+        "Cathedral_Moon_Canopy": 86,
+        "Cathedral_Portico_Moonwash": 12.5
+      },
+      "starLightsAllDark": true,
+      "lockedBump": {
+        "afterFirstPush": {
+          "z": -46.64999925,
+          "blocked": true,
+          "doorState": "closed",
+          "doorLockedPlays": 1,
+          "doorLockedCooldown": 6.6,
+          "doorOpenPlays": 0
+        },
+        "midCooldownPlays": 1
+      },
+      "glError": 0,
+      "programs": 25
+    },
+    "fiveBeatCutsceneAndPostOpen": {
+      "after6": {
+        "heard": 6,
+        "cathedralTriggerState": "idle",
+        "doorMode": "locked"
+      },
+      "armed7": {
+        "activeClue": "C10",
+        "heard": 7,
+        "cathedralTriggerState": "armed",
+        "cutsceneActive": false
+      },
+      "beat0Volumes": {
+        "street": 0.55,
+        "umbrella": 0.23
+      },
+      "beat1Volumes": {
+        "street": 0.55,
+        "umbrella": 0
+      },
+      "beat2Door": {
+        "doorOpenPlays": 1,
+        "doorVolume": 0.88,
+        "interiorFactor": 0.251
+      },
+      "beat3aCrossAndHide": {
+        "volumes": {
+          "street": 0.15400000000000558,
+          "umbrella": 0
+        },
+        "h01Gain": 0.58,
+        "hiddenState": {
+          "active": false,
+          "loopBackend": "suspended",
+          "elapsed": 6.2,
+          "h02Plays": 2
+        },
+        "afterShow": {
+          "active": true,
+          "loopBackend": "running",
+          "elapsed": 6.2,
+          "h02Plays": 2
+        }
+      },
+      "beat4Summary": {
+        "starChimePlays": 7,
+        "altarResonancePlays": 1,
+        "sanctuaryStarBounce": 24
+      },
+      "cutback": {
+        "position": [
+          0,
+          0,
+          53
+        ],
+        "yaw": -0.52,
+        "pitch": 0.18,
+        "doorMode": "always-open",
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "glError": 0
+      },
+      "insideWalk": {
+        "position": [
+          0,
+          0.8,
+          -62.099999999999056
+        ],
+        "insideCathedral": true,
+        "volumes": {
+          "street": 0.15400000000000003,
+          "umbrella": 0
+        },
+        "h01Gain": 0.5791,
+        "glError": 0
+      },
+      "consoleErrorsOrWarnings": ""
+    }
+  },
+  "limitations": [
+    "Verified on macOS WeChat DevTools Desktop Simulator (WebGL2); real-phone speaker loudness balance of D02/D01/H02/H03, physical-device 30/60 FPS visual smoothness of the 5-beat cathedral glide & volumetric star shafts, and real OS background/foreground audio resume still require user real-phone verification."
+  ]
+}

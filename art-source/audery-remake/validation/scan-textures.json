@@ -1,0 +1,288 @@
+{
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Eyes_Balls_Diffuse.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Eyes_Balls_Height.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Eyes_Balls_Normals.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Eyes_Balls_Roughness.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Eyes_Balls_Spec.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Eyes/Lens_Normal.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Face/Face_Albedo.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Face/Face_Normal.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Face/Face_Roughness.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Face/Face_Specular.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/Eye_Wet.jpg": {
+    "original_size": [
+      2048,
+      2048
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/Eyes_Balls_SSS_Mask.jpg": {
+    "original_size": [
+      2048,
+      2048
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/Face_Details_Mask.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "L"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/Face_Micro Normal.jpg": {
+    "original_size": [
+      3965,
+      3965
+    ],
+    "decoded_size": [
+      3965,
+      3965
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/Face_Scatter map.jpg": {
+    "original_size": [
+      2048,
+      2048
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Masks/White_Marmoset_BG.jpg": {
+    "original_size": [
+      512,
+      512
+    ],
+    "decoded_size": [
+      512,
+      512
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Teeth_Normal.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Teeth_Roughness.jpg": {
+    "original_size": [
+      2048,
+      2048
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "L"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Teeth_Trans.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Teeth_diffuse.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Teeth_occlusion.jpg": {
+    "original_size": [
+      4096,
+      4096
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "L"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Tongue_Diffuse.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Tongue_Normal.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "RGB"
+  },
+  "3D_ScanStore_Free+Head/Textures/JPG/Mouth/Tongue_Roughness.jpg": {
+    "original_size": [
+      8192,
+      8192
+    ],
+    "decoded_size": [
+      2048,
+      2048
+    ],
+    "mode": "L"
+  },
+  "Full-Body-A-Pose-Sample-02/DRLIP-8513-diffuse.png": {
+    "original_size": [
+      16384,
+      16384
+    ],
+    "decoded_size": [
+      16384,
+      16384
+    ],
+    "mode": "RGB"
+  },
+  "Full-Body-A-Pose-Sample-02/DRLIP-8513-preview.jpg": {
+    "original_size": [
+      751,
+      1110
+    ],
+    "decoded_size": [
+      751,
+      1110
+    ],
+    "mode": "RGB"
+  }
+}

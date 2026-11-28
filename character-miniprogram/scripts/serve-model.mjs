@@ -11,7 +11,8 @@ const three = resolve(root, 'node_modules/three');
 const files = new Map([
   ['/audrey-walk.glb', resolve(root, 'assets/audrey-walk.glb')],
   ['/audrey-umbrella.glb', resolve(root, '../art-source/audrey-umbrella/audrey-umbrella.glb')],
-  ['/audrey-walk-variants.glb', resolve(root, '../art-source/audrey-walk-variants/audrey-walk-variants.glb')],
+  ['/audrey-walk-variants.glb', resolve(root, '../art-source/audery-remake/audrey-remake.glb')],
+  ['/audrey-remake.glb', resolve(root, '../art-source/audery-remake/audrey-remake.glb')],
   ['/review', resolve(root, 'scripts/umbrella-review.html')],
   ['/roam', resolve(root, 'scripts/roam-review.html')],
   ['/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg', resolve(root, 'src/sub-pack-2/roam/static/sky/backlund-overcast-night.jpg')],
@@ -27,7 +28,7 @@ const server = createServer((req, res) => {
   let pathname;
   try { pathname = decodeURIComponent(new URL(req.url, 'http://localhost').pathname); }
   catch { res.writeHead(400); res.end(); return; }
-  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'cathedral-controller', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'fog-noise', 'fog-shaders', 'overcast-sky', 'street-atmosphere-settings'];
+  const roamModules = ['roam-scene', 'roam-controller', 'roam-world', 'roam-input', 'cathedral-controller', 'storm-cutscene', 'cathedral-cutscene', 'three-setup', 'walk-cycle', 'rainy-night', 'rainy-night-settings', 'footstep-phase', 'residential-lighting', 'ground-fog', 'fog-noise', 'fog-shaders', 'overcast-sky', 'street-atmosphere-settings'];
   const moduleName = pathname.match(/^\/roam\/modules\/([a-z-]+)\.js$/)?.[1];
   if (moduleName && roamModules.includes(moduleName)) {
     const sourcePath = moduleName === 'three-setup'

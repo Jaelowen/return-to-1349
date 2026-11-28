@@ -1,0 +1,271 @@
+{
+  "observedAt": "2026-11-26T16:24:40+08:00",
+  "project": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram",
+  "expectedAudioBaseUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio",
+  "checks": [
+    "PASS Opening scene is fog-only (zero rain streaks & zero rain audio) and all 25 COS audio assets verified with MD5",
+    "PASS Brush-past anti-misfire, 5-clue valid-listen trigger, long fogTime>=120s F1 clearing (max windTravel step <= 0.26m), 4-lamp sweep, skip pass, lightning/thunder/rain, and exact cutback verified",
+    "PASS Far South Alley pure-foley C10 as 5th clue moves rain to Main Street during shot and restores exact South Alley pose",
+    "PASS North Lane C01 as 5th clue + mid-cutscene onHide/onShow pause-resume preserves timeline without duplicating S01 and restores exact pose"
+  ],
+  "screenshots": {
+    "openingFogOnly": {
+      "file": "storm-01-opening-fog-only.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-01-opening-fog-only.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "oraclePlayerView": {
+      "file": "storm-02-oracle-player-view.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-02-oracle-player-view.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "mainStreetOracle": {
+      "file": "storm-03-main-street-oracle.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-03-main-street-oracle.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "fogClearLamp1": {
+      "file": "storm-04a-fog-clear-lamp1.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-04a-fog-clear-lamp1.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "fogClearMidPeak": {
+      "file": "storm-04b-fog-clear-mid-peak.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-04b-fog-clear-mid-peak.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "fogClearEast": {
+      "file": "storm-04c-fog-clear-east.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-04c-fog-clear-east.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "fogBeforeSkip": {
+      "file": "storm-05-fog-before-skip.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-05-fog-before-skip.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "fogAfterSkip": {
+      "file": "storm-06-fog-after-skip.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-06-fog-after-skip.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "lightningPeak": {
+      "file": "storm-07-lightning-peak.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-07-lightning-peak.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "mainStreetRain": {
+      "file": "storm-08-main-street-rain.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-08-main-street-rain.jpg",
+      "width": 1280,
+      "height": 571
+    },
+    "cutbackAudrey": {
+      "file": "storm-09-cutback-audrey.jpg",
+      "path": "/Users/jaelowen/Downloads/code/return-to-1349/character-miniprogram/validation/storm-09-cutback-audrey.jpg",
+      "width": 1280,
+      "height": 571
+    }
+  },
+  "stages": {
+    "openingAndCos25": {
+      "audioCache": {
+        "totalTracked": 25,
+        "ready": 25,
+        "failed": 0,
+        "downloads": 0,
+        "saved": 0,
+        "cacheHits": 25,
+        "failedItems": []
+      },
+      "weatherMode": "fog-only",
+      "rainVisible": false,
+      "rainVolumes": {
+        "street": 0,
+        "umbrella": 0
+      },
+      "glError": 0,
+      "programs": 25
+    },
+    "mainStreetFiveClueAndLongFogF1": {
+      "fogTimeAtCutsceneStart": 167.56699999999262,
+      "afterBrush": {
+        "active": null,
+        "count": 0,
+        "state": "idle"
+      },
+      "brushReplayActive": "C05",
+      "dedupAndFiveClueProgression": {
+        "afterC05_1": {
+          "count": 1,
+          "state": "idle"
+        },
+        "afterC05_2": {
+          "id": "C05",
+          "count": 1,
+          "state": "idle"
+        },
+        "afterC02": {
+          "id": "C02",
+          "count": 2,
+          "state": "idle"
+        },
+        "afterC03": {
+          "id": "C03",
+          "count": 3,
+          "state": "idle"
+        },
+        "afterC06": {
+          "id": "C06",
+          "count": 4,
+          "state": "idle"
+        },
+        "c09OnStart": {
+          "active": "C09",
+          "count": 4,
+          "state": "idle"
+        },
+        "armed": {
+          "active": "C09",
+          "count": 5,
+          "state": "armed",
+          "stormActive": false
+        }
+      },
+      "fogSweepKeyframes": {
+        "t4_35": {
+          "clearFrontX": -9.7,
+          "maxWindTravelStep": 0.1435
+        },
+        "t5_35": {
+          "clearFrontX": 6.63,
+          "maxWindTravelStep": 0.2517
+        },
+        "t6_35": {
+          "clearFrontX": 30.62,
+          "maxWindTravelStep": 0.26
+        },
+        "maxWindTravelStepAcrossSweep": 0.26,
+        "maxAllowedStepAtDt005": 0.26
+      },
+      "preSkip": {
+        "fogEnabled": true,
+        "densityScale": 0.0451
+      },
+      "postSkip": {
+        "fogEnabled": false,
+        "renderSkipped": true
+      },
+      "flashPeak": {
+        "skyLightning": 1,
+        "moonIntensity": 2.03,
+        "hemiIntensity": 1.18
+      },
+      "mainStreetRain": {
+        "rainCenter": [
+          -6,
+          0.16,
+          0
+        ],
+        "rainIntensity": 1,
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0
+        },
+        "stormPlays": {
+          "S01": 1,
+          "S02": 1,
+          "S03": 1
+        }
+      },
+      "afterCutback": {
+        "weatherMode": "rain-only",
+        "position": [
+          -13,
+          0.16,
+          -4.6
+        ],
+        "yaw": 0.65,
+        "pitch": 0.22,
+        "volumes": {
+          "street": 0.55,
+          "umbrella": 0.23
+        },
+        "rainCenter": [
+          -13,
+          0.16,
+          -4.6
+        ],
+        "glError": 0
+      }
+    },
+    "farSouthAlleyFoleyC10": {
+      "armedC10": {
+        "active": "C10",
+        "count": 5,
+        "state": "armed"
+      },
+      "rainDuringCutscene": {
+        "rainCenter": [
+          -6,
+          0.16,
+          0
+        ],
+        "rainVisible": true,
+        "cam": [
+          -14.185,
+          2.492,
+          1.971
+        ]
+      },
+      "restoredPose": {
+        "position": [
+          0,
+          0,
+          53
+        ],
+        "yaw": -0.8,
+        "pitch": 0.18,
+        "rainCenter": [
+          0,
+          0,
+          53
+        ]
+      }
+    },
+    "northLaneAndLifecycle": {
+      "beforeHideElapsed": 1.6,
+      "duringHide": {
+        "active": false,
+        "elapsed": 1.6
+      },
+      "afterShow": {
+        "active": true,
+        "elapsed": 1.6,
+        "s01Plays": 1
+      },
+      "restoredPose": {
+        "position": [
+          -1.8,
+          0,
+          -22.5
+        ],
+        "yaw": 0.12,
+        "pitch": 0.28
+      }
+    },
+    "console": ""
+  },
+  "limitations": [
+    "Verified on macOS WeChat DevTools Desktop Simulator (WebGL2); real-phone speaker intelligibility of S01/S02/S03, physical-device 30/60 FPS visual smoothness of F1 clearing & peak lightning, and real mobile foreground/background audio recovery still require user real-phone verification."
+  ]
+}

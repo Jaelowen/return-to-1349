@@ -7,6 +7,8 @@ import { FootstepPhase } from './footstep-phase';
 import { GroundFog } from './ground-fog';
 import { OvercastSky } from './overcast-sky';
 import { CathedralController, type CathedralZoneState } from './cathedral-controller';
+import { StormCutscene, type StormAudioCue } from './storm-cutscene';
+import { CathedralCutscene, type CathedralAudioCue } from './cathedral-cutscene';
 
 /** Shared scene/animation path for the native Canvas and local regression preview. */
 export class RoamScene {
@@ -14,6 +16,8 @@ export class RoamScene {
   readonly camera = new THREE.PerspectiveCamera(55,1,.06,200);
   readonly controller = new RoamController();
   readonly cathedral = new CathedralController();
+  readonly storm = new StormCutscene();
+  readonly cathedralCutscene = new CathedralCutscene();
   private actor = new THREE.Group();
   private mixer?: THREE.AnimationMixer;
   private cycle?: WalkCycle;
@@ -21,22 +25,37 @@ export class RoamScene {
   private street?: THREE.Object3D;
   private cathedralRoot?: THREE.Object3D;
   private bones=0;
+  private characterMeshes=0;
+  private characterSkinnedMeshes=0;
   private night: RainyNight;
   private fog=new GroundFog();
   private sky:OvercastSky;
   private footsteps = new FootstepPhase();
+  private cameraOverridePos: THREE.Vector3 | null = null;
+  private cameraOverrideTarget: THREE.Vector3 | null = null;
+  private lastRainVolKey = '';
+  private lastHallLoopOverride: number | null = null;
   onFootstep: (foot: string) => void = () => {};
   onStopped: () => void = () => {};
   onZoneChange: (state: CathedralZoneState) => void = () => {};
-  onDoorOpenStart: () => void = () => {};
+  onDoorOpenStart: (cutsceneMode: boolean) => void = () => {};
+  onLockedDoorBump: () => void = () => {};
   onAudioFrame: (dt: number, position: THREE.Vector3, yaw: number, zone: CathedralZoneState) => void = () => {};
+  onStormAudioCue: (cue: StormAudioCue) => void = () => {};
+  onCathedralAudioCue: (cue: CathedralAudioCue) => void = () => {};
+  onHallLoopOverride: (gain: number | null) => void = () => {};
+  onRainVolumes: (street: number, umbrella: number) => void = () => {};
+  onCutsceneStateChange: (active: boolean) => void = () => {};
+  get cutsceneActive(): boolean { return this.storm.active || this.cathedralCutscene.active; }
   private lastZoneKey = '';
   private walking = false;
   private hud=new THREE.Scene();
   private hudCamera=new THREE.OrthographicCamera(0,1,1,0,-1,1);
   private stickBase=new THREE.Group();
   private stickKnob=new THREE.Mesh(new THREE.CircleGeometry(20,32),new THREE.MeshBasicMaterial({color:0xe5d5b4,transparent:true,opacity:.65,depthTest:false,depthWrite:false}));
-  private actorMaterials: {material:THREE.Material;opacity:number;transparent:boolean;depthWrite:boolean}[]=[];
+  private actorMaterials: {material:THREE.Material;opacity:number;transparent:boolean;depthWrite:boolean;alphaTest:number}[]=[];
+  private actorFaded = false;
+  private lastActorFade = -1;
   constructor() {
     this.night=new RainyNight(this.scene);
     this.sky=new OvercastSky(this.scene);
@@ -48,32 +67,121 @@ export class RoamScene {
   }
   loadSky(){return this.sky.load();}
   addStreet(gltf: GLTF) { this.street=gltf.scene;this.night.tuneStreet(gltf.scene);this.fog.fitCity(gltf.scene);this.scene.add(gltf.scene); }
-  addCathedral(gltf: GLTF) { this.cathedralRoot=gltf.scene;this.cathedral.attach(gltf,this.controller.world);this.cathedral.onDoorOpenStart=()=>this.onDoorOpenStart();this.scene.add(gltf.scene); }
+  addCathedral(gltf: GLTF) { this.cathedralRoot=gltf.scene;this.cathedral.attach(gltf,this.controller.world);this.cathedral.onDoorOpenStart=()=>this.onDoorOpenStart(this.cathedralCutscene.active);this.scene.add(gltf.scene); }
   toggleCathedralDoors(){return this.cathedral.toggleDoors(this.controller.position);}
   addHud(object: THREE.Object3D) { this.hud.add(object); }
+  /** Lock player pose/controls and launch the one-time 5th-clue storm cutscene. */
+  triggerStormCutscene(clueId: string): boolean {
+    const started = this.storm.start(clueId, {
+      position: this.controller.position.toArray() as [number, number, number],
+      heading: this.controller.heading,
+      yaw: this.controller.yaw,
+      pitch: this.controller.pitch,
+    });
+    if (!started) return false;
+    this.controller.input.clear();
+    this.controller.moving = false;
+    this.controller.actualSpeed = 0;
+    this.footsteps.reset();
+    if (this.walking) { this.walking = false; this.onStopped(); }
+    this.cycle?.stop();
+    this.onCutsceneStateChange(true);
+    return true;
+  }
+  /** Lock player pose/controls and launch the one-time 7th-clue cathedral opening & 7-star cutscene. */
+  triggerCathedralCutscene(clueId: string): boolean {
+    const started = this.cathedralCutscene.start(clueId, {
+      position: this.controller.position.toArray() as [number, number, number],
+      heading: this.controller.heading,
+      yaw: this.controller.yaw,
+      pitch: this.controller.pitch,
+    });
+    if (!started) return false;
+    this.controller.input.clear();
+    this.controller.moving = false;
+    this.controller.actualSpeed = 0;
+    this.footsteps.reset();
+    if (this.walking) { this.walking = false; this.onStopped(); }
+    this.cycle?.stop();
+    this.onCutsceneStateChange(true);
+    return true;
+  }
   addCharacter(gltf: GLTF) {
     this.character=gltf.scene;
     this.mixer=new THREE.AnimationMixer(gltf.scene);
     const actions: Record<string,THREE.AnimationAction>={};
     for(const clip of gltf.animations)actions[clip.name]=this.mixer.clipAction(clip).setLoop(THREE.LoopRepeat,Infinity);
     this.cycle=new WalkCycle(this.mixer,actions);this.cycle.stop(0);this.mixer.update(0);
-    let skinMeshes=0;
+    let totalMeshes=0,skinMeshes=0;
+    const materials=new Set<THREE.Material>();
     gltf.scene.traverse(o=>{
-      const mesh=o as THREE.SkinnedMesh;
-      if(mesh.isSkinnedMesh) {
-        if(!mesh.geometry.getAttribute('skinIndex')||!mesh.geometry.getAttribute('skinWeight'))throw new Error('角色缺少蒙皮属性');
-        mesh.frustumCulled=false;skinMeshes++;this.bones=Math.max(this.bones,mesh.skeleton.bones.length);
+      const mesh=o as THREE.Mesh;
+      if(mesh.isMesh) {
+        totalMeshes++;
+        const mats=Array.isArray(mesh.material)?mesh.material:[mesh.material];
+        for(const m of mats) {
+          materials.add(m);
+          if(m.name==='Audrey_Golden_Hair_Cards') {
+            // Blender 4.5 glTF export writes BLEND despite authored CLIP/0.25; restore alpha-masked depth writing to avoid hair sorting flicker and depth-fog bleed.
+            m.transparent=false;
+            m.alphaTest=0.25;
+            m.depthWrite=true;
+            // Restrain full-white KHR_materials_sheen so golden hair retains rich strand depth under close gas lamps without washing out.
+            if((m as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) {
+              const pm=m as THREE.MeshPhysicalMaterial;
+              pm.sheen=0.35;pm.sheenColor.setRGB(1.0,0.86,0.58);pm.sheenRoughness=0.62;pm.roughness=Math.max(pm.roughness,0.44);
+            }
+            m.needsUpdate=true;
+          } else if(m.name==='Audrey_Golden_Hair_Braid') {
+            if((m as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) {
+              const pm=m as THREE.MeshPhysicalMaterial;
+              pm.sheen=0.35;pm.sheenColor.setRGB(1.0,0.86,0.58);pm.sheenRoughness=0.62;pm.roughness=Math.max(pm.roughness,0.44);
+            }
+          } else if(m.name==='Audrey_Hair_Scalp_Mat') {
+            if((m as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) {
+              const pm=m as THREE.MeshPhysicalMaterial;
+              pm.specularIntensity=0.42;pm.roughness=Math.max(pm.roughness,0.52);
+            }
+          } else if(m.name==='Audrey_Face_Skin') {
+            if((m as THREE.MeshPhysicalMaterial).isMeshPhysicalMaterial) {
+              const pm=m as THREE.MeshPhysicalMaterial;
+              pm.specularIntensity=0.52;
+            }
+          } else if(m.name==='Audrey_Eyebrows'||m.name==='Audrey_Eyelashes'||m.name==='Audrey_Eye_Wet') {
+            m.transparent=true;
+            m.depthWrite=false;
+            m.forceSinglePass=true;
+            mesh.renderOrder=Math.max(mesh.renderOrder,1);
+          } else if(m.name==='V2 ivory scalloped lace edges') {
+            m.depthWrite=false;
+            m.forceSinglePass=true;
+          }
+        }
+      }
+      const skinned=o as THREE.SkinnedMesh;
+      if(skinned.isSkinnedMesh) {
+        if(!skinned.geometry.getAttribute('skinIndex')||!skinned.geometry.getAttribute('skinWeight'))throw new Error('角色缺少蒙皮属性');
+        skinned.frustumCulled=false;skinMeshes++;this.bones=Math.max(this.bones,skinned.skeleton.bones.length);
       }
     });
     if(!skinMeshes||!gltf.scene.getObjectByName('Umbrella_Open'))throw new Error('角色缺少骨骼蒙皮或雨伞');
+    this.characterMeshes=totalMeshes;
+    this.characterSkinnedMeshes=skinMeshes;
     gltf.scene.updateMatrixWorld(true);
+    gltf.scene.traverse(o=>{if((o as THREE.SkinnedMesh).isSkinnedMesh)(o as THREE.SkinnedMesh).skeleton.update();});
     // Keep authored X/Z origin and metre scale; only align evaluated shoe soles to the ground.
     const box=new THREE.Box3().setFromObject(gltf.scene,true);
-    gltf.scene.position.y-=box.min.y;
+    if(Number.isFinite(box.min.y))gltf.scene.position.y-=box.min.y;
     this.actor.add(gltf.scene);
-    const materials=new Set<THREE.Material>();
-    gltf.scene.traverse(o=>{const mesh=o as THREE.Mesh;if(mesh.isMesh)for(const m of Array.isArray(mesh.material)?mesh.material:[mesh.material])materials.add(m);});
-    this.actorMaterials=[...materials].map(material=>({material,opacity:material.opacity,transparent:material.transparent,depthWrite:material.depthWrite}));
+    this.actorMaterials=[...materials].map(material=>({
+      material,
+      opacity:material.opacity,
+      transparent:material.transparent,
+      depthWrite:material.depthWrite,
+      alphaTest:material.alphaTest,
+    }));
+    this.actorFaded=false;
+    this.lastActorFade=-1;
     this.sync();
   }
   render(renderer: THREE.WebGLRenderer) {
@@ -84,40 +192,178 @@ export class RoamScene {
   resize(width: number,height: number) { this.camera.aspect=width/height;this.camera.updateProjectionMatrix();this.controller.input.resize(width,height);
     this.hudCamera.right=width;this.hudCamera.top=height;this.hudCamera.updateProjectionMatrix();this.sync(); }
   tick(seconds: number) {
-    const dt=Math.min(.1,Math.max(0,seconds));this.controller.step(dt);
-    if(this.cycle) {
-      if(this.controller.moving)this.cycle.start();else this.cycle.stop();
-      const before=this.cycle.gaitTime;
-      this.cycle.update(dt*ROAM_SETTINGS.walkTimeScale*(this.controller.moving?Math.min(1,this.controller.actualSpeed/ROAM_SETTINGS.speed):1));
-      this.footsteps.update(before,this.cycle.gaitTime,this.cycle.period,this.controller.actualSpeed*dt,this.controller.moving,this.onFootstep);
+    const dt=Math.min(.1,Math.max(0,seconds));
+    const wasCutsceneActive = this.cutsceneActive;
+    if (!wasCutsceneActive) {
+      this.controller.step(dt);
+      if(this.cycle) {
+        if(this.controller.moving)this.cycle.start();else this.cycle.stop();
+        const before=this.cycle.gaitTime;
+        this.cycle.update(dt*ROAM_SETTINGS.walkTimeScale*(this.controller.moving?Math.min(1,this.controller.actualSpeed/ROAM_SETTINGS.speed):1));
+        this.footsteps.update(before,this.cycle.gaitTime,this.cycle.period,this.controller.actualSpeed*dt,this.controller.moving,this.onFootstep);
+      }
+      if (this.walking&&!this.controller.moving)this.onStopped();this.walking=this.controller.moving;
+    } else {
+      this.controller.input.clear();
+      this.controller.moving=false;
+      this.controller.actualSpeed=0;
+      if (this.walking){this.walking=false;this.onStopped();}
+      if (this.cycle){this.cycle.stop();this.cycle.update(dt*ROAM_SETTINGS.walkTimeScale);}
     }
-    if (this.walking&&!this.controller.moving)this.onStopped();this.walking=this.controller.moving;
+
+    const pos = this.controller.position;
+    const insideNow = Math.abs(pos.x) <= 10.6 && pos.z <= -47.0 && pos.z >= -78.8;
+    const cathFrame = this.cathedralCutscene.step(dt, insideNow);
+    if (cathFrame.openDoorsNeeded) {
+      const opened = this.cathedral.openDoors();
+      if (!opened) this.onDoorOpenStart(true);
+    }
+    if (cathFrame.starStates) {
+      for (let i = 0; i < cathFrame.starStates.length; i++) {
+        this.cathedral.setStarLightNormalized(i, cathFrame.starStates[i].normalized, cathFrame.starStates[i].emissive);
+      }
+    }
+    this.cathedral.setCutsceneOverride(cathFrame.interiorFactorOverride, cathFrame.starBounceScale);
+    if (cathFrame.justFinished) {
+      const saved = this.cathedralCutscene.pose;
+      if (saved) this.controller.restorePose(saved);
+      this.cathedral.setCutsceneOverride(null, null);
+      this.cathedral.setDoorMode('always-open');
+      this.cathedral.setAllStarLightsNormalized(1.0);
+      this.onCutsceneStateChange(this.storm.active);
+    }
+
+    // Doors and audio spatial triggers always follow the character's true world position, never the cutscene camera.
     const zone=this.cathedral.update(dt,this.controller.position);
-    const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.doorOpen}`;
+    const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.doorOpen}|${zone.doorMode}`;
     if(zoneKey!==this.lastZoneKey){this.lastZoneKey=zoneKey;this.onZoneChange(zone);}
+
+    // Pre-7 locked door bump: only when non-cutscene and player walks up to the locked door and actively pushes north into it.
+    if (!wasCutsceneActive && !this.cutsceneActive && !cathFrame.justFinished && zone.doorMode === 'locked' && zone.nearDoor && this.controller.blocked) {
+      const mv = this.controller.input.move;
+      const pushZ = -mv.x * Math.sin(this.controller.yaw) - mv.y * Math.cos(this.controller.yaw);
+      if (Math.abs(this.controller.position.x) <= 2.45 && this.controller.position.z <= -45.8 && pushZ < -0.05) {
+        this.onLockedDoorBump();
+      }
+    }
+
+    if (cathFrame.hallLoopOverride !== this.lastHallLoopOverride) {
+      this.lastHallLoopOverride = cathFrame.hallLoopOverride;
+      this.onHallLoopOverride(cathFrame.hallLoopOverride);
+    }
+    for (const cue of cathFrame.audioCues) this.onCathedralAudioCue(cue);
+
     this.onAudioFrame(dt,this.controller.position,this.controller.yaw,zone);
-    this.night.update(dt,this.controller.position);
-    this.fog.update(dt);this.sky.update();
+
+    const frame=this.storm.step(dt,zone.insideCathedral);
+    for(const cue of frame.audioCues) this.onStormAudioCue(cue);
+    if(frame.justFinished) {
+      const saved=this.storm.pose;
+      if(saved) this.controller.restorePose(saved);
+      this.onCutsceneStateChange(this.cathedralCutscene.active);
+    }
+
+    this.cameraOverridePos = cathFrame.cameraPosition ?? frame.cameraPosition;
+    this.cameraOverrideTarget = cathFrame.cameraTarget ?? frame.cameraTarget;
+
+    const rainCenterOverride = cathFrame.active
+      ? cathFrame.rainCenterOverride
+      : (cathFrame.justFinished ? null : frame.rainCenterOverride);
+    const rainRecenterNeeded = cathFrame.rainRecenterNeeded || frame.rainRecenterNeeded;
+    const umbrellaDryEnabled = cathFrame.active ? cathFrame.umbrellaDryEnabled : frame.umbrellaDryEnabled;
+
+    this.fog.setStormClearing(frame.clearFrontX,frame.fogDensityScale,frame.fogGustBoost,frame.clearWidth);
+    this.fog.update(dt);
+    this.sky.setLightning(frame.lightningIntensity);
+    this.sky.update();
+    this.night.setLightningFlash(frame.lightningIntensity);
+    this.night.setRainIntensity(frame.rainIntensity,umbrellaDryEnabled);
+    if(rainRecenterNeeded) this.night.recenterRain(rainCenterOverride??this.controller.position);
+    this.night.update(dt,this.controller.position,rainCenterOverride??undefined);
+
+    const streetGain = cathFrame.streetRainGain ?? frame.streetRainGain;
+    const umbrellaGain = cathFrame.umbrellaRainGain ?? frame.umbrellaRainGain;
+    const volKey=`${streetGain.toFixed(4)}|${umbrellaGain.toFixed(4)}`;
+    if(volKey!==this.lastRainVolKey){
+      this.lastRainVolKey=volKey;
+      this.onRainVolumes(streetGain,umbrellaGain);
+    }
     this.sync();
   }
   suspend(){this.controller.input.clear();this.footsteps.reset();this.walking=false;this.cycle?.stop(0);this.onStopped();}
   private sync() {
+    this.stickBase.visible=!this.cutsceneActive;
     const stick=this.controller.input.stick;this.stickBase.position.set(stick.x,this.hudCamera.top-stick.y,0);this.stickKnob.position.set(stick.dx,-stick.dy,0);
-    const fade=THREE.MathUtils.clamp((this.controller.distance-.2)/.9,.12,1);
-    for(const m of this.actorMaterials){
-      const transparent=fade<1||m.transparent;
-      if(m.material.transparent!==transparent){m.material.transparent=transparent;m.material.needsUpdate=true;}
-      m.material.opacity=m.opacity*fade;m.material.depthWrite=fade<1?false:m.depthWrite;
+    // Defensive hide: if Audrey stands near the cathedral plaza (z < -30) when the 7th cutscene cuts to plaza/nave camera, hide actor so she never photobombs the shot, then restore cleanly.
+    const hideActorInPlaza = this.cathedralCutscene.active && !!this.cameraOverridePos && this.controller.position.z < -30;
+    this.actor.visible = !hideActorInPlaza;
+    const dist = this.cameraOverridePos ? Infinity : this.controller.distance;
+    if (this.actorFaded) {
+      if (dist >= 0.78) this.actorFaded = false;
+    } else if (dist < 0.72) {
+      this.actorFaded = true;
+    }
+    const fade = this.actorFaded ? THREE.MathUtils.clamp((dist - 0.18) / 0.54, 0.12, 1) : 1;
+    if (Math.abs(fade - this.lastActorFade) > 1e-4) {
+      this.lastActorFade = fade;
+      const fading = fade < 0.999;
+      for (const m of this.actorMaterials) {
+        const transparent = fading || m.transparent;
+        if (m.material.transparent !== transparent) {
+          m.material.transparent = transparent;
+          m.material.needsUpdate = true;
+        }
+        m.material.opacity = m.opacity * fade;
+        m.material.depthWrite = fading ? false : m.depthWrite;
+        m.material.alphaTest = m.alphaTest;
+      }
     }
     this.actor.position.copy(this.controller.position);this.actor.rotation.y=this.controller.heading;
-    this.camera.position.copy(this.controller.cameraPosition);this.camera.lookAt(this.controller.target);
+    if(this.cameraOverridePos&&this.cameraOverrideTarget){
+      this.camera.position.copy(this.cameraOverridePos);
+      this.camera.lookAt(this.cameraOverrideTarget);
+    }else{
+      this.camera.position.copy(this.controller.cameraPosition);
+      this.camera.lookAt(this.controller.target);
+    }
   }
-  report() { return { ...this.controller.report(),cycle:this.cycle?.report(),bones:this.bones,streetLoaded:!!this.street,cathedralLoaded:!!this.cathedralRoot,cathedral:this.cathedral.report(),characterLoaded:!!this.character,collisionSource:this.controller.world.sourceHash,
-    atmosphere:{...this.night.report(),fogEnabled:true,groundFog:this.fog.report(),sky:this.sky.report()},footsteps:{contacts:this.footsteps.count,lastFoot:this.footsteps.lastFoot} }; }
+  report() {
+    return {
+      ...this.controller.report(),
+      activeCamera: this.camera.position.toArray().map(n => +n.toFixed(3)),
+      cameraCutsceneActive: !!this.cameraOverridePos,
+      cutsceneActive: this.cutsceneActive,
+      actorVisible: this.actor.visible,
+      storm: this.storm.report(),
+      cathedralCutscene: this.cathedralCutscene.report(),
+      cycle: this.cycle?.report(),
+      bones: this.bones,
+      characterStats: {
+        meshes: this.characterMeshes,
+        skinnedMeshes: this.characterSkinnedMeshes,
+        materials: this.actorMaterials.length,
+        bones: this.bones,
+        fade: this.lastActorFade < 0 ? 1 : +this.lastActorFade.toFixed(3),
+      },
+      streetLoaded: !!this.street,
+      cathedralLoaded: !!this.cathedralRoot,
+      cathedral: this.cathedral.report(),
+      characterLoaded: !!this.character,
+      collisionSource: this.controller.world.sourceHash,
+      atmosphere: {
+        ...this.night.report(),
+        weatherMode: this.storm.mode,
+        fogEnabled: !this.fog.isCleared,
+        groundFog: this.fog.report(),
+        sky: this.sky.report(),
+      },
+      footsteps: { contacts: this.footsteps.count, lastFoot: this.footsteps.lastFoot },
+    };
+  }
   dispose() {
     this.controller.input.clear();this.mixer?.stopAllAction();if(this.character)this.mixer?.uncacheRoot(this.character);
     this.cathedral.dispose();this.fog.dispose();this.sky.dispose();
-    releaseObject(this.scene);releaseObject(this.hud);this.scene.clear();this.hud.clear();this.actorMaterials=[];this.cycle=undefined;this.mixer=undefined;this.character=undefined;this.street=undefined;this.cathedralRoot=undefined;
+    releaseObject(this.scene);releaseObject(this.hud);this.scene.clear();this.hud.clear();this.actorMaterials=[];this.actorFaded=false;this.lastActorFade=-1;this.characterMeshes=0;this.characterSkinnedMeshes=0;this.bones=0;this.cycle=undefined;this.mixer=undefined;this.character=undefined;this.street=undefined;this.cathedralRoot=undefined;
   }
 }
 export function releaseObject(root: THREE.Object3D) {
@@ -129,6 +375,6 @@ export function releaseObject(root: THREE.Object3D) {
     if((mesh as THREE.SkinnedMesh).isSkinnedMesh)skeletons.add((mesh as THREE.SkinnedMesh).skeleton);
   });
   for(const m of materials){for(const value of Object.values(m))if(value?.isTexture)textures.add(value);m.dispose();}
-  for(const t of textures){t.dispose();(t.source.data as {close?:()=>void}|undefined)?.close?.();}
+  for(const t of textures){t.dispose();(t.source?.data as {close?:()=>void}|undefined)?.close?.();}
   for(const g of geometries)g.dispose();for(const s of skeletons)s.dispose();
 }

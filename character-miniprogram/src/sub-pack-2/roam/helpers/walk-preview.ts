@@ -8,7 +8,6 @@ import { MODEL_ASSETS, type ModelAsset } from '../assets/model-assets';
 import { ModelFileCache } from './model-file-cache';
 import { RoamAudio } from './roam-audio';
 import { SceneAudio } from './scene-audio';
-import { NIGHT } from './rainy-night-settings';
 
 /** Existing native page entry, now hosting third-person street exploration. */
 export class WalkPreview {
@@ -47,20 +46,33 @@ export class WalkPreview {
       const cathedral=await this.loadGLB(MODEL_ASSETS.cathedral);if(this.disposed)return;this.runtime.addCathedral(cathedral);
       this.update({stage:'正在加载奥黛丽与持伞动作',detail:'准备南巷出生点'});
       const character=await this.loadGLB(MODEL_ASSETS.character);if(this.disposed)return;this.runtime.addCharacter(character);
-      try { this.audio=new RoamAudio(); }
+      try {
+        this.audio=new RoamAudio();
+        // Opening weather has fog only: silence rain loops until the 3rd-clue storm cutscene brings rain.
+        this.audio.setVolumes(0,0);
+      }
       catch(error){this.audioError=error instanceof Error?error.message:JSON.stringify(error);console.warn('[Backlund audio]',this.audioError);}
       try { this.sceneAudio=new SceneAudio(); }
       catch(error){console.warn('[Backlund scene audio]',error instanceof Error?error.message:JSON.stringify(error));}
       if(this.disposed)return;this.runtime.onFootstep=foot=>this.audio?.step(foot);this.runtime.onStopped=()=>this.audio?.stopSteps();
-      this.runtime.onDoorOpenStart=()=>this.sceneAudio?.playDoorOpen();
+      this.runtime.onDoorOpenStart=cutscene=>this.sceneAudio?.playDoorOpen(cutscene);
+      this.runtime.onLockedDoorBump=()=>this.sceneAudio?.playLockedDoorBump();
       this.runtime.onAudioFrame=(dt,pos,yaw,zone)=>this.sceneAudio?.update(dt,pos,yaw,zone.insideCathedral);
+      this.runtime.onStormAudioCue=cue=>{this.sceneAudio?.playStormTrack(cue);};
+      this.runtime.onCathedralAudioCue=cue=>{
+        if(cue==='H02') this.sceneAudio?.playStarChime();
+        else if(cue==='H03') this.sceneAudio?.playAltarResonance();
+      };
+      this.runtime.onHallLoopOverride=gain=>this.sceneAudio?.setHallLoopOverride(gain);
+      this.runtime.onRainVolumes=(street,umbrella)=>this.audio?.setVolumes(street,umbrella);
+      this.runtime.onCutsceneStateChange=active=>this.sceneAudio?.setCluesSuspended(active);
+      if(this.sceneAudio){
+        this.sceneAudio.onStormCutsceneTrigger=clueId=>{this.runtime.triggerStormCutscene(clueId);};
+        this.sceneAudio.onCathedralCutsceneTrigger=clueId=>{this.runtime.triggerCathedralCutscene(clueId);};
+      }
       this.runtime.onZoneChange=zone=>{
         this.update({insideCathedral:zone.insideCathedral});
         this.sceneAudio?.setInsideCathedral(zone.insideCathedral);
-        if(this.audio){
-          if(zone.insideCathedral)this.audio.setVolumes(NIGHT.audio.streetVolume*.28,0);
-          else this.audio.setVolumes(NIGHT.audio.streetVolume,NIGHT.audio.umbrellaVolume);
-        }
       };
       this.ready=true;this.update({stage:'南巷 → 街角 → 圣赛缪尔教堂',detail:'左侧摇杆移动 · 右侧拖动视角',loading:false});
       this.renderOnce();if(this.visible)this.resume();
@@ -99,7 +111,7 @@ export class WalkPreview {
     }catch(error){this.fail(error);}
   };
   forwardEvent(event:WechatMiniprogram.TouchEvent) {
-    if(!this.ready||!this.visible)return;
+    if(!this.ready||!this.visible||this.runtime.cutsceneActive)return;
     const rect=this.canvas!.canvas.getBoundingClientRect();
     const local=(t: Finger):Finger=>({identifier:t.identifier,clientX:t.x??((t.clientX??t.pageX??0)-rect.left),clientY:t.y??((t.clientY??t.pageY??0)-rect.top)});
     this.runtime.controller.input.handle({type:event.type,touches:Array.from(event.touches).map(local),changedTouches:Array.from(event.changedTouches).map(local)});

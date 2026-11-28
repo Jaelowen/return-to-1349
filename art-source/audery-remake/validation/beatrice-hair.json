@@ -1,0 +1,164 @@
+{
+  "model": "reference/models/curly-hair-1-beatrice-character-hair-free/source/Hair - Beatrice (Free) by continuumreed/beatricehair.fbx",
+  "archive": "curly-hair-1-beatrice-character-hair-free.zip",
+  "archive_sha256": "48681c60287cae34b14e7ef2d89dd047e5e05550faa5710952cae27844920a88",
+  "files_match_original_zip": true,
+  "fbx_version": 7400,
+  "meshes": [
+    {
+      "name": "24_-body2.body2_0.3_0_0.004",
+      "vertices": 761,
+      "polygons": 700,
+      "triangles": 1400,
+      "uv": true
+    },
+    {
+      "name": "24_-body2.body2_0.3_0_0.011",
+      "vertices": 22458,
+      "polygons": 18895,
+      "triangles": 37850,
+      "uv": true
+    }
+  ],
+  "rig_nodes": [],
+  "texture_references": [
+    "beatricehair_diff.png",
+    "beatricehair_norm.png",
+    "beatricehaircap_diff.png",
+    "beatricehaircap_norm.png",
+    "hair_env2.jpg",
+    "light4.png"
+  ],
+  "images": {
+    "textures/beatricehaircap_diff.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "textures/beatricehair_diff.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "textures/internal_ground_ao_texture.jpeg": {
+      "size": [
+        512,
+        512
+      ],
+      "mode": "RGB",
+      "alpha_range": null
+    },
+    "textures/beatricehaircap_norm.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "textures/beatricehair_norm.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehaircap_diff.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehair_diff.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/light4.png": {
+      "size": [
+        11,
+        10
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        38,
+        38
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehaircap_norm.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehair_norm.png": {
+      "size": [
+        2048,
+        2048
+      ],
+      "mode": "RGBA",
+      "alpha_range": [
+        0,
+        255
+      ]
+    },
+    "source/Hair - Beatrice (Free) by continuumreed/hair_env2.jpg": {
+      "size": [
+        64,
+        512
+      ],
+      "mode": "RGB",
+      "alpha_range": null
+    }
+  },
+  "sha256": {
+    "textures/beatricehaircap_diff.png": "62a0e07c2065961e2b17f094949974c7980a55e8af758949204ded13154cf0e4",
+    "textures/beatricehair_diff.png": "c75d723bbe0ed3e0dfa0e1efdd7a15709a9b3b10dfe190a6525f5caedf36b926",
+    "textures/internal_ground_ao_texture.jpeg": "33f43c95de8f7c5a330f2881ab9a6ad25065a79752c300ba05be8b5354dff581",
+    "textures/beatricehaircap_norm.png": "d2f82fa8c842ba78948866db2caadd09c64b002eba4f8171589b323cd74d252d",
+    "textures/beatricehair_norm.png": "4fe7b28e40b867efbf6ca50427e23c0bcee6e2dada6fbc56ef0dfeed1f4b1b1a",
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehaircap_diff.png": "67a599e572fc23b815270f5bfa5b96a236aed4e8bc1c9a9067285b7a671fafbd",
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehair_diff.png": "6c0ba8a4a1dd73aed341017d7db008b725bbed5282772e59c9134225d9e9f407",
+    "source/Hair - Beatrice (Free) by continuumreed/light4.png": "dbe5e6d7939ffe37dac31237e58af65bc2a12b242e0bf0af1557d64ad6abcff1",
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehaircap_norm.png": "be850124a06ac2a05f45498dcde31ccb4964f1ae34e8559950481926182ea4ad",
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehair_norm.png": "2569449697559996577d683ffa76add81ff42e82d7f5913a13ebd6c7d5c5688d",
+    "source/Hair - Beatrice (Free) by continuumreed/beatricehair.fbx": "0fe73a73d619590f9de7c0d04b7a943054e9f7d3279ce9aec3a47b8e68004e2f",
+    "source/Hair - Beatrice (Free) by continuumreed/_readme_beatricehair.txt": "4308281bbd4960dbdd01800a26253d7df74760e3d00841876915f387a14d9e26",
+    "source/Hair - Beatrice (Free) by continuumreed/hair_env2.jpg": "faa8f032e1b8f422fc161efcb695e29b362420739620b6d8c879153c1a030421"
+  }
+}

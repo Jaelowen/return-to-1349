@@ -1,0 +1,29 @@
+{
+  "time": "2026-11-27T14:49+08:00",
+  "phase": 1,
+  "retained_media_or_model_files_under_reference": 46,
+  "identical_reference_files": 0,
+  "catalogue_records": 72,
+  "local_markdown_links_checked": true,
+  "reference_images": "Pillow load() completed",
+  "video_full_decode": {
+    "reference/official/tea/afternoon-tea.mp4": "FFmpeg exit 0",
+    "reference/official/game-3d/justice-pv.mp4": "FFmpeg exit 0"
+  },
+  "blender_check": "BLEND file blocks and image payload inspection only",
+  "game_turnaround_seconds": [
+    130.0,
+    130.85,
+    131.4,
+    132.2,
+    135.0
+  ],
+  "game_turnaround_dimensions": [
+    3840,
+    2160
+  ],
+  "required_manual_downloads": 0,
+  "optional_model_packages": 2,
+  "optional_packages_received": 1,
+  "optional_manual_downloads_remaining": 1
+}

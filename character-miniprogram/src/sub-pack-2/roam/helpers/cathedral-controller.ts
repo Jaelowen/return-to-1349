@@ -37,6 +37,7 @@ interface StarLightUnit {
   mesh: THREE.Mesh;
   material: THREE.MeshStandardMaterial;
   baseEmissive: number;
+  normalizedIntensity: number;
   targetIntensity: number;
   shaft: THREE.Mesh;
   shaftMat: THREE.ShaderMaterial;
@@ -96,7 +97,7 @@ export class CathedralController {
   private openAction?: THREE.AnimationAction;
   private closeAction?: THREE.AnimationAction;
   private clipDuration = 1.875;
-  private doorMode: CathedralDoorMode = 'auto-open';
+  private doorMode: CathedralDoorMode = 'locked';
   private activeClip: 'none' | 'open' | 'close' = 'none';
   private doorTargetOpen = false;
   private openProgress = 0;
@@ -107,19 +108,21 @@ export class CathedralController {
   private starLights: StarLightUnit[] = [];
   private lightsGroup = new THREE.Group();
   private exteriorLights: { light: THREE.PointLight; maxIntensity: number; interiorFloor: number }[] = [];
-  private sanctuaryLights: { light: THREE.PointLight; maxIntensity: number }[] = [];
+  private sanctuaryLights: { light: THREE.PointLight; maxIntensity: number; isStarBounce: boolean }[] = [];
   private rimInteriorUniform = { value: 0 };
   private rimMaterialCount = 0;
   private geometries: THREE.BufferGeometry[] = [];
   private materials: THREE.Material[] = [];
   private interiorFactor = 0;
+  private cutsceneInteriorOverride: number | null = null;
+  private cutsceneStarBounceOverride: number | null = null;
   onDoorOpenStart?: () => void;
   private state: CathedralZoneState = {
     insideCathedral: false,
     nearDoor: false,
     doorState: 'closed',
     doorOpen: false,
-    doorMode: 'auto-open',
+    doorMode: 'locked',
   };
 
   private applyMoonlightRim(root: THREE.Object3D) {
@@ -216,8 +219,9 @@ export class CathedralController {
       const node = gltf.scene.getObjectByName(sname) as THREE.Mesh | undefined;
       if (!node || !node.isMesh) continue;
       const mat = (Array.isArray(node.material) ? node.material[0] : node.material) as THREE.MeshStandardMaterial;
-      const baseEmissive = 1.4;
-      mat.emissiveIntensity = baseEmissive;
+      const baseEmissive = 1.75;
+      // Pre-7th-clue state: all 7 StarLight apertures start fully dark (0.0, no shafts) so no white dots peek through the closed door seam.
+      mat.emissiveIntensity = 0;
 
       const worldPos = new THREE.Vector3();
       node.getWorldPosition(worldPos);
@@ -283,7 +287,8 @@ export class CathedralController {
         mesh: node,
         material: mat,
         baseEmissive,
-        targetIntensity: baseEmissive,
+        normalizedIntensity: 0,
+        targetIntensity: 0,
         shaft,
         shaftMat,
       });
@@ -305,19 +310,19 @@ export class CathedralController {
       this.exteriorLights.push({ light: pt, maxIntensity, interiorFloor });
     }
 
-    const lightSpecs: [string, number, [number, number, number], number, number][] = [
-      ['Sanctuary_StarBounce', 0xc8dcff, [0, 8.8, 31.5], 24, 28],
-      ['Altar_Candelabra_W', 0xffbe73, [-2.6, 2.8, 33.2], 6.5, 11.5],
-      ['Altar_Candelabra_E', 0xffbe73, [2.6, 2.8, 33.2], 6.5, 11.5],
-      ['Nave_Quiet_Bounce', 0xb5c9e8, [0, 8.4, 17.5], 23, 28],
+    const lightSpecs: [string, number, [number, number, number], number, number, boolean][] = [
+      ['Sanctuary_StarBounce', 0xc8dcff, [0, 8.8, 31.5], 24, 28, true],
+      ['Altar_Candelabra_W', 0xffbe73, [-2.6, 2.8, 33.2], 6.5, 11.5, false],
+      ['Altar_Candelabra_E', 0xffbe73, [2.6, 2.8, 33.2], 6.5, 11.5, false],
+      ['Nave_Quiet_Bounce', 0xb5c9e8, [0, 8.4, 17.5], 23, 28, true],
     ];
-    for (const [lname, color, [bx, bz, by], maxIntensity, range] of lightSpecs) {
+    for (const [lname, color, [bx, bz, by], maxIntensity, range, isStarBounce] of lightSpecs) {
       // Convert cathedral-local Blender (bx, by, bz) -> local glTF (bx, bz, -by)
       const pt = new THREE.PointLight(color, 0, range, 2);
       pt.name = lname;
       pt.position.set(bx, bz, -by);
       this.lightsGroup.add(pt);
-      this.sanctuaryLights.push({ light: pt, maxIntensity });
+      this.sanctuaryLights.push({ light: pt, maxIntensity, isStarBounce });
     }
     gltf.scene.add(this.lightsGroup);
 
@@ -395,15 +400,70 @@ export class CathedralController {
     return this.doorTargetOpen ? this.closeDoors(playerPos) : this.openDoors();
   }
 
+  /**
+   * Cutscene lighting override so interior lights, rim shaders, and volumetric shafts respond
+   * smoothly when the camera glides into the nave while Audrey remains outdoors on the street.
+   */
+  setCutsceneOverride(interiorFactor: number | null, starBounceScale: number | null = null) {
+    this.cutsceneInteriorOverride = interiorFactor === null ? null : THREE.MathUtils.clamp(interiorFactor, 0, 1);
+    this.cutsceneStarBounceOverride = starBounceScale === null ? null : THREE.MathUtils.clamp(starBounceScale, 0, 1);
+    if (this.cutsceneInteriorOverride !== null) {
+      this.interiorFactor = this.cutsceneInteriorOverride;
+      this.applyLightingAndShafts();
+    }
+  }
+
+  setStarLightNormalized(index: number, normalized: number, emissiveIntensity?: number) {
+    const unit = this.starLights[index];
+    if (!unit) return;
+    unit.normalizedIntensity = THREE.MathUtils.clamp(normalized, 0, 1);
+    unit.targetIntensity = emissiveIntensity !== undefined
+      ? Math.max(0, emissiveIntensity)
+      : unit.normalizedIntensity * unit.baseEmissive;
+    unit.material.emissiveIntensity = unit.targetIntensity;
+    this.applyLightingAndShafts();
+  }
+
+  setAllStarLightsNormalized(normalized: number) {
+    for (let i = 0; i < this.starLights.length; i++) this.setStarLightNormalized(i, normalized);
+  }
+
   setStarLightIntensity(index: number, intensity: number) {
     const unit = this.starLights[index];
     if (!unit) return;
     unit.targetIntensity = Math.max(0, intensity);
+    unit.normalizedIntensity = THREE.MathUtils.clamp(unit.targetIntensity / Math.max(0.01, unit.baseEmissive), 0, 1);
     unit.material.emissiveIntensity = unit.targetIntensity;
+    this.applyLightingAndShafts();
   }
 
   setAllStarLights(intensity: number) {
     for (let i = 0; i < this.starLights.length; i++) this.setStarLightIntensity(i, intensity);
+  }
+
+  private applyLightingAndShafts() {
+    this.rimInteriorUniform.value = this.interiorFactor;
+    const avgStarNorm = this.starLights.length > 0
+      ? this.starLights.reduce((acc, u) => acc + u.normalizedIntensity, 0) / this.starLights.length
+      : 1;
+    const starBounce = this.cutsceneStarBounceOverride !== null ? this.cutsceneStarBounceOverride : avgStarNorm;
+
+    for (const { light, maxIntensity, interiorFloor } of this.exteriorLights) {
+      light.intensity = maxIntensity * THREE.MathUtils.lerp(1.0, interiorFloor, this.interiorFactor);
+    }
+    for (const { light, maxIntensity, isStarBounce } of this.sanctuaryLights) {
+      light.intensity = maxIntensity * this.interiorFactor * (isStarBounce ? starBounce : 1.0);
+    }
+    for (const unit of this.starLights) {
+      const n = unit.normalizedIntensity;
+      if (n <= 0.0001) {
+        unit.shaftMat.uniforms.uOpacity.value = 0;
+      } else {
+        const extraGlow = Math.max(0, unit.targetIntensity / Math.max(0.01, unit.baseEmissive) - 1.0);
+        const shaftScale = n * (1.0 + extraGlow * 0.35);
+        unit.shaftMat.uniforms.uOpacity.value = shaftScale * (0.18 + 0.82 * this.interiorFactor);
+      }
+    }
   }
 
   getAnchors(): Record<string, [number, number, number]> {
@@ -444,25 +504,17 @@ export class CathedralController {
     this.world?.setCathedralDoorsOpen(doorsPassable);
 
     const insideCathedral = Math.abs(playerPos.x) <= 10.6 && playerPos.z <= -47.0 && playerPos.z >= -78.8;
-    const nearApproach = Math.abs(playerPos.x) <= 10.6 && playerPos.z <= -40.5 && playerPos.z > -47.0;
-    const approachT = nearApproach ? THREE.MathUtils.clamp((-40.5 - playerPos.z) / 6.5, 0, 1) : 0;
-    const doorReveal = Math.max(0.16, this.openProgress);
-    const targetFactor = insideCathedral ? 1.0 : nearApproach ? 0.62 * approachT * doorReveal : 0.0;
-    const step = 1 - Math.exp(-3.5 * Math.max(dt, 0));
-    this.interiorFactor += (targetFactor - this.interiorFactor) * (dt > 0 ? step : 1);
-    this.rimInteriorUniform.value = this.interiorFactor;
-
-    for (const { light, maxIntensity, interiorFloor } of this.exteriorLights) {
-      light.intensity = maxIntensity * THREE.MathUtils.lerp(1.0, interiorFloor, this.interiorFactor);
+    if (this.cutsceneInteriorOverride !== null) {
+      this.interiorFactor = this.cutsceneInteriorOverride;
+    } else {
+      const nearApproach = Math.abs(playerPos.x) <= 10.6 && playerPos.z <= -40.5 && playerPos.z > -47.0;
+      const approachT = nearApproach ? THREE.MathUtils.clamp((-40.5 - playerPos.z) / 6.5, 0, 1) : 0;
+      const doorReveal = Math.max(0.16, this.openProgress);
+      const targetFactor = insideCathedral ? 1.0 : nearApproach ? 0.62 * approachT * doorReveal : 0.0;
+      const step = 1 - Math.exp(-3.5 * Math.max(dt, 0));
+      this.interiorFactor += (targetFactor - this.interiorFactor) * (dt > 0 ? step : 1);
     }
-    for (const { light, maxIntensity } of this.sanctuaryLights) {
-      light.intensity = maxIntensity * this.interiorFactor;
-    }
-    for (const unit of this.starLights) {
-      const normalized = unit.targetIntensity / Math.max(0.01, unit.baseEmissive);
-      const shaftScale = Math.min(normalized, 1.0 + Math.max(0, normalized - 1.0) * 0.45);
-      unit.shaftMat.uniforms.uOpacity.value = shaftScale * (0.18 + 0.82 * this.interiorFactor);
-    }
+    this.applyLightingAndShafts();
 
     const doorState: CathedralZoneState['doorState'] = this.openProgress >= 0.99
       ? 'open'
@@ -482,11 +534,20 @@ export class CathedralController {
       sitePos: SITE_POS.toArray(),
       hasDoors: !!(this.doorLeft && this.doorRight),
       starLightsCount: this.starLights.length,
+      starLights: this.starLights.map(u => ({
+        name: u.name,
+        normalized: +u.normalizedIntensity.toFixed(3),
+        emissive: +u.targetIntensity.toFixed(3),
+        shaftOpacity: +u.shaftMat.uniforms.uOpacity.value.toFixed(3),
+      })),
       anchorsCount: this.anchors.size,
       exteriorMoonLights: this.exteriorLights.length,
+      exteriorLightIntensities: Object.fromEntries(this.exteriorLights.map(e => [e.light.name, +e.light.intensity.toFixed(2)])),
       interiorMoonLights: this.sanctuaryLights.length,
+      interiorLightIntensities: Object.fromEntries(this.sanctuaryLights.map(e => [e.light.name, +e.light.intensity.toFixed(2)])),
       rimMaterials: this.rimMaterialCount,
       interiorFactor: +this.interiorFactor.toFixed(3),
+      cutsceneOverrideActive: this.cutsceneInteriorOverride !== null,
       openProgress: +this.openProgress.toFixed(3),
       ...this.state,
     };
@@ -511,6 +572,8 @@ export class CathedralController {
     this.openProgress = 0;
     this.autoOpenedOnce = false;
     this.interiorFactor = 0;
+    this.cutsceneInteriorOverride = null;
+    this.cutsceneStarBounceOverride = null;
     this.state = {
       insideCathedral: false,
       nearDoor: false,

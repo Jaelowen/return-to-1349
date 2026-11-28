@@ -19,14 +19,25 @@ export class GroundFog {
   private readonly center = new THREE.Vector2();
   private readonly halfSize = new THREE.Vector2(92, 92);
   private readonly size = new THREE.Vector2();
+  private readonly baseWind = new THREE.Vector2(settings.wind[0], settings.wind[1]);
+  private readonly curVel = new THREE.Vector2();
+  private readonly windTravel = new THREE.Vector2();
+  private billowTime = 0;
+  private rollTime = 0;
+  private alongPhase = 0;
+  private effSpeed = settings.speed;
+  private effRoll = settings.roll;
   private readonly uniforms = {
     sceneDepth: { value: null as THREE.DepthTexture | null },
     noiseField: { value: null as THREE.Data3DTexture | null },
     worldFromView: { value: new THREE.Matrix4() }, viewFromClip: { value: new THREE.Matrix4() },
     center: { value: this.center }, halfSize: { value: this.halfSize },
     ground: { value: settings.ground }, height: { value: settings.height }, edgeFade: { value: settings.edgeFade },
-    wind: { value: new THREE.Vector2() }, speed: { value: settings.speed }, roll: { value: settings.roll },
+    wind: { value: new THREE.Vector2() }, windTravel: { value: this.windTravel },
+    speed: { value: settings.speed }, roll: { value: settings.roll },
+    billowTime: { value: 0 }, rollTime: { value: 0 }, alongPhase: { value: 0 },
     density: { value: settings.density }, steps: { value: settings.steps }, fogTime: { value: 0 },
+    clearFrontX: { value: -1000 }, clearWidth: { value: 24 },
     fogColor: { value: new THREE.Color(settings.color) },
     lamps: { value: NIGHT.lamps.map(l => new THREE.Vector3(l.x, l.y, l.z)) },
     sceneColor: { value: null as THREE.Texture | null }, fogLayer: { value: null as THREE.Texture | null },
@@ -39,6 +50,11 @@ export class GroundFog {
   private readonly triangle = new THREE.Mesh(new THREE.BufferGeometry(), this.volume);
   private targets?: ReturnType<typeof makeTargets>;
   private byteOnly = false;
+  private densityScale = 1;
+  private gustBoost = 0;
+  private clearFrontX = -1000;
+  private clearWidth = 24;
+  private cleared = false;
 
   constructor() {
     this.triangle.geometry.setAttribute('position', new THREE.Float32BufferAttribute([-1,-1,0, 3,-1,0, -1,3,0], 3));
@@ -63,18 +79,70 @@ export class GroundFog {
     this.halfSize.set((bounds.max.x-bounds.min.x)/2+margin, (bounds.max.z-bounds.min.z)/2+margin);
   }
 
-  update(seconds: number) {
+  /** Drive west-to-east storm clearing front, gust turbulence, and global density fade. */
+  setStormClearing(clearFrontX: number, densityScale: number, gustBoost = 0, clearWidth = 24) {
+    this.clearFrontX = clearFrontX;
+    this.clearWidth = Math.max(2, clearWidth);
+    this.densityScale = Math.max(0, Math.min(1, densityScale));
+    this.gustBoost = Math.max(0, Math.min(1, gustBoost));
+    const nowCleared = this.densityScale <= 0.0005;
+    if (nowCleared && !this.cleared) {
+      this.cleared = true;
+      this.releaseTargets();
+    } else if (!nowCleared) {
+      this.cleared = false;
+    }
+    this.syncUniforms();
+  }
+
+  get isCleared() { return this.cleared; }
+  get effectiveDensity() { return this.cleared ? 0 : settings.density * this.densityScale; }
+
+  private updateFlow() {
+    this.baseWind.set(settings.wind[0], settings.wind[1]);
+    if (this.baseWind.lengthSq() < 1e-6) this.baseWind.set(-1, 0);
+    else this.baseWind.normalize();
+    // Keep geometric stretch/overturn axis fixed at baseWind; smoothly blend advection velocity
+    // from ambient westward drift (baseWind * speed) to eastward storm gust (+5.2, 0) m/s.
+    const g = this.gustBoost;
+    this.curVel.set(
+      this.baseWind.x * settings.speed * (1 - g) + 5.2 * g,
+      this.baseWind.y * settings.speed * (1 - g),
+    );
+    this.effSpeed = this.curVel.length();
+    this.effRoll = settings.roll + g * 0.55;
+  }
+
+  private syncUniforms() {
+    this.updateFlow();
     const u = this.uniforms;
-    u.fogTime.value += seconds;
-    u.wind.value.set(settings.wind[0], settings.wind[1]).normalize();
-    u.speed.value = settings.speed;
-    u.roll.value = settings.roll;
+    u.wind.value.copy(this.baseWind);
+    u.speed.value = this.effSpeed;
+    u.roll.value = this.effRoll;
+    u.billowTime.value = this.billowTime;
+    u.rollTime.value = this.rollTime;
+    u.alongPhase.value = this.alongPhase;
     u.ground.value = settings.ground;
     u.height.value = Math.max(.05, settings.height);
-    u.density.value = settings.density;
+    u.density.value = this.effectiveDensity;
     u.edgeFade.value = settings.edgeFade;
+    u.clearFrontX.value = this.clearFrontX;
+    u.clearWidth.value = this.clearWidth;
     u.steps.value = Math.max(1, Math.round(settings.steps));
     u.fogColor.value.set(settings.color);
+  }
+
+  update(seconds: number) {
+    this.updateFlow();
+    if (!this.cleared && seconds > 0) {
+      this.uniforms.fogTime.value += seconds;
+      this.windTravel.x += this.curVel.x * seconds;
+      this.windTravel.y += this.curVel.y * seconds;
+      this.billowTime += seconds * (0.09 + 0.17 * this.effSpeed);
+      this.rollTime += seconds * this.effRoll;
+      this.alongPhase += seconds * this.curVel.dot(this.baseWind);
+    }
+    this.syncUniforms();
   }
 
   private ensureTargets(renderer: THREE.WebGLRenderer) {
@@ -110,6 +178,11 @@ export class GroundFog {
   }
 
   render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
+    // Once city fog density reaches zero, bypass the volumetric render passes completely.
+    if (this.cleared || this.uniforms.density.value <= 0) {
+      renderer.render(scene, camera);
+      return;
+    }
     const previous = renderer.getRenderTarget();
     try {
       const targets = this.ensureTargets(renderer);
@@ -132,11 +205,27 @@ export class GroundFog {
 
   report() {
     const t = this.targets;
-    return { time: this.uniforms.fogTime.value, steps: this.uniforms.steps.value,
-      height: settings.height, density: settings.density, speed: settings.speed, color: settings.color,
+    return {
+      time: this.uniforms.fogTime.value,
+      steps: this.uniforms.steps.value,
+      height: settings.height,
+      density: +this.effectiveDensity.toFixed(4),
+      densityScale: +this.densityScale.toFixed(4),
+      clearFrontX: +this.clearFrontX.toFixed(2),
+      cleared: this.cleared,
+      renderSkipped: this.cleared || this.uniforms.density.value <= 0,
+      speed: +this.uniforms.speed.value.toFixed(2),
+      velocity: [+this.curVel.x.toFixed(3), +this.curVel.y.toFixed(3)],
+      windTravel: [+this.windTravel.x.toFixed(4), +this.windTravel.y.toFixed(4)],
+      billowTime: +this.billowTime.toFixed(4),
+      rollTime: +this.rollTime.toFixed(4),
+      alongPhase: +this.alongPhase.toFixed(4),
+      color: settings.color,
       format: t ? (t.scene.texture.type === THREE.HalfFloatType ? 'RGBA16F' : 'RGBA8') : null,
-      resolution: t && [t.fog.width, t.fog.height], sceneResolution: t && [t.scene.width, t.scene.height],
-      coverage: { center: this.center.toArray(), halfSize: this.halfSize.toArray(), edgeFade: settings.edgeFade } };
+      resolution: t && [t.fog.width, t.fog.height],
+      sceneResolution: t && [t.scene.width, t.scene.height],
+      coverage: { center: this.center.toArray(), halfSize: this.halfSize.toArray(), edgeFade: settings.edgeFade },
+    };
   }
 
   private releaseTargets() {

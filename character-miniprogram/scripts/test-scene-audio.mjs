@@ -148,7 +148,7 @@ const { SceneAudio, SCENE_AUDIO_ASSETS, SCENE_AUDIO_MAP, RoamScene } = await imp
 const checks = [];
 const check = (name, ok) => { assert.ok(ok, name); checks.push(name); console.log('PASS', name); };
 
-// 1. Verify all 22 active runtime files exist and match byteLength + MD5
+// 1. Verify all 28 active runtime files (22 spatial + 3 storm + D02/H02/H03 cathedral) exist and match byteLength + MD5
 let allMatch = true;
 for (const a of SCENE_AUDIO_ASSETS) {
   const p = resolve(runtimeDir, a.file);
@@ -156,7 +156,7 @@ for (const a of SCENE_AUDIO_ASSETS) {
   const md5 = createHash('md5').update(readFileSync(p)).digest('hex');
   if (st.size !== a.byteLength || md5 !== a.md5) allMatch = false;
 }
-check('All 22 active runtime audio files match catalog byteLength & MD5', SCENE_AUDIO_ASSETS.length === 22 && allMatch);
+check('All 28 active runtime audio files match catalog byteLength & MD5', SCENE_AUDIO_ASSETS.length === 28 && allMatch);
 
 // 2. Verify pairwise spacing of all 10 clues >= 15 m, C01 <-> C09 >= 20 m, and ZERO C-clues in Cathedral/Plaza (z <= -34)
 const clues = SCENE_AUDIO_ASSETS.filter(a => a.category === 'clue');
@@ -175,9 +175,9 @@ check('All 10 clues spaced >= 15m apart, C01/C09 >= 20m, and zero C-clues near C
 // 3. Instantiate SceneAudio, allow async preload/cache to settle
 const sceneAudio = new SceneAudio(true);
 sceneAudio.resume();
-await new Promise(r => setTimeout(r, 120));
+await new Promise(r => setTimeout(r, 140));
 const repInit = sceneAudio.report();
-check('All 22 runtime audio assets download, verify MD5, and cache cleanly', repInit.cache.ready === 22 && repInit.cache.failed === 0 && repInit.loops.A09.loaded && repInit.loops.H01.loaded);
+check('All 28 runtime audio assets download, verify MD5, and cache cleanly', repInit.cache.ready === 28 && repInit.cache.failed === 0 && repInit.loops.A09.loaded && repInit.loops.H01.loaded);
 
 // 4. C01 is a normal clue: silent at spawn (36.5m); walking straight north from spawn to cathedral plaza triggers C01 ONCE at clear volume
 sceneAudio.update(2.0, { x: -2.9, y: 0.16, z: 14 }, 0, false);

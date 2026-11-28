@@ -1,5 +1,5 @@
 {
-  "master_count": 24,
+  "master_count": 25,
   "masters": {
     "A01": {
       "file": "A01_wring_cloth.wav",
@@ -421,6 +421,26 @@
       },
       "edit_range": "Synced to 1.875s Door_Open (loudness-boosted): timber start (0.0s) + iron hinge presence (0.14-1.86s) + wood drag + leaf settle (1.78-1.95s) + stone tail (to 3.15s)"
     },
+    "D02": {
+      "file": "D02_cathedral_door_locked.wav",
+      "metrics": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 8.22,
+        "size_bytes": 394604,
+        "rms_db": -18.17,
+        "peak": 0.7515,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "e6e1a77d42d6435c64a428cbb9ff73abb3ba2a074dc7ce8641d6900dd98e696b",
+        "md5": "f1620584d48863ece1dc863227f4b91b"
+      },
+      "edit_range": "0.00s dark wood thud (qubodup-DoorClose06/01 + light reverb) + 0.32s tts/D02_cathedral_guide.wav (Sulafat, 90-7200Hz, stone_reverb tail=1.35s wet=0.34 decay=1.85, active RMS -16.5 dBFS, peak<=0.85)"
+    },
     "H01": {
       "file": "H01_prayer_hall_ambience_loop.wav",
       "metrics": {
@@ -450,16 +470,16 @@
         "bits_per_sample": 16,
         "duration_sec": 0.75,
         "size_bytes": 36044,
-        "rms_db": -23.0,
-        "peak": 0.2418,
+        "rms_db": -18.31,
+        "peak": 0.46,
         "clipped": false,
         "seam_delta": 0.0,
-        "min_20ms_rms": 0.000763,
+        "min_20ms_rms": 0.00131,
         "full_decode": "passed",
-        "sha256": "58e26fc190b9287cce47f24e4adf727865dccb74bbd99feaa76f65df788b468b",
-        "md5": "90abdb07bf12597ccc659b80e981e493"
+        "sha256": "43bc02bf57c22a04a1a2416580316d083740ccc38df9fea3bd041625b87aa720",
+        "md5": "7766dc33e766a8d8b87aba9c929d09ab"
       },
-      "edit_range": "Crystal, Glass, Red Wine, Tone, Rubbing, Musical_07.wav 0.80-1.55s, 95ms soft attack, damped highs"
+      "edit_range": "M1: Crystal_wine_glass_07.wav 0.80-1.55s base (280-6500Hz) + 0.80-2.30s 2x octave (asetrate=384000, 900-4800Hz) x0.265, 95ms soft attack, -18.2 dBFS peak<=0.46"
     },
     "H03": {
       "file": "H03_altar_resonance.wav",
@@ -470,19 +490,19 @@
         "bits_per_sample": 16,
         "duration_sec": 2.8,
         "size_bytes": 134444,
-        "rms_db": -25.5,
-        "peak": 0.3091,
+        "rms_db": -20.64,
+        "peak": 0.6,
         "clipped": false,
         "seam_delta": 0.0,
         "min_20ms_rms": 5e-06,
         "full_decode": "passed",
-        "sha256": "b3426d61373e05242e83e5636fab7c3914650138978d6f11285ace89caa30557",
-        "md5": "f469060da80af5febd210add96cf1ec0"
+        "sha256": "dabf41fe1f76af4656e34f25cc063fd3f11544468a797cdd803221318f2fff72",
+        "md5": "5e29a5e563fea4e0c0a1f262410fc1cb"
       },
-      "edit_range": "Extended from H02_starlight_chime.wav tail through vaulted stone reverb returning to H01"
+      "edit_range": "M1: Extended from new H02 tail (@0.18s) via stone_reverb(2.35s, wet=0.88, decay=2.4) into H01 stone floor (2.80s, -19.8 dBFS, peak<=0.60)"
     }
   },
-  "runtime_active_22_bytes": 1379012,
+  "runtime_active_25_bytes": 1450859,
   "runtime": {
     "A01": {
       "codec": "mp3",
@@ -862,6 +882,24 @@
       "file": "D01.mp3",
       "relative_path": "art-source/audio/runtime/D01.mp3"
     },
+    "D02": {
+      "codec": "mp3",
+      "sample_rate": 24000,
+      "channels": 1,
+      "bits_per_sample": 0,
+      "duration_sec": 8.28,
+      "size_bytes": 49725,
+      "rms_db": -18.59,
+      "peak": 0.7413,
+      "clipped": false,
+      "seam_delta": 0.0,
+      "min_20ms_rms": 0.0,
+      "full_decode": "passed",
+      "sha256": "9a86041b6310353ad556fcb3b5b2d50b2b671778c23829bda75c42214ba14356",
+      "md5": "f7e4bede2a628ac3edfcda60c760a2ab",
+      "file": "D02.mp3",
+      "relative_path": "art-source/audio/runtime/D02.mp3"
+    },
     "H01": {
       "codec": "pcm_s16le",
       "sample_rate": 22050,
@@ -886,15 +924,15 @@
       "channels": 1,
       "bits_per_sample": 0,
       "duration_sec": 0.816,
-      "size_bytes": 4940,
-      "rms_db": -23.81,
-      "peak": 0.2298,
+      "size_bytes": 4941,
+      "rms_db": -19.12,
+      "peak": 0.4373,
       "clipped": false,
       "seam_delta": 0.0,
-      "min_20ms_rms": 0.0,
+      "min_20ms_rms": 1e-06,
       "full_decode": "passed",
-      "sha256": "31183dfde173197032365767001d3fd8892e6dad6584e5a679b698dd58092379",
-      "md5": "ad6f86d00cbec15375e68ef033b057cc",
+      "sha256": "2e503aaa562a43332b97fe4b9ed5e773f763a34b6115b7bae4034befa5ccba3d",
+      "md5": "fedc589c6ff9191f88cd849893e0178a",
       "file": "H02.mp3",
       "relative_path": "art-source/audio/runtime/H02.mp3"
     },
@@ -904,15 +942,15 @@
       "channels": 1,
       "bits_per_sample": 0,
       "duration_sec": 2.856,
-      "size_bytes": 17180,
-      "rms_db": -26.03,
-      "peak": 0.2936,
+      "size_bytes": 17181,
+      "rms_db": -21.17,
+      "peak": 0.5699,
       "clipped": false,
       "seam_delta": 0.0,
       "min_20ms_rms": 0.0,
       "full_decode": "passed",
-      "sha256": "f2a692329f1f66b39364bcb9180f54450843557776c8338572175d8df62324fb",
-      "md5": "55fb5e37b90021e6bf0c5061a7eddfd6",
+      "sha256": "744c0d5f15ca7384b6214e548ecda9602ec38146c2df28d25ad74b1e31249443",
+      "md5": "84bb2ee8b8f5410610116897cfd90436",
       "file": "H03.mp3",
       "relative_path": "art-source/audio/runtime/H03.mp3"
     }
@@ -923,16 +961,16 @@
       "sample_rate": 24000,
       "channels": 1,
       "bits_per_sample": 16,
-      "duration_sec": 7.4,
-      "size_bytes": 355244,
-      "rms_db": -22.5,
-      "peak": 0.4188,
+      "duration_sec": 7.6,
+      "size_bytes": 364844,
+      "rms_db": -19.0,
+      "peak": 0.7542,
       "clipped": false,
       "seam_delta": 0.0,
-      "min_20ms_rms": 8.6e-05,
+      "min_20ms_rms": 3.6e-05,
       "full_decode": "passed",
-      "sha256": "0466db4df2df51643935bbf1973e59e36a0ada82cc66d86d1731ac1be58f50c9",
-      "md5": "4d932a0c13fbe28ba361ec56adf8a56c"
+      "sha256": "6a122fce7d43285c72238e174234df947a052eb19aaa652d365eb1269351c542",
+      "md5": "24aeb935bca8eb4b65b0f103b860861b"
     },
     "dialogue_in_rain_check.wav": {
       "codec": "pcm_s16le",
@@ -949,6 +987,22 @@
       "full_decode": "passed",
       "sha256": "ffc3f68e848db3f155c42ab27f618bdd1c06c6a0f1c26591f0d392fbab035d27",
       "md5": "88d896941f54fbfd5b5e8accd17cb57f"
+    },
+    "cathedral_cutscene_confirm.wav": {
+      "codec": "pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_sec": 14.0,
+      "size_bytes": 672044,
+      "rms_db": -18.63,
+      "peak": 0.804,
+      "clipped": false,
+      "seam_delta": 0.0,
+      "min_20ms_rms": 8.7e-05,
+      "full_decode": "passed",
+      "sha256": "6708367eb0df93f4217dfee3c142e66fafdb85a5a1acef51974390cb613d295f",
+      "md5": "ae219238ee8458d1c6edb5ef4f18543b"
     }
   }
 }

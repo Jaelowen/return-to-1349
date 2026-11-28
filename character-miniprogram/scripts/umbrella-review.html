@@ -21,7 +21,7 @@ function play(name){if(name==='Idle')stopWalking();else if(name==='Walk')startWa
 function setView(v){view=v;resize()}
 for(const[n,fn]of[['站立撑伞',stopWalking],['持伞行走',startWalking],['正面',()=>setView('front')],['侧面',()=>setView('side')],['四分之三',()=>setView('threeQuarter')],['暂停/继续',()=>paused=!paused]]){const b=document.createElement('button');b.textContent=n;b.onclick=fn;document.querySelector('#buttons').append(b)}
 try{
- const gltf=await new GLTFLoader().loadAsync('/audrey-walk-variants.glb');model=gltf.scene;model.traverse(o=>{if(o.isSkinnedMesh)o.frustumCulled=false});scene.add(model);
+ const gltf=await new GLTFLoader().loadAsync('/audrey-walk-variants.glb');model=gltf.scene;model.traverse(o=>{if(o.isSkinnedMesh)o.frustumCulled=false;if(o.isMesh){for(const m of Array.isArray(o.material)?o.material:[o.material]){if(m.name==='Audrey_Golden_Hair_Cards'){m.transparent=false;m.alphaTest=.25;m.depthWrite=true;m.needsUpdate=true;}else if(m.name==='Audrey_Eyebrows'||m.name==='Audrey_Eyelashes'||m.name==='Audrey_Eye_Wet'){m.depthWrite=false;m.forceSinglePass=true;o.renderOrder=1;}}}});scene.add(model);
  mixer=new T.AnimationMixer(model);for(const clip of gltf.animations)actions[clip.name]=mixer.clipAction(clip).setLoop(T.LoopRepeat,Infinity);mixer.addEventListener('loop',()=>loops++);
  controller=new WalkCycle(mixer,actions);controller.stop(0);mixer.update(0);scene.updateMatrixWorld(true);model.traverse(o=>{if(o.isSkinnedMesh)o.skeleton.update()});
  const posed=new T.Box3().setFromObject(model,true),pc=posed.getCenter(new T.Vector3());model.position.sub(new T.Vector3(pc.x,posed.min.y,pc.z));height=posed.max.y-posed.min.y;resize();

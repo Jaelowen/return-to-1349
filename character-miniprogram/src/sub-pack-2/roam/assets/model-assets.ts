@@ -22,7 +22,7 @@ export const MODEL_ASSETS: Record<'street'|'cathedral'|'character', ModelAsset> 
     byteLength: 6536088, md5: '849711a9ba0b2522f337bb121f870dda',
   },
   character: {
-    id: 'audrey-walk-variants', version: '6153975afb69f4da', url: __WALK_MODEL_URL__,
-    byteLength: 18073824, md5: '0cf9e7ed1ca910e16ef69d37cfee9f8a',
+    id: 'audrey-walk-variants', version: 'b5257d1230c6f25a', url: __WALK_MODEL_URL__,
+    byteLength: 19308396, md5: '9e153163616906a694479101016d531d',
   },
 };

@@ -1,0 +1,63 @@
+{
+  "id": "S01_lord_of_storms",
+  "label": "暴君砾声 (Algenib)",
+  "voice": "Algenib",
+  "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+  "request": {
+    "model": "gemini-3.8-flash-tts",
+    "input": [
+      {
+        "type": "user_input",
+        "content": [
+          {
+            "type": "text",
+            "text": "奇克，你越界了。",
+            "annotations": [
+              {
+                "type": "speech_metadata",
+                "style": "用标准、清晰、充满怒意与霸气的普通话。你是执掌雷霆与飓风的暴君神明“风暴之主”，察觉原初魔女“奇克”触犯底线，自高空降下低沉而令人战栗的斥责。声线粗砺低沉、充满胸腔共振与压抑的暴怒威慑，像雷云将裂前的沉声警告，实声发声、字字如铁、不吞音不模糊。先沉声冷喝出“奇克”（qí-kè，清晰有力），紧接着自然停顿约半秒（约0.5秒，沉默压迫），随后加重语气、威严凌厉地压下“你越界了。”，“越界”（yuè-jiè）二字掷地有声、清晰穿透。只念这六个字，不加任何多余声音。纯干声，无回响、无音乐、无风雷环境音。"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "response_format": {
+      "type": "audio"
+    },
+    "generation_config": {
+      "speech_config": [
+        {
+          "voice": "Algenib"
+        }
+      ]
+    }
+  },
+  "model_reported": "gemini-3.8-flash-tts",
+  "mime_returned": "audio/wav",
+  "sha256": "e571b7c28f65ff123431b6fd969734274c17401121f93e68959bdd7fa31d3e1f",
+  "stats": {
+    "duration_sec": 3.6,
+    "rms_db": -18.15,
+    "peak": 0.849,
+    "regions": [
+      [
+        0.32,
+        1.2
+      ],
+      [
+        1.82,
+        3.18
+      ]
+    ],
+    "gaps": [
+      {
+        "start": 1.2,
+        "end": 1.82,
+        "dur": 0.62
+      }
+    ]
+  },
+  "asset": "S01 风暴之主神谕（“奇克，你越界了。”）",
+  "character": "风暴之主 (Lord of Storms)"
+}

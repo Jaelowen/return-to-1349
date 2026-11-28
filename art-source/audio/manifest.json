@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0.0",
   "project": "重返 1349 (Return to 1349)",
-  "generated_at": "2026-11-23T22:16:42+08:00",
+  "generated_at": "2026-11-28T17:38:01+08:00",
   "master_directory": "art-source/audio/",
   "preserved_existing_files": [
     "sfx-footstep-wet-stone.wav",
@@ -48,13 +48,20 @@
       "clues": [
         "C09"
       ]
+    },
+    "黑夜圣殿低语 (Cathedral Guide)": {
+      "voice": "Sulafat",
+      "model": "gemini-3.8-flash-tts",
+      "assets": [
+        "D02"
+      ]
     }
   },
   "freesound_note": "All 15 referenced Freesound /download/ endpoints returned HTTP 302 redirecting to /home/login/ (no logged-in Freesound session in this environment). Per instructions, Freesound web preview files (-lq.mp3 / -lq.ogg) were NOT used; every asset was produced from direct-download original recordings (CC0 OpenGameArt qubodup-DoorSet & Kenney & 10 Book Page Flips, Wikimedia Commons Public Domain / CC0 / CC BY 2.0, and Sonniss GDC Royalty-Free 24-bit WAV packs) plus verified Gemini TTS.",
   "summary": {
-    "deliverable_count": 24,
-    "runtime_active_count": 22,
-    "runtime_active_total_bytes": 1379012,
+    "deliverable_count": 25,
+    "runtime_active_count": 25,
+    "runtime_active_total_bytes": 1450859,
     "all_masters_full_decode_passed": true,
     "all_runtime_full_decode_passed": true,
     "any_clipped": false
@@ -65,16 +72,16 @@
       "sample_rate": 24000,
       "channels": 1,
       "bits_per_sample": 16,
-      "duration_sec": 7.4,
-      "size_bytes": 355244,
-      "rms_db": -22.5,
-      "peak": 0.4188,
+      "duration_sec": 7.6,
+      "size_bytes": 364844,
+      "rms_db": -19.0,
+      "peak": 0.7542,
       "clipped": false,
       "seam_delta": 0.0,
-      "min_20ms_rms": 8.6e-05,
+      "min_20ms_rms": 3.6e-05,
       "full_decode": "passed",
-      "sha256": "0466db4df2df51643935bbf1973e59e36a0ada82cc66d86d1731ac1be58f50c9",
-      "md5": "4d932a0c13fbe28ba361ec56adf8a56c"
+      "sha256": "6a122fce7d43285c72238e174234df947a052eb19aaa652d365eb1269351c542",
+      "md5": "24aeb935bca8eb4b65b0f103b860861b"
     },
     "previews/dialogue_in_rain_check.wav": {
       "codec": "pcm_s16le",
@@ -91,6 +98,22 @@
       "full_decode": "passed",
       "sha256": "ffc3f68e848db3f155c42ab27f618bdd1c06c6a0f1c26591f0d392fbab035d27",
       "md5": "88d896941f54fbfd5b5e8accd17cb57f"
+    },
+    "previews/cathedral_cutscene_confirm.wav": {
+      "codec": "pcm_s16le",
+      "sample_rate": 24000,
+      "channels": 1,
+      "bits_per_sample": 16,
+      "duration_sec": 14.0,
+      "size_bytes": 672044,
+      "rms_db": -18.63,
+      "peak": 0.804,
+      "clipped": false,
+      "seam_delta": 0.0,
+      "min_20ms_rms": 8.7e-05,
+      "full_decode": "passed",
+      "sha256": "6708367eb0df93f4217dfee3c142e66fafdb85a5a1acef51974390cb613d295f",
+      "md5": "ae219238ee8458d1c6edb5ef4f18543b"
     }
   },
   "items": [
@@ -1740,7 +1763,7 @@
       "id": "D01",
       "category": "cathedral",
       "title": "圣赛缪尔双扇大门开启",
-      "purpose": "绑定 CathedralController 门扇开始打开的状态变化，贴合 Door_Open 1.875s 动画（厚重木料起动、金属铰链摩擦、1.875s 门扇落位+石厅尾响），提升有效响度与门前衰减下限，确保雨声背景中清晰可闻，每次实际打开只播一次。",
+      "purpose": "绑定 CathedralController 门扇开始打开的状态变化（第 7 条线索过场 t=2.35s 固定增益 0.88，自由漫游门前满音量），贴合 Door_Open 1.875s 动画（厚重木料起动、金属铰链摩擦、1.875s 门扇落位+石厅尾响），每次实际打开只播一次。",
       "playback": {
         "mode": "event",
         "event": "cathedral:door_open_start",
@@ -1749,7 +1772,8 @@
         "refDistance": 8.5,
         "maxDistance": 28.0,
         "minAttenuation": 0.65,
-        "volume": 1.0
+        "volume": 1.0,
+        "cutsceneVolume": 0.88
       },
       "position": [
         0.0,
@@ -1815,10 +1839,94 @@
       }
     },
     {
+      "id": "D02",
+      "category": "cathedral",
+      "title": "圣赛缪尔锁门撞击与神殿引导语音",
+      "purpose": "收集满 7 条线索前教堂门处于 locked 状态时，玩家走到教堂大门前推门受阻触发一次黑木闷响（t=0.00s），并于 t=0.32s 接续门后圣赛缪尔石厅传出的低语引导「谛听七次呓语，神会指引迷途的羔羊」（11.0s 冷却防刷屏，零文字/零弹窗）。",
+      "playback": {
+        "mode": "event",
+        "event": "cathedral:door_locked_bump",
+        "cooldownSec": 11.0,
+        "volume": 0.9
+      },
+      "position": [
+        0.0,
+        1.6,
+        -46.1
+      ],
+      "nearest_walkable": [
+        0.0,
+        0.8,
+        -45.6
+      ],
+      "landmark": "Saint Samuel Cathedral locked double doors (Door_Left / Door_Right)",
+      "lore_basis": "第 7 条线索解锁前圣赛缪尔教堂紧闭黑木大门的物理阻隔触感与门后黑夜圣殿低语引导。",
+      "sources": [
+        {
+          "url": "https://lpc.opengameart.org/sites/default/files/qubodup-DoorSet.7z",
+          "author": "qubodup (OpenGameArt, qubodup-DoorClose06.flac & qubodup-DoorClose01.flac)",
+          "license": "CC0 1.0 Universal (https://creativecommons.org/publicdomain/zero/1.0/)"
+        },
+        {
+          "url": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "author": "Google Gemini TTS (gemini-3.8-flash-tts, Sulafat)",
+          "license": "Generated project dialogue asset"
+        }
+      ],
+      "tts": [
+        {
+          "tts_meta_file": "tts/D02_cathedral_guide.json",
+          "endpoint": "https://generativelanguage.googleapis.com/v1beta/interactions",
+          "model": "gemini-3.8-flash-tts",
+          "voice": "Sulafat",
+          "text": "谛听七次呓语，神会指引迷途的羔羊",
+          "style_prompt": "标准清晰普通话；黑夜女神圣赛缪尔教堂深处传出的沉静、安宁、庄严而克制的神圣女声低语，语速从容舒缓、吐字分明——确保“谛听（dì-tīng）”“七次呓语（qī cì yì-yǔ）”清晰自然，逗号处略微停顿，随后以温和笃定的落调念出“神会指引迷途的羔羊（shén huì zhǐ-yǐn mí-tú de gāo-yáng）”；纯干声、无音乐、无环境音。",
+          "dry_sha256": "c4788513ae251367cdbc03e2470baba3502f4a7191a47f0b872bf1d801d18fe3"
+        }
+      ],
+      "file": "D02_cathedral_door_locked.wav",
+      "edit_range": "0.00s dark wood thud (qubodup-DoorClose06/01 + light reverb) + 0.32s tts/D02_cathedral_guide.wav (Sulafat, 90-7200Hz, stone_reverb tail=1.35s wet=0.34 decay=1.85, active RMS -16.5 dBFS, peak<=0.85)",
+      "master": {
+        "codec": "pcm_s16le",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 16,
+        "duration_sec": 8.22,
+        "size_bytes": 394604,
+        "rms_db": -18.17,
+        "peak": 0.7515,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "e6e1a77d42d6435c64a428cbb9ff73abb3ba2a074dc7ce8641d6900dd98e696b",
+        "md5": "f1620584d48863ece1dc863227f4b91b"
+      },
+      "runtime": {
+        "codec": "mp3",
+        "sample_rate": 24000,
+        "channels": 1,
+        "bits_per_sample": 0,
+        "duration_sec": 8.28,
+        "size_bytes": 49725,
+        "rms_db": -18.59,
+        "peak": 0.7413,
+        "clipped": false,
+        "seam_delta": 0.0,
+        "min_20ms_rms": 0.0,
+        "full_decode": "passed",
+        "sha256": "9a86041b6310353ad556fcb3b5b2d50b2b671778c23829bda75c42214ba14356",
+        "md5": "f7e4bede2a628ac3edfcda60c760a2ab",
+        "file": "D02.mp3",
+        "relative_path": "art-source/audio/runtime/D02.mp3",
+        "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/D02.mp3"
+      }
+    },
+    {
       "id": "H01",
       "category": "cathedral",
       "title": "圣赛缪尔祈祷厅室内底声（无缝循环）",
-      "purpose": "10 秒无缝循环石厅空气底声；跨过门槛入厅时配合街雨降至 0.28×、伞雨静音，突出高而空的昏暗石厅宁静感。",
+      "purpose": "10 秒无缝循环石厅空气底声；跨过门槛入厅（及第 7 过场 t=4.85s 跨门槛入殿）时配合街雨降至 0.28×、伞雨静音，突出高而空的昏暗石厅宁静感。",
       "playback": {
         "mode": "interior_loop",
         "zone": "insideCathedral",
@@ -1885,12 +1993,14 @@
     {
       "id": "H02",
       "category": "cathedral",
-      "title": "一颗星辰孔洞点亮（独立素材，暂不绑定剧情）",
-      "purpose": "约 0.75 秒起音柔软的玻璃泛音，七颗星辰孔洞（StarLight_01..07）共用音色，连播不刺耳；本轮交付素材与独立试听，下一阶段绑定七星运镜。",
+      "title": "单颗星辰孔洞点亮（M1 方案）",
+      "purpose": "约 0.75 秒起音柔软且带 2× 高八度玻璃泛音的星辰点亮声（-18.2 dBFS），第 7 条线索过场中 StarLight_01..07 每 0.62 秒从左到右依次触发，使用 2 个交替槽位防截尾。",
       "playback": {
-        "mode": "unassigned_preview",
-        "plannedEvent": "starlight:ignite_single",
-        "volume": 0.75
+        "mode": "event",
+        "event": "starlight:ignite_single",
+        "slots": 2,
+        "intervalSec": 0.62,
+        "volume": 0.9
       },
       "position": [
         0.0,
@@ -1913,7 +2023,7 @@
         }
       ],
       "file": "H02_starlight_chime.wav",
-      "edit_range": "Crystal, Glass, Red Wine, Tone, Rubbing, Musical_07.wav 0.80-1.55s, 95ms soft attack, damped highs",
+      "edit_range": "M1: Crystal_wine_glass_07.wav 0.80-1.55s base (280-6500Hz) + 0.80-2.30s 2x octave (asetrate=384000, 900-4800Hz) x0.265, 95ms soft attack, -18.2 dBFS peak<=0.46",
       "master": {
         "codec": "pcm_s16le",
         "sample_rate": 24000,
@@ -1921,14 +2031,14 @@
         "bits_per_sample": 16,
         "duration_sec": 0.75,
         "size_bytes": 36044,
-        "rms_db": -23.0,
-        "peak": 0.2418,
+        "rms_db": -18.31,
+        "peak": 0.46,
         "clipped": false,
         "seam_delta": 0.0,
-        "min_20ms_rms": 0.000763,
+        "min_20ms_rms": 0.00131,
         "full_decode": "passed",
-        "sha256": "58e26fc190b9287cce47f24e4adf727865dccb74bbd99feaa76f65df788b468b",
-        "md5": "90abdb07bf12597ccc659b80e981e493"
+        "sha256": "43bc02bf57c22a04a1a2416580316d083740ccc38df9fea3bd041625b87aa720",
+        "md5": "7766dc33e766a8d8b87aba9c929d09ab"
       },
       "runtime": {
         "codec": "mp3",
@@ -1936,15 +2046,15 @@
         "channels": 1,
         "bits_per_sample": 0,
         "duration_sec": 0.816,
-        "size_bytes": 4940,
-        "rms_db": -23.81,
-        "peak": 0.2298,
+        "size_bytes": 4941,
+        "rms_db": -19.12,
+        "peak": 0.4373,
         "clipped": false,
         "seam_delta": 0.0,
-        "min_20ms_rms": 0.0,
+        "min_20ms_rms": 1e-06,
         "full_decode": "passed",
-        "sha256": "31183dfde173197032365767001d3fd8892e6dad6584e5a679b698dd58092379",
-        "md5": "ad6f86d00cbec15375e68ef033b057cc",
+        "sha256": "2e503aaa562a43332b97fe4b9ed5e773f763a34b6115b7bae4034befa5ccba3d",
+        "md5": "fedc589c6ff9191f88cd849893e0178a",
         "file": "H02.mp3",
         "relative_path": "art-source/audio/runtime/H02.mp3",
         "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/H02.mp3"
@@ -1953,12 +2063,13 @@
     {
       "id": "H03",
       "category": "cathedral",
-      "title": "圣坛石厅余响（独立素材，暂不绑定剧情）",
-      "purpose": "从 H02 尾音延展约 2.8 秒的石厅回响并自然回归 H01 底声；本轮交付素材与 previews/H02x7_H03_starlight_sequence.wav 试听片，暂不绑定剧情。",
+      "title": "圣坛石厅余响（M1 方案）",
+      "purpose": "从新版 H02 尾音延展约 2.8 秒的石厅回响并自然回归 H01 底声（-19.8 dBFS）；第 7 过场 t=9.35s 紧咬第 7 颗星尾音触发。",
       "playback": {
-        "mode": "unassigned_preview",
-        "plannedEvent": "starlight:sanctuary_settle",
-        "volume": 0.78
+        "mode": "event",
+        "event": "starlight:sanctuary_settle",
+        "triggerAtSec": 9.35,
+        "volume": 0.92
       },
       "position": [
         0.0,
@@ -1980,7 +2091,7 @@
         }
       ],
       "file": "H03_altar_resonance.wav",
-      "edit_range": "Extended from H02_starlight_chime.wav tail through vaulted stone reverb returning to H01",
+      "edit_range": "M1: Extended from new H02 tail (@0.18s) via stone_reverb(2.35s, wet=0.88, decay=2.4) into H01 stone floor (2.80s, -19.8 dBFS, peak<=0.60)",
       "master": {
         "codec": "pcm_s16le",
         "sample_rate": 24000,
@@ -1988,14 +2099,14 @@
         "bits_per_sample": 16,
         "duration_sec": 2.8,
         "size_bytes": 134444,
-        "rms_db": -25.5,
-        "peak": 0.3091,
+        "rms_db": -20.64,
+        "peak": 0.6,
         "clipped": false,
         "seam_delta": 0.0,
         "min_20ms_rms": 5e-06,
         "full_decode": "passed",
-        "sha256": "b3426d61373e05242e83e5636fab7c3914650138978d6f11285ace89caa30557",
-        "md5": "f469060da80af5febd210add96cf1ec0"
+        "sha256": "dabf41fe1f76af4656e34f25cc063fd3f11544468a797cdd803221318f2fff72",
+        "md5": "5e29a5e563fea4e0c0a1f262410fc1cb"
       },
       "runtime": {
         "codec": "mp3",
@@ -2003,15 +2114,15 @@
         "channels": 1,
         "bits_per_sample": 0,
         "duration_sec": 2.856,
-        "size_bytes": 17180,
-        "rms_db": -26.03,
-        "peak": 0.2936,
+        "size_bytes": 17181,
+        "rms_db": -21.17,
+        "peak": 0.5699,
         "clipped": false,
         "seam_delta": 0.0,
         "min_20ms_rms": 0.0,
         "full_decode": "passed",
-        "sha256": "f2a692329f1f66b39364bcb9180f54450843557776c8338572175d8df62324fb",
-        "md5": "55fb5e37b90021e6bf0c5061a7eddfd6",
+        "sha256": "744c0d5f15ca7384b6214e548ecda9602ec38146c2df28d25ad74b1e31249443",
+        "md5": "84bb2ee8b8f5410610116897cfd90436",
         "file": "H03.mp3",
         "relative_path": "art-source/audio/runtime/H03.mp3",
         "cos_url": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio/H03.mp3"

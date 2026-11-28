@@ -1,7 +1,7 @@
 declare const __AUDIO_BASE_URL__: string;
 
-export type SceneAudioCategory = 'ambient' | 'clue' | 'cathedral';
-export type SceneAudioMode = 'intermittent' | 'loop' | 'clue' | 'event' | 'interior_loop';
+export type SceneAudioCategory = 'ambient' | 'clue' | 'cathedral' | 'storm';
+export type SceneAudioMode = 'intermittent' | 'loop' | 'clue' | 'event' | 'interior_loop' | 'cutscene';
 
 export interface SceneAudioAsset {
   id: string;
@@ -35,11 +35,13 @@ function assetUrl(file: string): string {
 export const SCENE_AUDIO_BASE_URL = BASE;
 
 /**
- * 22 active runtime audio assets (A01-A10, C01-C10, D01, H01).
- * H02 and H03 are delivered as master/runtime/preview assets in art-source/audio/
- * and intentionally left unbound until the 7-star cutscene phase.
- * Runtime assets are hosted externally (local asset server in dev / COS after authorized upload)
- * and cached in USER_DATA_PATH/audio/ to keep sub-pack-2 safely under the 2 MB limit.
+ * 28 active runtime audio assets:
+ * - A01-A10 (10 street ambients)
+ * - C01-C10 (10 unified narrative clues)
+ * - D01, D02, H01, H02, H03 (5 cathedral door, locked bump, hall ambience, 7-star chime & altar resonance)
+ * - S01-S03 (3 storm cutscene tracks)
+ * All runtime assets are hosted on Tencent Cloud COS (or local asset server in dev)
+ * and cached in USER_DATA_PATH/audio/ with MD5 verification to keep sub-pack-2 under 2 MB.
  */
 export const SCENE_AUDIO_ASSETS: SceneAudioAsset[] = [
   // --- 10 Street Ambients (A01-A10) ---
@@ -185,7 +187,7 @@ export const SCENE_AUDIO_ASSETS: SceneAudioAsset[] = [
     triggerDistance: 6.5, cooldownSec: 5.0, volume: 0.96,
   },
 
-  // --- Cathedral Event & Interior Ambience (D01, H01) ---
+  // --- Cathedral Event, Locked Door, Interior Ambience & 7-Star Cutscene Audio (D01, D02, H01, H02, H03) ---
   {
     id: 'D01', category: 'cathedral', mode: 'event', title: '圣赛缪尔双扇大门开启',
     file: 'D01.mp3', url: assetUrl('D01.mp3'), version: 'b1e0d8313ed752c1',
@@ -193,10 +195,48 @@ export const SCENE_AUDIO_ASSETS: SceneAudioAsset[] = [
     position: [0.0, 1.8, -46.1], refDistance: 8.5, maxDistance: 28.0, volume: 1.0,
   },
   {
+    id: 'D02', category: 'cathedral', mode: 'event', title: '圣赛缪尔锁门撞击与神殿引导语音',
+    file: 'D02.mp3', url: assetUrl('D02.mp3'), version: '9a86041b6310353a',
+    byteLength: 49725, md5: 'f7e4bede2a628ac3edfcda60c760a2ab', duration: 8.28,
+    position: [0.0, 1.6, -46.1], refDistance: 6.0, maxDistance: 16.0, cooldownSec: 11.0, volume: 0.90,
+  },
+  {
     id: 'H01', category: 'cathedral', mode: 'interior_loop', title: '圣赛缪尔祈祷厅室内底声',
     file: 'H01.wav', url: assetUrl('H01.wav'), version: '3b7fb7e2bc800dc1',
     byteLength: 441044, md5: '1448bb901d2805e297bfcd608d59a430', duration: 10.0,
     position: [0.0, 4.0, -61.0], refDistance: 12.0, maxDistance: 30.0, volume: 0.58,
+  },
+  {
+    id: 'H02', category: 'cathedral', mode: 'cutscene', title: '单颗星辰孔洞点亮',
+    file: 'H02.mp3', url: assetUrl('H02.mp3'), version: '2e503aaa562a4333',
+    byteLength: 4941, md5: 'fedc589c6ff9191f88cd849893e0178a', duration: 0.816,
+    position: [0.0, 9.5, -75.0], refDistance: 100.0, maxDistance: 200.0, volume: 0.90,
+  },
+  {
+    id: 'H03', category: 'cathedral', mode: 'cutscene', title: '圣坛石厅余响',
+    file: 'H03.mp3', url: assetUrl('H03.mp3'), version: '744c0d5f15ca7384',
+    byteLength: 17181, md5: '84bb2ee8b8f5410610116897cfd90436', duration: 2.856,
+    position: [0.0, 4.5, -74.0], refDistance: 100.0, maxDistance: 200.0, volume: 0.92,
+  },
+
+  // --- Storm Cutscene Audio (S01-S03: Lord of Storms Oracle B, Strong Wind A, In-Cloud Thunder A) ---
+  {
+    id: 'S01', category: 'storm', mode: 'cutscene', title: '风暴之主神谕（奇克，你越界了。）',
+    file: 'S01.mp3', url: assetUrl('S01.mp3'), version: 'ae37fe376dd3f307',
+    byteLength: 42668, md5: '26e8e5555c93fa1ea80d10edd786cc31', duration: 5.328,
+    position: [0.0, 18.0, 0.0], refDistance: 100.0, maxDistance: 200.0, volume: 1.0,
+  },
+  {
+    id: 'S02', category: 'storm', mode: 'cutscene', title: '主街推雾强风',
+    file: 'S02.mp3', url: assetUrl('S02.mp3'), version: '970b36be1334ef11',
+    byteLength: 44588, md5: 'fc528250b3da78139265667f23d4d8ca', duration: 5.568,
+    position: [0.0, 6.0, 0.0], refDistance: 100.0, maxDistance: 200.0, volume: 0.92,
+  },
+  {
+    id: 'S03', category: 'storm', mode: 'cutscene', title: '东端云内重雷与远滚尾音',
+    file: 'S03.mp3', url: assetUrl('S03.mp3'), version: '0b3ae509e2f4c06b',
+    byteLength: 56492, md5: 'bc655742ff423329be962e4bf44cd8f6', duration: 7.056,
+    position: [45.0, 16.0, 0.0], refDistance: 100.0, maxDistance: 200.0, volume: 0.96,
   },
 ];
 
