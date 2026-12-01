@@ -20,6 +20,8 @@ const files = new Map([
   ['/backlund-street.glb', resolve(root, '../art-source/Backlund/backlund-street.glb')],
   ['/saint-samuel-cathedral.glb', resolve(root, '../art-source/Backlund/saint-samuel-cathedral.glb')],
   ['/backlund-cameras.json', resolve(root, '../art-source/Backlund/validation/camera-route.json')],
+  ['/video/opening-cg-1349.mp4', resolve(root, '../tmp/cos-upload/video/opening-cg-1349.mp4')],
+  ['/video/ending-cg-1349.mp4', resolve(root, '../tmp/cos-upload/video/ending-cg-1349.mp4')],
 ]);
 const server = createServer((req, res) => {
   res.setHeader('Access-Control-Allow-Origin', '*'); res.setHeader('Cache-Control', 'no-store');
@@ -73,6 +75,7 @@ const server = createServer((req, res) => {
     const stat = statSync(file); if (!stat.isFile()) throw new Error('Not a file');
     const type = file.endsWith('.jpg') ? 'image/jpeg'
       : file.endsWith('.glb') ? 'model/gltf-binary'
+      : file.endsWith('.mp4') ? 'video/mp4'
       : file.endsWith('.mp3') ? 'audio/mpeg'
       : file.endsWith('.wav') ? 'audio/wav'
       : file.endsWith('.html') ? 'text/html; charset=utf-8'

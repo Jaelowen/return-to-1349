@@ -234,8 +234,8 @@ export class RoamScene {
     }
 
     // Doors and audio spatial triggers always follow the character's true world position, never the cutscene camera.
-    const zone=this.cathedral.update(dt,this.controller.position);
-    const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.doorOpen}|${zone.doorMode}`;
+    const zone=this.cathedral.update(dt,this.controller.position,this.cutsceneActive);
+    const zoneKey=`${zone.insideCathedral}|${zone.nearDoor}|${zone.nearAltar}|${zone.doorOpen}|${zone.doorMode}`;
     if(zoneKey!==this.lastZoneKey){this.lastZoneKey=zoneKey;this.onZoneChange(zone);}
 
     // Pre-7 locked door bump: only when non-cutscene and player walks up to the locked door and actively pushes north into it.

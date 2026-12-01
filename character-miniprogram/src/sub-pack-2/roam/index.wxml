@@ -3,4 +3,15 @@
     bindtouchstart="forwardCanvasEvent" catchtouchmove="forwardCanvasEvent"
     bindtouchend="forwardCanvasEvent" bindtouchcancel="forwardCanvasEvent" />
   <view class="loading" wx:if="{{loading || error}}">{{detail}}</view>
+  <view
+    wx:if="{{nearAltar && !endingTransitioning && !loading && !error}}"
+    class="altar-prompt"
+    catchtap="onAltarTap"
+  >
+    凝视圣坛
+  </view>
+  <view
+    wx:if="{{endingTransitioning}}"
+    class="ending-fade"
+  />
 </view>

@@ -1,12 +1,14 @@
 # Local credentials and private configuration
 config.txt
 ssh.txt
+server_setup.yaml
 .env
 .env.*
 !.env.example
 *.pem
 *.key
 project.private.config.json
+on_devices_log/
 
 # Dependencies and generated output
 /tmp/

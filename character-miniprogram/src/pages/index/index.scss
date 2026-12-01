@@ -1,17 +1,554 @@
 page {
-  background: #52626d;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #07090c;
 }
 
-.entry {
-  min-height: 100vh;
+.portfolio {
+  position: relative;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background:
+    radial-gradient(92% 60% at 50% 42%, rgba(22, 34, 46, 0.34) 0%, rgba(7, 9, 12, 0) 72%),
+    #07090c;
+  color: rgba(242, 238, 230, 0.9);
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "PingFang SC", "Helvetica Neue", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* ---------- Ambient Nocturnal Mist Orbs ---------- */
+.ambient {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: 1;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 9999px;
+  will-change: transform, opacity;
+  filter: blur(42px);
+}
+
+.orb--cyan {
+  width: 340px;
+  height: 340px;
+  top: 15%;
+  left: -90px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(28, 92, 108, 0.42) 0%,
+    rgba(16, 56, 68, 0.18) 46%,
+    rgba(7, 9, 12, 0) 74%
+  );
+  animation: orbDriftCyan 22s ease-in-out infinite alternate;
+}
+
+.orb--silver {
+  width: 310px;
+  height: 310px;
+  top: 31%;
+  right: -88px;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(182, 206, 234, 0.24) 0%,
+    rgba(132, 158, 192, 0.09) 46%,
+    rgba(7, 9, 12, 0) 74%
+  );
+  animation: orbDriftSilver 26s ease-in-out infinite alternate;
+}
+
+.orb--gold {
+  width: 280px;
+  height: 280px;
+  bottom: 20%;
+  left: 14%;
+  background: radial-gradient(
+    circle at 50% 50%,
+    rgba(216, 184, 122, 0.18) 0%,
+    rgba(176, 142, 84, 0.07) 46%,
+    rgba(7, 9, 12, 0) 74%
+  );
+  animation: orbDriftGold 20s ease-in-out infinite alternate;
+}
+
+@keyframes orbDriftCyan {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.78;
+  }
+  50% {
+    transform: translate3d(42px, 28px, 0) scale(1.08);
+    opacity: 0.96;
+  }
+  100% {
+    transform: translate3d(18px, 56px, 0) scale(0.96);
+    opacity: 0.74;
+  }
+}
+
+@keyframes orbDriftSilver {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+    opacity: 0.72;
+  }
+  50% {
+    transform: translate3d(-44px, -22px, 0) scale(1.1);
+    opacity: 0.94;
+  }
+  100% {
+    transform: translate3d(-24px, 34px, 0) scale(0.95);
+    opacity: 0.7;
+  }
+}
+
+@keyframes orbDriftGold {
+  0% {
+    transform: translate3d(0, 0, 0) scale(0.96);
+    opacity: 0.65;
+  }
+  50% {
+    transform: translate3d(34px, -28px, 0) scale(1.1);
+    opacity: 0.92;
+  }
+  100% {
+    transform: translate3d(-18px, -12px, 0) scale(1);
+    opacity: 0.68;
+  }
+}
+
+/* ---------- Main Spatial Layout ---------- */
+.shell {
+  position: relative;
+  z-index: 2;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: space-between;
+  padding-top: calc(env(safe-area-inset-top) + 64px);
+  padding-bottom: calc(env(safe-area-inset-bottom) + 32px);
+  padding-left: 24px;
+  padding-right: 24px;
+}
+
+.header {
   display: flex;
   align-items: center;
   justify-content: center;
-  color: #f5ebd6;
-  text-align: center;
-  font-size: 13px;
 }
 
-.entry button {
-  margin: 12px auto 0;
+.brand-title {
+  font-size: 15px;
+  font-weight: 300;
+  letter-spacing: 5px;
+  padding-left: 5px;
+  color: rgba(242, 238, 228, 0.78);
+}
+
+.stage-center {
+  flex: 1;
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ---------- Liquid Glass Showcase Card + Linear Sweeping Beam ---------- */
+.work-card {
+  position: relative;
+  width: 82vw;
+  max-width: 332px;
+  height: 208px;
+  border-radius: 28px;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  background: linear-gradient(
+    155deg,
+    rgba(255, 255, 255, 0.095) 0%,
+    rgba(190, 208, 228, 0.04) 44%,
+    rgba(10, 14, 20, 0.44) 100%
+  );
+  -webkit-backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+  backdrop-filter: blur(28px) saturate(180%) brightness(1.06);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.42),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    inset 0 0 32px rgba(212, 226, 242, 0.045),
+    0 28px 68px rgba(0, 0, 0, 0.64),
+    0 8px 24px rgba(0, 0, 0, 0.42);
+  transform: scale(1);
+  transition:
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 420ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .work-card {
+    background: linear-gradient(
+      155deg,
+      rgba(31, 38, 48, 0.92) 0%,
+      rgba(17, 21, 28, 0.95) 55%,
+      rgba(11, 14, 19, 0.98) 100%
+    );
+  }
+}
+
+.work-card--pressed {
+  transform: scale(0.965);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.34),
+    inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    inset 0 0 24px rgba(212, 226, 242, 0.06),
+    0 14px 36px rgba(0, 0, 0, 0.56),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+}
+
+.work-card__beam {
+  display: none;
+}
+
+@supports ((-webkit-mask-composite: xor) or (mask-composite: exclude)) {
+  .work-card__beam {
+    display: block;
+    position: absolute;
+    inset: 0;
+    border-radius: 27px;
+    padding: 1px;
+    pointer-events: none;
+    overflow: hidden;
+    -webkit-mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+    -webkit-mask-composite: xor;
+    mask: linear-gradient(#ffffff 0 0) content-box, linear-gradient(#ffffff 0 0);
+    mask-composite: exclude;
+    z-index: 3;
+  }
+
+  .work-card__beam::before {
+    content: "";
+    position: absolute;
+    width: 220%;
+    height: 220%;
+    left: -60%;
+    top: -60%;
+    background: conic-gradient(
+      from 0deg,
+      rgba(255, 255, 255, 0.05) 0deg,
+      rgba(255, 255, 255, 0.05) 236deg,
+      rgba(196, 216, 238, 0.34) 272deg,
+      rgba(246, 250, 255, 0.92) 298deg,
+      rgba(228, 198, 142, 0.78) 318deg,
+      rgba(182, 202, 226, 0.2) 340deg,
+      rgba(255, 255, 255, 0.05) 360deg
+    );
+    animation: beamOrbit 9.5s linear infinite;
+    will-change: transform;
+  }
+}
+
+@keyframes beamOrbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.work-card__specular {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(
+    120% 76% at 24% 0%,
+    rgba(255, 255, 255, 0.13) 0%,
+    rgba(255, 255, 255, 0.025) 42%,
+    rgba(255, 255, 255, 0) 70%
+  );
+  z-index: 1;
+}
+
+.work-card__logo {
+  position: relative;
+  z-index: 2;
+  width: 72%;
+  height: 46px;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.54));
+}
+
+.work-card__arrow {
+  position: absolute;
+  right: 20px;
+  bottom: 17px;
+  z-index: 2;
+  font-size: 13px;
+  line-height: 1;
+  font-weight: 300;
+  color: rgba(238, 234, 226, 0.34);
+}
+
+/* ---------- Footer Glass Capsule ---------- */
+.footer {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.about-pill {
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 2px;
+  padding-left: 24px;
+  color: rgba(238, 234, 226, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.085) 0%,
+    rgba(16, 20, 27, 0.46) 100%
+  );
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  backdrop-filter: blur(20px) saturate(160%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.28),
+    0 10px 26px rgba(0, 0, 0, 0.38);
+  transition:
+    transform 320ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 220ms ease,
+    border-color 220ms ease;
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .about-pill {
+    background: rgba(22, 27, 35, 0.92);
+  }
+}
+
+.about-pill--pressed {
+  transform: scale(0.955);
+  color: rgba(246, 242, 234, 0.92);
+  border-color: rgba(255, 255, 255, 0.24);
+}
+
+/* ---------- About Author Liquid Glass Sheet ---------- */
+.sheet-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  background: rgba(3, 5, 8, 0.62);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 320ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.sheet-backdrop--open {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.about-sheet {
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  max-height: 84vh;
+  overflow-y: auto;
+  padding: 12px 24px calc(env(safe-area-inset-bottom) + 26px);
+  border-top-left-radius: 28px;
+  border-top-right-radius: 28px;
+  border-top: 1px solid rgba(255, 255, 255, 0.16);
+  background: linear-gradient(
+    180deg,
+    rgba(28, 34, 43, 0.86) 0%,
+    rgba(14, 18, 24, 0.94) 52%,
+    rgba(9, 12, 16, 0.97) 100%
+  );
+  -webkit-backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(32px) saturate(180%) brightness(1.04);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.32),
+    0 -18px 48px rgba(0, 0, 0, 0.62);
+  transform: translate3d(0, 100%, 0);
+  transition: transform 400ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .about-sheet {
+    background: linear-gradient(
+      180deg,
+      rgba(24, 29, 37, 0.98) 0%,
+      rgba(12, 15, 20, 0.99) 100%
+    );
+  }
+}
+
+.about-sheet--open {
+  transform: translate3d(0, 0, 0);
+}
+
+.about-sheet__handle {
+  width: 36px;
+  height: 4px;
+  margin: 0 auto 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.18);
+}
+
+.about-sheet__header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 18px;
+}
+
+.about-sheet__title {
+  font-size: 16px;
+  font-weight: 500;
+  letter-spacing: 1.5px;
+  color: rgba(244, 240, 232, 0.94);
+}
+
+.about-sheet__close {
+  width: 28px;
+  height: 28px;
+  border-radius: 999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 18px;
+  line-height: 1;
+  font-weight: 300;
+  color: rgba(236, 232, 224, 0.72);
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.about-sheet__close--pressed {
+  transform: scale(0.92);
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.about-block {
+  margin-bottom: 20px;
+}
+
+.author-row {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  margin-bottom: 8px;
+}
+
+.author-name {
+  font-size: 18px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: rgba(248, 244, 236, 0.96);
+}
+
+.author-role {
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 1px;
+  color: rgba(214, 188, 138, 0.8);
+}
+
+.about-section {
+  margin-bottom: 20px;
+}
+
+.about-section__label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.6px;
+  color: rgba(206, 214, 224, 0.56);
+}
+
+.about-tech {
+  display: block;
+  margin-bottom: 7px;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.4px;
+  color: rgba(226, 232, 240, 0.86);
+}
+
+.about-body {
+  display: block;
+  font-size: 13px;
+  line-height: 1.65;
+  color: rgba(232, 230, 224, 0.74);
+}
+
+.contact-list {
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.contact-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 11px 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  background: rgba(255, 255, 255, 0.045);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), background 180ms ease;
+}
+
+.contact-item--pressed {
+  transform: scale(0.985);
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.contact-item__key {
+  flex-shrink: 0;
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.5px;
+  color: rgba(214, 220, 228, 0.62);
+}
+
+.contact-item__val {
+  font-size: 12px;
+  color: rgba(242, 238, 230, 0.88);
+  text-align: right;
+  word-break: break-all;
+}
+
+.about-divider {
+  width: 100%;
+  height: 1px;
+  margin: 4px 0 14px;
+  background: rgba(255, 255, 255, 0.09);
+}
+
+.about-legal {
+  display: block;
+  text-align: center;
+  font-size: 11px;
+  line-height: 1.5;
+  letter-spacing: 0.3px;
+  color: rgba(206, 212, 220, 0.44);
 }

@@ -1,8 +1,9 @@
 {
   "$schema": "https://vite.icebreaker.top/page.json",
   "usingComponents": {},
-  "navigationBarTitleText": "重返1349",
+  "navigationBarTitleText": "Jaelowen作品集",
   "navigationStyle": "custom",
-  "pageOrientation": "landscape",
+  "backgroundColor": "#07090C",
+  "pageOrientation": "portrait",
   "disableScroll": true
 }

@@ -23,6 +23,7 @@ export class WalkPreview {
   private disposed=false;
   private visible=true;
   private ready=false;
+  private inputLocked=false;
   private error='';
   private frames=0;
   private lastStats=0;
@@ -36,7 +37,7 @@ export class WalkPreview {
       this.renderer.outputColorSpace=THREE.SRGBColorSpace;this.renderer.toneMapping=THREE.ACESFilmicToneMapping;this.renderer.toneMappingExposure=1.15;
       this.renderer.debug.onShaderError=()=>this.fail(new Error('街景或角色着色器编译失败，请查看开发者工具控制台'));
       await this.runtime.loadSky();if(this.disposed)return;
-      const logo=await new THREE.TextureLoader().loadAsync('/sub-pack-2/roam/static/return-to-1349-logo.png');
+      const logo=await new THREE.TextureLoader().loadAsync('/static/return-to-1349-logo.png');
       if(this.disposed){logo.dispose();return;}
       this.hud=new RoamHud(logo);this.runtime.addHud(this.hud.root);
       await this.resize();
@@ -71,7 +72,7 @@ export class WalkPreview {
         this.sceneAudio.onCathedralCutsceneTrigger=clueId=>{this.runtime.triggerCathedralCutscene(clueId);};
       }
       this.runtime.onZoneChange=zone=>{
-        this.update({insideCathedral:zone.insideCathedral});
+        this.update({insideCathedral:zone.insideCathedral,nearAltar:zone.nearAltar});
         this.sceneAudio?.setInsideCathedral(zone.insideCathedral);
       };
       this.ready=true;this.update({stage:'南巷 → 街角 → 圣赛缪尔教堂',detail:'左侧摇杆移动 · 右侧拖动视角',loading:false});
@@ -110,8 +111,17 @@ export class WalkPreview {
       }
     }catch(error){this.fail(error);}
   };
+  beginEndingTransition(){
+    this.inputLocked=true;
+    this.runtime.suspend();
+    this.sceneAudio?.setHallLoopOverride(0.15);
+  }
+  cancelEndingTransition(){
+    this.inputLocked=false;
+    this.sceneAudio?.setHallLoopOverride(null);
+  }
   forwardEvent(event:WechatMiniprogram.TouchEvent) {
-    if(!this.ready||!this.visible||this.runtime.cutsceneActive)return;
+    if(!this.ready||!this.visible||this.inputLocked||this.runtime.cutsceneActive)return;
     const rect=this.canvas!.canvas.getBoundingClientRect();
     const local=(t: Finger):Finger=>({identifier:t.identifier,clientX:t.x??((t.clientX??t.pageX??0)-rect.left),clientY:t.y??((t.clientY??t.pageY??0)-rect.top)});
     this.runtime.controller.input.handle({type:event.type,touches:Array.from(event.touches).map(local),changedTouches:Array.from(event.changedTouches).map(local)});

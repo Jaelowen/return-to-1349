@@ -7,6 +7,7 @@ export type CathedralDoorMode = 'auto-open' | 'always-open' | 'locked';
 export interface CathedralZoneState {
   insideCathedral: boolean;
   nearDoor: boolean;
+  nearAltar: boolean;
   doorState: 'closed' | 'opening' | 'open' | 'closing';
   doorOpen: boolean;
   doorMode: CathedralDoorMode;
@@ -14,6 +15,9 @@ export interface CathedralZoneState {
 
 const SITE_POS = new THREE.Vector3(0, 0.16, -42.0);
 const DEFAULT_DOOR_TRIGGER = new THREE.Vector3(0, 0.80, -46.10);
+const DEFAULT_ALTAR_TRIGGER = new THREE.Vector3(0, 1.12, -72.20);
+const ALTAR_ENTER_DIST = 3.2;
+const ALTAR_EXIT_DIST = 3.8;
 const STARLIGHT_NAMES = [
   'StarLight_01',
   'StarLight_02',
@@ -120,6 +124,7 @@ export class CathedralController {
   private state: CathedralZoneState = {
     insideCathedral: false,
     nearDoor: false,
+    nearAltar: false,
     doorState: 'closed',
     doorOpen: false,
     doorMode: 'locked',
@@ -337,6 +342,7 @@ export class CathedralController {
       this.state = {
         insideCathedral: false,
         nearDoor: false,
+        nearAltar: false,
         doorState: 'closed',
         doorOpen: false,
         doorMode: this.doorMode,
@@ -472,7 +478,7 @@ export class CathedralController {
     return out;
   }
 
-  update(dt: number, playerPos: THREE.Vector3): CathedralZoneState {
+  update(dt: number, playerPos: THREE.Vector3, cutsceneActive = false): CathedralZoneState {
     const triggerDoor = this.anchors.get('Trigger_Church_Door') ?? DEFAULT_DOOR_TRIGGER;
     const distToDoor = Math.hypot(playerPos.x - triggerDoor.x, playerPos.z - triggerDoor.z);
     const nearDoor = distToDoor <= 3.05;
@@ -524,7 +530,19 @@ export class CathedralController {
           ? 'opening'
           : 'closing';
 
-    this.state = { insideCathedral, nearDoor, doorState, doorOpen: doorsPassable, doorMode: this.doorMode };
+    const triggerAltar = this.anchors.get('Trigger_Altar_Sanctuary') ?? DEFAULT_ALTAR_TRIGGER;
+    const distToAltar = Math.hypot(playerPos.x - triggerAltar.x, playerPos.z - triggerAltar.z);
+    const altarEligible = this.doorMode === 'always-open' && insideCathedral && !cutsceneActive;
+    let nearAltar = this.state.nearAltar;
+    if (!altarEligible) {
+      nearAltar = false;
+    } else if (nearAltar) {
+      if (distToAltar > ALTAR_EXIT_DIST) nearAltar = false;
+    } else if (distToAltar <= ALTAR_ENTER_DIST) {
+      nearAltar = true;
+    }
+
+    this.state = { insideCathedral, nearDoor, nearAltar, doorState, doorOpen: doorsPassable, doorMode: this.doorMode };
     return this.state;
   }
 
@@ -577,6 +595,7 @@ export class CathedralController {
     this.state = {
       insideCathedral: false,
       nearDoor: false,
+      nearAltar: false,
       doorState: 'closed',
       doorOpen: false,
       doorMode: this.doorMode,

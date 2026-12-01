@@ -1,0 +1,9 @@
+{
+  "$schema": "https://vite.icebreaker.top/page.json",
+  "usingComponents": {},
+  "navigationBarTitleText": "重返1349",
+  "navigationStyle": "custom",
+  "backgroundColor": "#000000",
+  "pageOrientation": "landscape",
+  "disableScroll": true
+}
