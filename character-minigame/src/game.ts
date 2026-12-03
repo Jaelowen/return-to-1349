@@ -9,13 +9,19 @@ installMinigameImagePatch();
 import * as THREE from './helpers/three-setup';
 import { LocalFileCache } from './helpers/local-file-cache';
 import { RoamStage, type MinigameTouchPayload } from './roam/roam-stage';
+import { VideoCutsceneStage, type CutsceneEndReason, type CutsceneKind } from './video/video-cutscene-stage';
+import { Phase3TempSkipOverlay } from './video/temp-skip-overlay';
+
+type Phase3Mode = 'OPENING_CG' | 'ROAM' | 'ENDING_CG';
 
 const handle = wechatGame.useCanvas();
 const winInfo = wx.getWindowInfo();
+let curWidth = Math.max(1, winInfo.windowWidth);
+let curHeight = Math.max(1, winInfo.windowHeight);
 const dpr = Math.min(winInfo.pixelRatio || 1, 1.5);
 
-// 保持 alpha: true 以兼容 Phase 3 wx.createVideo(underGameView: true) 透出；
-// 进入 ROAM 时由 RoamStage 显式恢复不透明清屏 setClearColor(0x000000, 1)。
+// 保持 alpha: true 以支持 wx.createVideo({ underGameView: true }) 透出；
+// 视频阶段透明清屏 setClearColor(0x000000, 0)，切入 ROAM 时由 RoamStage 恢复不透明清屏 setClearColor(0x000000, 1)。
 const renderer = new THREE.WebGLRenderer({
   canvas: handle.canvas,
   antialias: true,
@@ -23,10 +29,20 @@ const renderer = new THREE.WebGLRenderer({
   powerPreference: 'high-performance',
 });
 renderer.setPixelRatio(dpr);
-renderer.setSize(winInfo.windowWidth, winInfo.windowHeight, false);
+renderer.setSize(curWidth, curHeight, false);
 
 const sharedCache = new LocalFileCache();
+const tempSkipOverlay = new Phase3TempSkipOverlay(curWidth, curHeight);
+
+let mode: Phase3Mode = 'OPENING_CG';
+let pausedByHide = false;
 let loadingShown = false;
+let roamStage: RoamStage | null = null;
+let roamInitStarted = false;
+let readyLogged = false;
+let lastReportAt = 0;
+let lastCmdCheckAt = 0;
+let lastCutsceneSummary: { kind: CutsceneKind; reason: CutsceneEndReason; at: number } | null = null;
 
 function showLightweightLoading(title: string): void {
   try {
@@ -47,38 +63,143 @@ function hideLightweightLoading(): void {
   }
 }
 
-const roamStage = new RoamStage({
+function listResidualPartFiles(): string[] {
+  const fs = wx.getFileSystemManager();
+  const root = wx.env?.USER_DATA_PATH || '';
+  if (!root) return [];
+  const parts: string[] = [];
+  for (const dir of ['assets', 'audio', 'video'] as const) {
+    const fullDir = `${root}/${dir}`;
+    try {
+      const files = fs.readdirSync(fullDir);
+      for (const name of files) {
+        if (name.endsWith('.part')) parts.push(`${dir}/${name}`);
+      }
+    } catch {
+      // 目录尚未创建时忽略
+    }
+  }
+  return parts;
+}
+
+function enterRoamFromOpening(): void {
+  hideLightweightLoading();
+  mode = 'ROAM';
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(0x000000, 1);
+
+  if (!roamStage) {
+    roamStage = new RoamStage({
+      renderer,
+      cache: sharedCache,
+      onProgress: ({ stage, detail, percent }) => {
+        console.info(`[Phase3 Roam] ${percent}% ${stage} · ${detail}`);
+        if (percent < 100) {
+          showLightweightLoading(`加载中 ${percent}%`);
+        } else {
+          hideLightweightLoading();
+        }
+      },
+      onZoneChange: zone => {
+        console.info('[Phase3 Roam] zone:', zone);
+      },
+      onError: message => {
+        hideLightweightLoading();
+        console.error('[Phase3 Roam] error:', message);
+      },
+    });
+  }
+
+  if (!roamInitStarted) {
+    roamInitStarted = true;
+    void roamStage.initialize(curWidth, curHeight);
+  } else if (roamStage.isReady) {
+    roamStage.resize(curWidth, curHeight);
+    roamStage.resume();
+  }
+  persistReport();
+}
+
+function returnToRoamFromEnding(): void {
+  hideLightweightLoading();
+  mode = 'ROAM';
+  renderer.setRenderTarget(null);
+  renderer.setClearColor(0x000000, 1);
+  if (roamStage) {
+    roamStage.cancelEndingTransition();
+    roamStage.resize(curWidth, curHeight);
+    roamStage.resume();
+  }
+  persistReport();
+}
+
+function startEndingCutscene(): boolean {
+  if (mode !== 'ROAM' || !roamStage?.isReady) return false;
+  roamStage.beginEndingTransition();
+  roamStage.pause();
+  mode = 'ENDING_CG';
+  void videoStage.play('ending', curWidth, curHeight);
+  persistReport();
+  return true;
+}
+
+const videoStage = new VideoCutsceneStage({
   renderer,
   cache: sharedCache,
   onProgress: ({ stage, detail, percent }) => {
-    console.info(`[Phase2 Roam] ${percent}% ${stage} · ${detail}`);
+    console.info(`[Phase3 Video] ${percent}% ${stage} · ${detail}`);
     if (percent < 100) {
-      showLightweightLoading(`加载中 ${percent}%`);
+      showLightweightLoading(`视频加载 ${percent}%`);
     } else {
       hideLightweightLoading();
     }
   },
-  onZoneChange: zone => {
-    console.info('[Phase2 Roam] zone:', zone);
-  },
-  onError: message => {
+  onPlay: kind => {
     hideLightweightLoading();
-    console.error('[Phase2 Roam] error:', message);
+    console.info(`[Phase3 Video] playing: ${kind} (underGameView=true)`);
+    persistReport();
+  },
+  onComplete: (kind, reason) => {
+    hideLightweightLoading();
+    lastCutsceneSummary = { kind, reason, at: Date.now() };
+    console.info(`[Phase3 Video] complete: kind=${kind}, reason=${reason}`);
+    if (kind === 'opening') {
+      enterRoamFromOpening();
+    } else {
+      returnToRoamFromEnding();
+    }
+  },
+  onError: (kind, message) => {
+    hideLightweightLoading();
+    console.error(`[Phase3 Video] error (${kind}):`, message);
   },
 });
 
-let pausedByHide = false;
-let lastReportAt = 0;
-let lastCmdCheckAt = 0;
-let readyLogged = false;
-let reportedOnceOnReady = false;
+function buildReport() {
+  const gl = renderer.getContext();
+  return {
+    mode,
+    glError: gl.getError(),
+    isWebGL2: renderer.capabilities.isWebGL2,
+    viewport: { width: curWidth, height: curHeight },
+    video: videoStage.report(),
+    lastCutsceneSummary,
+    roam: roamStage?.report() ?? null,
+    cache: {
+      video: sharedCache.report('video'),
+      assets: sharedCache.report('assets'),
+      audio: sharedCache.report('audio'),
+    },
+    partFiles: listResidualPartFiles(),
+  };
+}
 
 function persistReport(): void {
   try {
     const fs = wx.getFileSystemManager();
     fs.writeFileSync(
-      `${wx.env.USER_DATA_PATH}/phase2-report.json`,
-      JSON.stringify(roamStage.report()),
+      `${wx.env.USER_DATA_PATH}/phase3-report.json`,
+      JSON.stringify(buildReport()),
       'utf8',
     );
   } catch {
@@ -86,11 +207,10 @@ function persistReport(): void {
   }
 }
 
-// 可选：响应微信开发者工具验收脚本通过 USER_DATA_PATH 写入的单次交互演练指令（正常游玩不触发）
+// 可选：响应微信开发者工具验收脚本通过 USER_DATA_PATH 写入的验证指令（正常游玩不触发）
 function pollValidationCommand(): void {
-  if (!roamStage.isReady) return;
   const fs = wx.getFileSystemManager();
-  const cmdPath = `${wx.env.USER_DATA_PATH}/phase2-cmd.json`;
+  const cmdPath = `${wx.env.USER_DATA_PATH}/phase3-cmd.json`;
   let raw = '';
   try {
     raw = fs.readFileSync(cmdPath, 'utf8') as string;
@@ -102,6 +222,7 @@ function pollValidationCommand(): void {
   try {
     const cmd = JSON.parse(raw) as {
       action?: string;
+      time?: number;
       moveX?: number;
       moveY?: number;
       lookDx?: number;
@@ -109,112 +230,132 @@ function pollValidationCommand(): void {
       steps?: number;
       stepSec?: number;
     };
-    const w = Math.max(1, winInfo.windowWidth);
-    const h = Math.max(1, winInfo.windowHeight);
-    if (cmd.action === 'touch-walk-and-look') {
-      const steps = Math.max(1, Math.min(180, cmd.steps ?? 45));
-      const dtSec = Math.max(0.01, Math.min(0.05, cmd.stepSec ?? 1 / 30));
-      const mx = Math.max(-1, Math.min(1, cmd.moveX ?? 0));
-      const my = Math.max(-1, Math.min(1, cmd.moveY ?? 1));
-      const lookDx = cmd.lookDx ?? 0;
-      const lookDy = cmd.lookDy ?? 0;
-      const sx = Math.max(80, w * 0.14);
-      const sy = h - 90;
-      const leftStart = { identifier: 101, clientX: sx, clientY: sy };
-      const leftMove = { identifier: 101, clientX: sx + mx * 52, clientY: sy - my * 52 };
-      const rx = w * 0.68;
-      const ry = h * 0.5;
-      const rightStart = { identifier: 202, clientX: rx, clientY: ry };
-
-      roamStage.handleTouch('touchstart', { touches: [leftStart], changedTouches: [leftStart] });
-      roamStage.handleTouch('touchmove', { touches: [leftMove], changedTouches: [leftMove] });
-      if (lookDx !== 0 || lookDy !== 0) {
-        roamStage.handleTouch('touchstart', { touches: [leftMove, rightStart], changedTouches: [rightStart] });
-      }
-      for (let i = 1; i <= steps; i++) {
-        if (lookDx !== 0 || lookDy !== 0) {
-          const rightCur = {
-            identifier: 202,
-            clientX: rx + (lookDx * i) / steps,
-            clientY: ry + (lookDy * i) / steps,
-          };
-          roamStage.handleTouch('touchmove', { touches: [leftMove, rightCur], changedTouches: [rightCur] });
-        }
-        roamStage.runtime.tick(dtSec);
-      }
-      if (lookDx !== 0 || lookDy !== 0) {
-        const rightEnd = { identifier: 202, clientX: rx + lookDx, clientY: ry + lookDy };
-        roamStage.handleTouch('touchend', { touches: [leftMove], changedTouches: [rightEnd] });
-      }
-      roamStage.handleTouch('touchend', { touches: [], changedTouches: [leftMove] });
-      roamStage.renderOnce();
+    if (cmd.action === 'skip-video') {
+      videoStage.skip();
+      persistReport();
+    } else if (cmd.action === 'seek-video') {
+      videoStage.seek(cmd.time ?? 0);
+      persistReport();
+    } else if (cmd.action === 'play-ending') {
+      startEndingCutscene();
+      persistReport();
+    } else if (cmd.action === 'touch-skip') {
+      const rect = tempSkipOverlay.buttonRect;
+      const touch = { identifier: 301, clientX: rect.x + rect.width * 0.5, clientY: rect.y + rect.height * 0.5 };
+      handleGlobalTouch('touchstart', { touches: [touch], changedTouches: [touch] });
+      handleGlobalTouch('touchend', { touches: [], changedTouches: [touch] });
       persistReport();
     } else if (cmd.action === 'report') {
-      roamStage.renderOnce();
+      if (mode === 'ROAM' && roamStage?.isReady) roamStage.renderOnce();
       persistReport();
     }
   } catch (err) {
-    console.warn('[Phase2 cmd]', err);
+    console.warn('[Phase3 cmd]', err);
   }
 }
 
-// 统一接入全局小游戏触摸事件（Phase 2 直通 RoamInput，方便人工审阅摇杆移动与转镜）
-wx.onTouchStart(e => roamStage.handleTouch('touchstart', e as unknown as MinigameTouchPayload));
-wx.onTouchMove(e => roamStage.handleTouch('touchmove', e as unknown as MinigameTouchPayload));
-wx.onTouchEnd(e => roamStage.handleTouch('touchend', e as unknown as MinigameTouchPayload));
-wx.onTouchCancel(e => roamStage.handleTouch('touchcancel', e as unknown as MinigameTouchPayload));
+function handleGlobalTouch(
+  type: 'touchstart' | 'touchmove' | 'touchend' | 'touchcancel',
+  payload: MinigameTouchPayload,
+): void {
+  if (mode === 'OPENING_CG' || mode === 'ENDING_CG') {
+    if (type === 'touchstart') {
+      const first = payload.changedTouches?.[0] ?? payload.touches?.[0];
+      if (first) {
+        const x = first.clientX ?? first.pageX ?? first.x ?? 0;
+        const y = first.clientY ?? first.pageY ?? first.y ?? 0;
+        if (tempSkipOverlay.hitTest(x, y)) {
+          videoStage.skip();
+        } else {
+          videoStage.retryPlay();
+        }
+      }
+    }
+    return;
+  }
+
+  if (mode === 'ROAM' && roamStage) {
+    roamStage.handleTouch(type, payload);
+  }
+}
+
+wx.onTouchStart(e => handleGlobalTouch('touchstart', e as unknown as MinigameTouchPayload));
+wx.onTouchMove(e => handleGlobalTouch('touchmove', e as unknown as MinigameTouchPayload));
+wx.onTouchEnd(e => handleGlobalTouch('touchend', e as unknown as MinigameTouchPayload));
+wx.onTouchCancel(e => handleGlobalTouch('touchcancel', e as unknown as MinigameTouchPayload));
 
 // 统一生命周期托管
 wx.onHide(() => {
   pausedByHide = true;
-  roamStage.pause();
+  if (mode === 'OPENING_CG' || mode === 'ENDING_CG') {
+    videoStage.pause();
+  } else {
+    roamStage?.pause();
+  }
 });
 
 wx.onShow(() => {
   pausedByHide = false;
-  roamStage.resume();
+  if (mode === 'OPENING_CG' || mode === 'ENDING_CG') {
+    videoStage.resume();
+  } else {
+    roamStage?.resume();
+  }
 });
 
 wx.onWindowResize(res => {
   handle.recomputeSize();
-  roamStage.resize(res.windowWidth, res.windowHeight);
+  curWidth = Math.max(1, res.windowWidth);
+  curHeight = Math.max(1, res.windowHeight);
+  renderer.setSize(curWidth, curHeight, false);
+  tempSkipOverlay.resize(curWidth, curHeight);
+  videoStage.resize(curWidth, curHeight);
+  roamStage?.resize(curWidth, curHeight);
 });
 
 // 驱动主循环（严格遵循 useFrame 传入 deltaMs 的实证语义）
 handle.useFrame((rawDeltaMs: number) => {
   if (pausedByHide) return;
-  if (roamStage.isReady) {
+
+  if (mode === 'OPENING_CG' || mode === 'ENDING_CG') {
+    videoStage.clearCanvasTransparent();
+    tempSkipOverlay.render(renderer);
+  } else if (roamStage?.isReady) {
     roamStage.stepFrame(rawDeltaMs);
     if (!readyLogged) {
       readyLogged = true;
       const r = roamStage.report();
       console.info(
-        `[Phase2 Roam] ready: street=${r.streetLoaded}, cathedral=${r.cathedralLoaded}, ` +
+        `[Phase3 Roam] ready: street=${r.streetLoaded}, cathedral=${r.cathedralLoaded}, ` +
           `character=${r.characterLoaded} (meshes=${r.characterStats.meshes}, skinned=${r.characterStats.skinnedMeshes}, bones=${r.characterStats.bones}), ` +
           `glError=${r.glError}`,
       );
-    }
-    const now = Date.now();
-    if (!reportedOnceOnReady || now - lastReportAt >= 1500) {
-      reportedOnceOnReady = true;
-      lastReportAt = now;
       persistReport();
     }
-    if (now - lastCmdCheckAt >= 400) {
-      lastCmdCheckAt = now;
-      pollValidationCommand();
-    }
-  } else if (roamStage.lastError && lastReportAt === 0) {
-    lastReportAt = Date.now();
+  }
+
+  const now = Date.now();
+  if (now - lastReportAt >= 1200) {
+    lastReportAt = now;
     persistReport();
+  }
+  if (now - lastCmdCheckAt >= 300) {
+    lastCmdCheckAt = now;
+    pollValidationCommand();
   }
 });
 
-// 挂载只读与调试句柄
-(globalThis as Record<string, unknown>).__ROAM__ = {
-  stage: roamStage,
-  report: () => roamStage.report(),
-  toggleCathedralDoors: () => roamStage.toggleCathedralDoors(),
+// 挂载调试与验证句柄
+(globalThis as Record<string, unknown>).__GAME__ = {
+  get mode() {
+    return mode;
+  },
+  report: () => buildReport(),
+  skipVideo: () => videoStage.skip(),
+  seekVideo: (seconds: number) => videoStage.seek(seconds),
+  playEnding: () => startEndingCutscene(),
+  toggleCathedralDoors: () => roamStage?.toggleCathedralDoors() ?? false,
 };
 
-void roamStage.initialize(winInfo.windowWidth, winInfo.windowHeight);
+// 冷启动直进 OPENING_CG（Phase 4 预留主标题插槽，默认跳过）
+void videoStage.play('opening', curWidth, curHeight);

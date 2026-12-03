@@ -1,0 +1,30 @@
+{
+  "testedAt": "2026-12-03T05:38:17.456Z",
+  "total": 6,
+  "checks": [
+    {
+      "name": "Default OP preheat queue matches exact required serial order and directories",
+      "passed": true
+    },
+    {
+      "name": "OP play downloads via LocalFileCache, clears alpha=0, creates underGameView video, and preheats strictly serially after onPlay",
+      "passed": true
+    },
+    {
+      "name": "Skip mid-preheat aborts preheat & cleans .part first, then unregisters listeners, stops, destroys video, and restores alpha=1",
+      "passed": true
+    },
+    {
+      "name": "Ending CG skips OP preheat, handles pause/resume/resize, and cleans up completely on natural onEnded",
+      "passed": true
+    },
+    {
+      "name": "Skip during download prevents creating stale video instance when download settles later",
+      "passed": true
+    },
+    {
+      "name": "Video runtime onError tears down native instance cleanly, restores opaque clear, and reports error",
+      "passed": true
+    }
+  ]
+}

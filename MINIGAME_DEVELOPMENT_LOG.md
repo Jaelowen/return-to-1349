@@ -467,3 +467,54 @@
 - 在 `fix/phase2-5-adapter-probe` 分支仅提交 `character-minigame/`（不含 `node_modules/` 与 `dist/`）与 `MINIGAME_DEVELOPMENT_LOG.md`，不触碰已封存的 `character-miniprogram/` 及其他未跟踪美术源文件；
 - 将 `fix/phase2-5-adapter-probe` 合并至 `main`（不执行 `git push`，不上传/发布小游戏）；
 - 按用户指令，**Phase 2.5（含 Phase 0–2.5B）正式收口完成，暂不启动 Phase 3**。
+
+---
+
+## 2026-12-03T13:43:32+08:00 · Phase 3：`wx.createVideo`（`underGameView: true`）与串行静默预热实现完成，桌面模拟器命中 `underGameView` 黑屏遮挡阻断（立即停机如实汇报）
+
+### 1. 完成的改动
+
+- **新建 `VideoCutsceneStage`（`character-minigame/src/video/video-cutscene-stage.ts`）**：
+  - 复用 `LocalFileCache` 下载与 MD5 校验 OP / Ending 720p MP4 至 `USER_DATA_PATH/video/`，对外发射 `onProgress({ stage, detail, percent })`；
+  - 调用 `wx.createVideo({ src: localPath, x: 0, y: 0, width, height, underGameView: true, controls: false, showCenterPlayBtn: false, showProgress: false, showProgressInControlMode: false, enableProgressGesture: false, enablePlayGesture: false, autoplay: true, objectFit: 'contain', backgroundColor: '#000000' })`；
+  - 播放态主屏 WebGL2 Canvas 执行透明清屏 `setClearColor(0x000000, 0)`，切回 `ROAM` 恢复不透明清屏 `setClearColor(0x000000, 1)`；
+  - OP 收到 `onPlay` 后使用独立隔离的 `LocalFileCache` 后台严格串行静默预热：`saint-samuel-cathedral` → `ending-cg-1349` → `audrey-walk-variants` → `backlund-street`；
+  - 播完、跳过、报错或切离时严格按序释放：① 中止预热并清理 `.part` → ② 注销全部 `offPlay / offPause / offEnded / offError / offTimeUpdate` 监听 → ③ 调用 `video.stop()` + `video.destroy()` → ④ 恢复不透明清屏。
+- **Phase 3 极简临时跳过叠加层（`character-minigame/src/video/temp-skip-overlay.ts`）与入口接入（`character-minigame/src/game.ts`）**：
+  - 通过二次 `wx.createCanvas()` → `THREE.CanvasTexture` 正交 HUD 绘制极简左上角白字「跳过」按钮（不提前实现 Phase 4 黑金 UI，不调用主屏 WebGL2 Canvas 的 `getContext('2d')`）；
+  - 冷启动直进 `OPENING_CG`，播完或跳过切入 `ROAM`，支持 `onHide/onShow/onWindowResize` 托管与 `ENDING_CG` 切换回归 `ROAM`。
+- **新增单元测试（`character-minigame/scripts/test-video-cutscene.mjs`、`package.json`）**：
+  - 新增 6 项单测并接入 `npm test`（`test:video`），覆盖预热队列顺序、严格串行执行、`skip()` 中止预热与释放顺序、Ending 不触发 OP 预热及自然 `onEnded`、下载中途跳过取消创建、运行期 `onError` 清理。
+
+### 2. 依赖版本、包体审计与可复现命令
+
+- **依赖变更**：无（保持原锁定依赖，未触碰 `character-miniprogram/` 与 `DEVELOPMENT_LOG.md`）。
+- **单主包产物审计（`character-minigame/dist/`）**：
+  - `dist/game.js`：`985,007 B`（`961.92 KB`）
+  - **单主包总计**：`1,838,143 B`（**`1,795.06 KB` ≤ `4096 KB` 主包上限**）；`dist/` 内 `.glb`/`.mp4`/`.mp3` 数量为 **`0`**。
+- **本地静态验证结果**：
+  - `npm run typecheck`：0 错误；
+  - 全量 11 套 Node 单元测试：**133/133 PASS**（含新增 `test:video` 6/6）；
+  - `npm run build`：退出码 0（耗时 `853 ms`）；`git diff --check` 通过。
+
+### 3. 桌面微信开发者工具模拟器实测阻断（按红线立即停机汇报）
+
+在 macOS 微信开发者工具（基础库 `3.18.1`，直接打开 `character-minigame/dist/`）中执行全链路实测时，发现严重模拟器黑屏遮挡阻断：
+
+1. **OP 播放阶段（[phase3-01-opening.jpg](character-minigame/validation/phase3-01-opening.jpg)）**：
+   - `opening-cg-1349-41537ccf1aa40ca5.mp4`（`10,170,183 B`）命中沙箱缓存（`27 ms`，MD5 校验通过），`wx.createVideo({ underGameView: true, ... })` 创建无控制台报错；
+   - **异常 1**：等待 10 秒后既未触发 `onPlay` 也未触发 `onError`（`playStarted: false`，`position: 0`，因此模拟器下 OP 后台预热未触发）；
+   - **异常 2**：实屏截图呈 **100% 纯黑**（仅右上角微信胶囊可见），连渲染在主屏 WebGL2 Canvas 上的极简「跳过」按钮也被完全遮挡。
+2. **跳过 OP 并调用 `video.stop()` + `video.destroy()` 切入 `ROAM` 后（[phase3-02-after-op-skip-roam.jpg](character-minigame/validation/phase3-02-after-op-skip-roam.jpg)、[phase3-02-now.jpg](character-minigame/validation/phase3-02-now.jpg)）**：
+   - 逻辑与 WebGL2 渲染均正常：`mode: "ROAM"`、`hasVideoInstance: false`、`street=true, cathedral=true, character=true`、`skyLoaded: true`、`fogFormat: "RGBA16F"`、`frames: 6`、`calls: 448`、`triangles: 497,558`、`glError: 0`、`partFiles: []`、控制台 0 红错；
+   - 对主屏 WebGL2 `<canvas>`（`1384×618`，`hidden: false`，`display: block`）执行 `gl.readPixels` 实测采样到完整不透明 3D 街景像素：`center=[53,35,7,255]`、`fog=[149,138,118,255]`、`leftStick=[176,174,162,255]`、`bottomFloor=[123,119,108,255]`；
+   - 游戏内 DOM `document.querySelectorAll('video')` 为空 `[]`；
+   - **阻断现象**：尽管 WebGL2 画布正在正常输出 3D 画面，**模拟器整屏仍持续呈 100% 纯黑遮挡**，证明桌面模拟器外层原生视频宿主层在 `underGameView: true` 模式下未置底且在 `video.stop()` + `video.destroy()` 后未清除黑屏遮罩。
+
+### 4. 未验证内容、阻塞与下一步
+
+- **已按纪律立即停机，未静默绕过，未推进 Ending 阶段或 Phase 4**。
+- **未验证**：实体手机（Android / iOS）真机下 `wx.createVideo({ underGameView: true })` 的起播、透明透出、「跳过」按钮显示与 `video.destroy()` 后回归 3D 场景的表现（桌面模拟器为 Electron 宿主模拟层，与真机原生视频层行为可能不同）。
+- **待用户决策**：
+  1. 直接使用当前已构建并刷新好的 `character-minigame/dist/` 在 **Android / iOS 真机**实测一次，核实 `underGameView: true` 起播、透明透出、预热与 `video.destroy()` 后是否完全正常（若真机正常，则确认属 macOS 微信开发者工具桌面模拟器的已知原生视频层缺陷）；
+  2. 若真机同样复现起播失败或黑屏遮挡，再根据真机日志定位是否需调整 `await video.stop()` 后再 `video.destroy()`、尺寸置零隐藏或其他原生视频参数。

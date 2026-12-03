@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-03T04:07:47.204Z",
+  "testedAt": "2026-12-03T05:38:21.429Z",
   "checks": [
     "Opening weather starts in fog-only mode with rain hidden, zero rain audio, and threshold=5",
     "Brush-past interrupted before valid listen duration does not increment heardClueCount and allows immediate turn-back replay after ~1.2s debounce",
