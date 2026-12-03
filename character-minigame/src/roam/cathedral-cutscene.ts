@@ -154,6 +154,22 @@ export class CathedralCutscene {
     return true;
   }
 
+  /** Restore post-7th-clue completed state directly from a save slot to prevent cutscene replay. */
+  restoreCompleted(): void {
+    this.triggered = true;
+    this.running = false;
+    this.completed = true;
+    this.phase = 'complete';
+    this.elapsed = CATHEDRAL_TIMELINE.cutBackSec;
+    this.postCutsceneElapsed = CATHEDRAL_TIMELINE.umbrellaFadeInSec;
+    this.firedDoorOpen = true;
+    this.firedStars = Array(CATHEDRAL_TIMELINE.starCount).fill(true);
+    this.litStarCount = CATHEDRAL_TIMELINE.starCount;
+    this.firedAltarResonance = true;
+    this.rainRecenteredForPlaza = true;
+    this.rainRecenteredForPlayer = true;
+  }
+
   private computeStarStates(t: number): StarCutsceneState[] {
     const T = CATHEDRAL_TIMELINE;
     const states: StarCutsceneState[] = [];

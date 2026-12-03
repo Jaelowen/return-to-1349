@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-03T05:38:19.391Z",
+  "testedAt": "2026-12-03T09:03:17.029Z",
   "kind": "Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator",
   "checks": [
     "All three real Walk clips share shoe contact frames 20/44 followed by a planted sole",

@@ -298,6 +298,13 @@ export class OverlayHud {
     }
   }
 
+  /** Refresh active title buttons and mark a single on-demand HUD redraw. */
+  invalidateTitle(): void {
+    if (this.disposed || this.state.mode !== 'TITLE') return;
+    this.refreshButtons();
+    this.dirty = true;
+  }
+
   setState(patch: Partial<HudViewState>): void {
     if (this.disposed) return;
     const next: HudViewState = {
@@ -399,8 +406,10 @@ export class OverlayHud {
   }
 
   private drawTitle(ctx: CanvasRenderingContext2D): void {
-    ctx.fillStyle = HUD_THEME.black;
-    ctx.fillRect(0, 0, this.width, this.height);
+    if (!this.titleProvider?.transparentBackground) {
+      ctx.fillStyle = HUD_THEME.black;
+      ctx.fillRect(0, 0, this.width, this.height);
+    }
     if (this.titleProvider) {
       this.titleProvider.render(ctx, this.width, this.height, this.state.pressedButtonId);
     }

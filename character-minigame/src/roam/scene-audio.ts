@@ -140,6 +140,7 @@ export class SceneAudio {
   private stormPlays: Record<StormAudioId, number> = { S01: 0, S02: 0, S03: 0 };
   onStormCutsceneTrigger: (clueId: string) => void = () => {};
   onCathedralCutsceneTrigger: (clueId: string) => void = () => {};
+  onClueConfirmed?: (clueId: string, heardClues: string[]) => void;
 
   private active = false;
   private disposed = false;
@@ -287,7 +288,11 @@ export class SceneAudio {
     this.clueMustLeave.add(clueId);
     const remaining = alreadyFinished ? 0 : Math.max(0, asset.duration - this.clueSlot.elapsed);
     this.clueCooldowns.set(clueId, (asset.cooldownSec ?? 4.0) + remaining);
+    const isNewClue = !this.heardClues.has(clueId);
     this.heardClues.add(clueId);
+    if (isNewClue) {
+      this.onClueConfirmed?.(clueId, [...this.heardClues]);
+    }
     if (this.stormTriggerState === 'idle' && this.heardClues.size >= STORM_TRIGGER_CLUE_COUNT) {
       this.stormTriggerState = 'armed';
       this.armedClueId = clueId;
@@ -415,6 +420,37 @@ export class SceneAudio {
     slot.ctx.seek(0);
     slot.ctx.play();
     return true;
+  }
+
+  exportProgress(): {
+    heardClues: string[];
+    stormTriggered: boolean;
+    cathedralTriggered: boolean;
+  } {
+    return {
+      heardClues: [...this.heardClues],
+      stormTriggered: this.stormTriggerState === 'triggered',
+      cathedralTriggered: this.cathedralTriggerState === 'triggered',
+    };
+  }
+
+  restoreProgress(progress: {
+    heardClues: ReadonlyArray<string>;
+    stormTriggered: boolean;
+    cathedralTriggered: boolean;
+  }): void {
+    this.heardClues.clear();
+    this.clueMustLeave.clear();
+    this.armedClueId = null;
+    this.armedCathedralClueId = null;
+    for (const id of progress.heardClues) {
+      const asset = SCENE_AUDIO_MAP[id];
+      if (asset && asset.category === 'clue') {
+        this.heardClues.add(id);
+      }
+    }
+    this.stormTriggerState = progress.stormTriggered ? 'triggered' : 'idle';
+    this.cathedralTriggerState = progress.cathedralTriggered ? 'triggered' : 'idle';
   }
 
   setCluesSuspended(suspended: boolean) {

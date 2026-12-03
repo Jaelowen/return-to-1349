@@ -16,6 +16,7 @@ export interface TouchRouterCallbacks {
   onButtonPressChange: (buttonId: HudButtonId | null) => void;
   onButtonTap: (buttonId: HudButtonId) => void;
   onBackgroundTap?: (clientX: number, clientY: number) => void;
+  onBackgroundTouch?: (type: TouchEventType, clientX: number, clientY: number) => void;
   onRoamTouch: (type: TouchEventType, payload: MinigameTouchPayload) => void;
 }
 
@@ -96,6 +97,7 @@ export class TouchRouter {
             roamChanged.push(t);
           } else {
             this.cb.onBackgroundTap?.(x, y);
+            this.cb.onBackgroundTouch?.('touchstart', x, y);
           }
         }
       }
@@ -128,6 +130,9 @@ export class TouchRouter {
           }
         } else if (this.cb.canForwardToRoam()) {
           roamChanged.push(t);
+        } else {
+          const { x, y } = touchCoords(t);
+          this.cb.onBackgroundTouch?.('touchmove', x, y);
         }
       }
 
@@ -164,6 +169,9 @@ export class TouchRouter {
         }
       } else if (this.cb.canForwardToRoam()) {
         roamChanged.push(t);
+      } else {
+        const { x, y } = touchCoords(t);
+        this.cb.onBackgroundTouch?.(type, x, y);
       }
     }
 

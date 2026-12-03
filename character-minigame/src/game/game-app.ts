@@ -1,6 +1,11 @@
 import type * as THREE from '../helpers/three-setup';
 import type { LocalFileCache } from '../helpers/local-file-cache';
-import type { MinigameTouchPayload, RoamProgress, RoamZoneUpdate } from '../roam/roam-stage';
+import type {
+  MinigameTouchPayload,
+  RoamProgress,
+  RoamZoneUpdate,
+  SaveTriggerReason,
+} from '../roam/roam-stage';
 import type {
   CutsceneEndReason,
   CutsceneKind,
@@ -14,7 +19,17 @@ import {
   type HudViewState,
 } from '../hud/hud-layout';
 import type { OverlayHudReport } from '../hud/overlay-hud';
-import { getRegisteredTitleScreen, type TitleScreenProvider } from './title-slot';
+import {
+  SaveStore,
+  type SaveSlotId,
+  type SaveSlotRecord,
+  type WorldSnapshot,
+} from './save-store';
+import {
+  getRegisteredTitleScreen,
+  type TitleScreenProvider,
+  type TitleSlotActions,
+} from './title-slot';
 import { TouchRouter, type TouchEventType } from './touch-router';
 
 export type GameMode = 'TITLE' | 'OPENING_CG' | 'ROAM' | 'ENDING_CG' | 'ENDING_STILL';
@@ -28,6 +43,7 @@ export interface HudLike {
   readonly currentState: Readonly<HudViewState>;
   readonly currentFadeAlpha: number;
   setTitleProvider(provider: TitleScreenProvider | null): void;
+  invalidateTitle?(): void;
   setState(patch: Partial<HudViewState>): void;
   setPressedButton(buttonId: HudButtonId | null): void;
   setFadeAlpha(alpha: number): void;
@@ -59,9 +75,10 @@ export interface VideoStageLike {
 export interface RoamStageLike {
   readonly isReady: boolean;
   readonly isActive: boolean;
+  readonly isCutsceneActive?: boolean;
   readonly currentFps: number;
   readonly zoneState: RoamZoneUpdate;
-  initialize(width: number, height: number): Promise<void>;
+  initialize(width: number, height: number, initialSnapshot?: WorldSnapshot): Promise<void>;
   stepFrame(rawDeltaMs: number): void;
   renderOnce(): void;
   handleTouch(type: TouchEventType, event: MinigameTouchPayload): void;
@@ -70,6 +87,8 @@ export interface RoamStageLike {
   pause(): void;
   beginEndingTransition(): void;
   cancelEndingTransition(): void;
+  exportWorldSnapshot?(): WorldSnapshot;
+  applyWorldSnapshot?(snapshot: WorldSnapshot): void;
   toggleCathedralDoors(): boolean;
   report(): Record<string, unknown>;
   dispose(): void;
@@ -86,6 +105,7 @@ export interface RoamStageFactoryCallbacks {
   onProgress: (progress: RoamProgress) => void;
   onZoneChange: (zone: RoamZoneUpdate) => void;
   onFps: (fps: number) => void;
+  onSaveTrigger?: (reason: SaveTriggerReason) => void;
   onError: (message: string) => void;
 }
 
@@ -96,6 +116,7 @@ export interface GameAppOptions {
   >;
   cache: Pick<LocalFileCache, 'report'>;
   hud: HudLike;
+  saveStore?: SaveStore;
   width: number;
   height: number;
   createVideoStage: (cb: VideoStageFactoryCallbacks) => VideoStageLike;
@@ -119,6 +140,7 @@ interface FadeTransition {
 export interface GameAppReport {
   mode: GameMode;
   subState: 'normal' | 'loading' | 'cg-error' | 'preview';
+  activeSlotId: SaveSlotId | null;
   pausedByHide: boolean;
   fading: boolean;
   fadeAlpha: number;
@@ -128,6 +150,7 @@ export interface GameAppReport {
   roamActive: boolean;
   viewport: { width: number; height: number };
   hud: OverlayHudReport;
+  title: Record<string, unknown> | null;
   video: VideoCutsceneReport;
   lastCutsceneSummary: { kind: CutsceneKind; reason: CutsceneEndReason; at: number } | null;
   roam: Record<string, unknown> | null;
@@ -144,6 +167,7 @@ export interface GameAppReport {
 export class GameApp {
   private readonly renderer: GameAppOptions['renderer'];
   private readonly hud: HudLike;
+  readonly saveStore: SaveStore;
   private readonly createRoamStageFn: (cb: RoamStageFactoryCallbacks) => RoamStageLike;
   private readonly getTitleScreenFn: () => TitleScreenProvider | null;
   private readonly onStateChange?: (mode: GameMode, prevMode: GameMode) => void;
@@ -173,10 +197,13 @@ export class GameApp {
 
   private fade: FadeTransition | null = null;
   private activeTitleProvider: TitleScreenProvider | null = null;
+  private activeSlotId: SaveSlotId | null = null;
+  private pendingSnapshot: SaveSlotRecord | null = null;
 
   constructor(options: GameAppOptions) {
     this.renderer = options.renderer;
     this.hud = options.hud;
+    this.saveStore = options.saveStore ?? new SaveStore();
     this.width = Math.max(1, Math.round(options.width));
     this.height = Math.max(1, Math.round(options.height));
     this.createRoamStageFn = options.createRoamStage;
@@ -201,6 +228,7 @@ export class GameApp {
       onButtonPressChange: btnId => this.hud.setPressedButton(btnId),
       onButtonTap: btnId => this.handleHudButtonTap(btnId),
       onBackgroundTap: () => this.handleBackgroundTap(),
+      onBackgroundTouch: (type, x, y) => this.handleBackgroundTouch(type, x, y),
       onRoamTouch: (type, payload) => {
         if (this.mode === 'ROAM' && this.roamStage?.isReady) {
           this.roamStage.handleTouch(type, payload);
@@ -223,6 +251,83 @@ export class GameApp {
 
   get isFading(): boolean {
     return this.fade !== null;
+  }
+
+  get currentSlotId(): SaveSlotId | null {
+    return this.activeSlotId;
+  }
+
+  private createTitleActions(): TitleSlotActions {
+    return {
+      startGame: () => this.enterOpeningCutscene(),
+      startNewSlot: slotId => this.startNewGameInSlot(slotId),
+      loadSlot: slotId => this.loadExistingSlot(slotId),
+      invalidateHud: () => {
+        this.hud.invalidateTitle?.();
+      },
+    };
+  }
+
+  private persistActiveSlot(_reason: SaveTriggerReason, overrides?: { endingReached?: boolean }): void {
+    if (this.activeSlotId === null) return;
+    const existing = this.saveStore.getSlot(this.activeSlotId);
+
+    if (this.roamStage?.isReady && typeof this.roamStage.exportWorldSnapshot === 'function') {
+      const snap = this.roamStage.exportWorldSnapshot();
+      const safePose =
+        this.roamStage.isCutsceneActive && existing?.pose ? existing.pose : snap.pose;
+      this.saveStore.saveSlot(this.activeSlotId, {
+        savedAt: Date.now(),
+        pose: safePose,
+        heardClues: snap.heardClues,
+        stormCompleted: snap.stormCompleted,
+        cathedralUnlocked: snap.cathedralUnlocked,
+        openingSeen: true,
+        endingReached: overrides?.endingReached ?? existing?.endingReached ?? false,
+      });
+      return;
+    }
+
+    if (overrides?.endingReached && existing) {
+      this.saveStore.markEndingReached(this.activeSlotId);
+    }
+  }
+
+  private startNewGameInSlot(slotId: SaveSlotId): void {
+    if (this.disposed || this.fade !== null) return;
+    this.activeSlotId = slotId;
+    this.pendingSnapshot = null;
+    this.saveStore.deleteSlot(slotId);
+    this.touchRouter.reset();
+    this.startFade(0, 1, FADE_IN_MS, () => {
+      if (this.disposed) return;
+      this.enterOpeningCutscene();
+    });
+  }
+
+  private loadExistingSlot(slotId: SaveSlotId): void {
+    if (this.disposed || this.fade !== null) return;
+    const record = this.saveStore.getSlot(slotId);
+    if (!record) {
+      this.startNewGameInSlot(slotId);
+      return;
+    }
+    this.activeSlotId = slotId;
+    this.pendingSnapshot = record;
+    this.touchRouter.reset();
+    this.startFade(0, 1, FADE_IN_MS, () => {
+      if (this.disposed) return;
+      this.enterRoamWithSnapshot(record);
+    });
+  }
+
+  enterRoamWithSnapshot(record: SaveSlotRecord): void {
+    if (this.disposed) return;
+    this.activeSlotId = record.slotId;
+    this.pendingSnapshot = record;
+    this.videoStage.stopAndRelease();
+    this.disposeRoamStage();
+    this.enterRoamFromOpening();
   }
 
   /** Cold-start entry: enters TITLE if an external TitleScreen is registered, else straight into OPENING_CG. */
@@ -334,6 +439,8 @@ export class GameApp {
     this.subState = 'normal';
 
     this.activeTitleProvider = provider;
+    provider.resize?.(this.width, this.height);
+    provider.onEnter?.(this.createTitleActions());
     this.hud.setTitleProvider(provider);
     this.setMode('TITLE');
     this.renderer.setRenderTarget(null);
@@ -345,7 +452,6 @@ export class GameApp {
       showAltarPrompt: false,
       showReturnTitle: false,
     });
-    provider.onEnter?.();
   }
 
   private enterOpeningCutscene(): void {
@@ -454,6 +560,10 @@ export class GameApp {
             this.hud.setState({ fps });
           }
         },
+        onSaveTrigger: reason => {
+          if (this.disposed || this.roamLoadSession !== loadSession) return;
+          this.persistActiveSlot(reason);
+        },
         onError: message => {
           if (this.disposed || this.roamLoadSession !== loadSession) return;
           this.hud.setState({
@@ -465,7 +575,15 @@ export class GameApp {
         },
       });
       this.roamStage = stage;
-      void stage.initialize(this.width, this.height).then(() => {
+      const initialSnapshot = this.pendingSnapshot
+        ? {
+            pose: this.pendingSnapshot.pose,
+            heardClues: [...this.pendingSnapshot.heardClues],
+            stormCompleted: this.pendingSnapshot.stormCompleted,
+            cathedralUnlocked: this.pendingSnapshot.cathedralUnlocked,
+          }
+        : undefined;
+      void stage.initialize(this.width, this.height, initialSnapshot).then(() => {
         if (this.disposed || this.roamLoadSession !== loadSession || !stage.isReady) return;
         this.onRoamStageReady(stage);
       });
@@ -487,7 +605,9 @@ export class GameApp {
 
   private onRoamStageReady(stage: RoamStageLike): void {
     if (this.mode !== 'ROAM') return;
+    this.pendingSnapshot = null;
     this.subState = 'normal';
+    this.persistActiveSlot('ready');
     this.hud.setState({
       mode: 'ROAM',
       fps: stage.currentFps,
@@ -509,6 +629,7 @@ export class GameApp {
     this.cgErrorKind = null;
     this.subState = 'normal';
     this.setMode('ENDING_STILL');
+    this.persistActiveSlot('ending', { endingReached: true });
     this.renderer.setRenderTarget(null);
     this.renderer.setClearColor(0x000000, 1);
 
@@ -555,6 +676,10 @@ export class GameApp {
   private reenterOldDream(): void {
     if (this.mode !== 'ENDING_STILL' || this.fade !== null) return;
     this.touchRouter.reset();
+    if (this.activeSlotId !== null) {
+      this.saveStore.deleteSlot(this.activeSlotId);
+      this.pendingSnapshot = null;
+    }
     this.startFade(0, 1, FADE_IN_MS, () => {
       if (this.disposed) return;
       this.videoStage.stopAndRelease();
@@ -566,6 +691,10 @@ export class GameApp {
   private returnToTitle(): void {
     const provider = this.getTitleScreenFn();
     if (!provider || this.fade !== null) return;
+    this.persistActiveSlot(
+      'return-title',
+      this.mode === 'ENDING_STILL' ? { endingReached: true } : undefined,
+    );
     this.touchRouter.reset();
     this.startFade(0, 1, FADE_IN_MS, () => {
       if (this.disposed) return;
@@ -669,9 +798,7 @@ export class GameApp {
     if (this.disposed || this.isInputBlocked()) return;
 
     if (this.mode === 'TITLE' && this.activeTitleProvider) {
-      this.activeTitleProvider.onButtonTap(buttonId, {
-        startGame: () => this.enterOpeningCutscene(),
-      });
+      this.activeTitleProvider.onButtonTap(buttonId, this.createTitleActions());
       return;
     }
 
@@ -728,6 +855,13 @@ export class GameApp {
     }
   }
 
+  private handleBackgroundTouch(type: TouchEventType, clientX: number, clientY: number): void {
+    if (this.disposed) return;
+    if (this.mode === 'TITLE' && this.subState === 'normal') {
+      this.activeTitleProvider?.handleBackgroundTouch?.(type, clientX, clientY);
+    }
+  }
+
   handleTouch(type: TouchEventType, payload: MinigameTouchPayload): void {
     if (this.disposed) return;
     this.touchRouter.handle(type, payload);
@@ -735,9 +869,14 @@ export class GameApp {
 
   onHide(): void {
     if (this.disposed) return;
+    if (this.mode === 'ROAM' || this.mode === 'ENDING_CG' || this.mode === 'ENDING_STILL') {
+      this.persistActiveSlot('hide');
+    }
     this.pausedByHide = true;
     this.touchRouter.reset();
-    if (this.mode === 'OPENING_CG' || this.mode === 'ENDING_CG') {
+    if (this.mode === 'TITLE') {
+      this.activeTitleProvider?.onHide?.();
+    } else if (this.mode === 'OPENING_CG' || this.mode === 'ENDING_CG') {
       this.videoStage.pause();
     } else if (this.mode === 'ROAM') {
       this.roamStage?.pause();
@@ -747,7 +886,9 @@ export class GameApp {
   onShow(): void {
     if (this.disposed) return;
     this.pausedByHide = false;
-    if (this.mode === 'OPENING_CG' || this.mode === 'ENDING_CG') {
+    if (this.mode === 'TITLE') {
+      this.activeTitleProvider?.onShow?.();
+    } else if (this.mode === 'OPENING_CG' || this.mode === 'ENDING_CG') {
       this.videoStage.resume();
     } else if (this.mode === 'ROAM' && this.subState === 'normal') {
       this.roamStage?.resume();
@@ -759,6 +900,7 @@ export class GameApp {
     this.width = Math.max(1, Math.round(width));
     this.height = Math.max(1, Math.round(height));
     this.renderer.setSize(this.width, this.height, false);
+    this.activeTitleProvider?.resize?.(this.width, this.height);
     this.hud.resize(this.width, this.height, pixelRatio);
     this.videoStage.resize(this.width, this.height);
     this.roamStage?.resize(this.width, this.height);
@@ -832,7 +974,20 @@ export class GameApp {
       return;
     }
 
-    // TITLE or ENDING_STILL: pure black canvas + OverlayHud
+    if (this.mode === 'TITLE') {
+      this.activeTitleProvider?.stepFrame?.(dtMs);
+      if (this.activeTitleProvider?.renderBackground) {
+        this.activeTitleProvider.renderBackground(this.renderer);
+      } else {
+        this.renderer.setRenderTarget(null);
+        this.renderer.setClearColor(0x000000, 1);
+        this.renderer.clear(true, true, true);
+      }
+      this.hud.render(this.renderer);
+      return;
+    }
+
+    // ENDING_STILL: pure black canvas + OverlayHud
     this.renderer.setRenderTarget(null);
     this.renderer.setClearColor(0x000000, 1);
     this.renderer.clear(true, true, true);
@@ -843,6 +998,7 @@ export class GameApp {
     return {
       mode: this.mode,
       subState: this.subState,
+      activeSlotId: this.activeSlotId,
       pausedByHide: this.pausedByHide,
       fading: this.fade !== null,
       fadeAlpha: +this.hud.currentFadeAlpha.toFixed(3),
@@ -852,6 +1008,7 @@ export class GameApp {
       roamActive: this.roamStage?.isActive ?? false,
       viewport: { width: this.width, height: this.height },
       hud: this.hud.report(),
+      title: this.activeTitleProvider?.report?.() ?? null,
       video: this.videoStage.report(),
       lastCutsceneSummary: this.lastCutsceneSummary,
       roam: this.roamStage?.report() ?? null,
@@ -864,6 +1021,7 @@ export class GameApp {
     this.fade = null;
     this.touchRouter.reset();
     this.activeTitleProvider?.onLeave?.();
+    this.activeTitleProvider?.dispose?.();
     this.activeTitleProvider = null;
     this.videoStage.dispose();
     this.disposeRoamStage();

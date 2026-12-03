@@ -1,0 +1,30 @@
+{
+  "testedAt": "2026-12-03T09:03:15.554Z",
+  "total": 6,
+  "checks": [
+    {
+      "name": "HOME page renders only Wenjue logo + 2 symmetric buttons (no subtitle/version/health notice) and avoids WeChat capsule",
+      "passed": true
+    },
+    {
+      "name": "HOME <-> ARCHIVE <-> ABOUT navigation, capsule clearance, and ABOUT clipboard copy + toast",
+      "passed": true
+    },
+    {
+      "name": "Empty slot starts OPENING_CG; occupied slot skips OPENING_CG straight to ROAM with restored snapshot; ENDING_STILL lifecycle updates slot",
+      "passed": true
+    },
+    {
+      "name": "In-place modal-free delete: 抹去 -> 确认抹去/取消, blank tap cancels, confirm clears slot",
+      "passed": true
+    },
+    {
+      "name": "Strict vibration boundary: ONLY TITLE domain buttons trigger light vibration; in-game buttons trigger ZERO vibrations",
+      "passed": true
+    },
+    {
+      "name": "Blank-area touches drive TitleAtmosphere fog-rain interaction and decay; button touches NEVER leak to atmosphere",
+      "passed": true
+    }
+  ]
+}

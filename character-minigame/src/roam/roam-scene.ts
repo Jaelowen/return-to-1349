@@ -7,8 +7,10 @@ import { FootstepPhase } from './footstep-phase';
 import { GroundFog } from './ground-fog';
 import { OvercastSky } from './overcast-sky';
 import { CathedralController, type CathedralZoneState } from './cathedral-controller';
-import { StormCutscene, type StormAudioCue } from './storm-cutscene';
+import { StormCutscene, STORM_TIMELINE, type StormAudioCue } from './storm-cutscene';
 import { CathedralCutscene, type CathedralAudioCue } from './cathedral-cutscene';
+import { NIGHT } from './rainy-night-settings';
+import type { SavedPose } from '../game/save-store';
 
 /** Shared scene/animation path for the native Canvas and local regression preview. */
 export class RoamScene {
@@ -46,6 +48,8 @@ export class RoamScene {
   onHallLoopOverride: (gain: number | null) => void = () => {};
   onRainVolumes: (street: number, umbrella: number) => void = () => {};
   onCutsceneStateChange: (active: boolean) => void = () => {};
+  onStormCompleted: () => void = () => {};
+  onCathedralCompleted: () => void = () => {};
   get cutsceneActive(): boolean { return this.storm.active || this.cathedralCutscene.active; }
   private lastZoneKey = '';
   private walking = false;
@@ -231,6 +235,7 @@ export class RoamScene {
       this.cathedral.setDoorMode('always-open');
       this.cathedral.setAllStarLightsNormalized(1.0);
       this.onCutsceneStateChange(this.storm.active);
+      this.onCathedralCompleted();
     }
 
     // Doors and audio spatial triggers always follow the character's true world position, never the cutscene camera.
@@ -261,6 +266,7 @@ export class RoamScene {
       const saved=this.storm.pose;
       if(saved) this.controller.restorePose(saved);
       this.onCutsceneStateChange(this.cathedralCutscene.active);
+      this.onStormCompleted();
     }
 
     this.cameraOverridePos = cathFrame.cameraPosition ?? frame.cameraPosition;
@@ -290,6 +296,70 @@ export class RoamScene {
     }
     this.sync();
   }
+  /** Export safe player pose; during active cutscenes preserves the cutscene's locked pre-cutscene pose. */
+  exportPoseSnapshot(): SavedPose {
+    if (this.cathedralCutscene.active && this.cathedralCutscene.pose) {
+      return this.cathedralCutscene.pose;
+    }
+    if (this.storm.active && this.storm.pose) {
+      return this.storm.pose;
+    }
+    return {
+      position: [this.controller.position.x, this.controller.position.y, this.controller.position.z],
+      heading: this.controller.heading,
+      yaw: this.controller.yaw,
+      pitch: this.controller.pitch,
+    };
+  }
+
+  /** Restore world state (pose with ground check, storm/rain weather, unlocked cathedral + 7 stars) before first frame. */
+  applyWorldState(state: {
+    pose: SavedPose;
+    stormCompleted: boolean;
+    cathedralUnlocked: boolean;
+  }): CathedralZoneState {
+    if (state.cathedralUnlocked) {
+      this.cathedralCutscene.restoreCompleted();
+      this.cathedral.restoreUnlockedOpen();
+    }
+
+    const [px, py, pz] = state.pose.position;
+    const groundY = this.controller.world.ground(px, pz, Math.max(3.0, py + 0.6));
+    const safeY = groundY !== undefined ? groundY : py;
+    this.controller.restorePose({
+      position: [px, safeY, pz],
+      heading: state.pose.heading,
+      yaw: state.pose.yaw,
+      pitch: state.pose.pitch,
+    });
+
+    if (state.stormCompleted) {
+      this.storm.restoreCompleted();
+      this.fog.setStormClearing(200, 0, 0, STORM_TIMELINE.fogClearWidth);
+      this.fog.update(0);
+      this.sky.setLightning(0);
+      this.sky.update();
+      this.night.setLightningFlash(0);
+      this.night.setRainIntensity(1, true);
+      this.night.recenterRain(this.controller.position);
+      this.night.update(0, this.controller.position);
+    }
+
+    const zone = this.cathedral.update(0, this.controller.position, false);
+    this.lastZoneKey = `${zone.insideCathedral}|${zone.nearDoor}|${zone.nearAltar}|${zone.doorOpen}|${zone.doorMode}`;
+    this.onZoneChange(zone);
+
+    if (state.stormCompleted) {
+      const streetGain = zone.insideCathedral ? NIGHT.audio.streetVolume * 0.28 : NIGHT.audio.streetVolume;
+      const umbrellaGain = zone.insideCathedral ? 0 : NIGHT.audio.umbrellaVolume;
+      this.lastRainVolKey = `${streetGain.toFixed(4)}|${umbrellaGain.toFixed(4)}`;
+      this.onRainVolumes(streetGain, umbrellaGain);
+    }
+
+    this.sync();
+    return zone;
+  }
+
   suspend(){this.controller.input.clear();this.footsteps.reset();this.walking=false;this.cycle?.stop(0);this.onStopped();}
   private sync() {
     this.stickBase.visible=!this.cutsceneActive;

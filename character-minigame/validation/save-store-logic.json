@@ -1,0 +1,26 @@
+{
+  "testedAt": "2026-12-03T09:03:15.306Z",
+  "total": 5,
+  "checks": [
+    {
+      "name": "Empty store initializes cleanly with 3 null slots and null lastPlayedSlotId",
+      "passed": true
+    },
+    {
+      "name": "3 independent save slots persist synchronously, reload accurately, and track lastPlayedSlotId",
+      "passed": true
+    },
+    {
+      "name": "Corrupt JSON, bad schema, NaN coordinates, and unknown clue IDs degrade safely without throwing",
+      "passed": true
+    },
+    {
+      "name": "Stage titles, X/10 investigation progress, and MM-DD HH:mm formatting match specification",
+      "passed": true
+    },
+    {
+      "name": "StormCutscene, CathedralController, CathedralCutscene, SceneAudio, and RoamScene restore full world state without retriggering cutscenes",
+      "passed": true
+    }
+  ]
+}

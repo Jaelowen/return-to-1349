@@ -1,60 +1,68 @@
-# Return to 1349
+# Return to 1349（微信小游戏）
 
-以《诡秘之主》为背景的第三人称探索微信小程序。玩家将操控奥黛丽·霍尔，进入一位贝克兰德大雾霾事件幸存者的梦境，重返第五纪 1349 年末。
+运行于移动端 WebGL2 的第三人称雨夜探索**微信小游戏**（横屏单入口，原生 Canvas + Three.js）。个人非商业独立作品，无登录、无广告、无内购。
 
-## 故事背景
+玩家在 1349 年末被黄黑色浓雾吞没的维多利亚风格雨夜街巷中执伞漫步，循着空间中的线索声场穿过街区、见证风暴驱雾与教堂开启，最终步入教堂圣坛完成探索。
 
-奥黛丽寻找到一位贝克兰德大雾霾事件的幸存者。她进入幸存者的梦境，回到第五纪 1349 年末，大雾霾降临的那个下午。
+## 核心特性
 
-黄黑色的浓雾吞没了街道。玩家将操控奥黛丽循着哭声穿过街巷，调查那一天究竟发生了什么。
+- **交互式雾雨主标题系统**：底层采用 0 外部贴图 / 0 FBO 的 WebGL2 FBM 浓雾、远景暖晕、斜雨丝与雾尘粒子实时渲染，空白区支持指尖划动拨雾散雨（~2 秒平滑合拢）；提供**主标题 / 梦境档案 / 关于作品**三大独立全屏页，遵循暗黑古铜金细线排版并适配横屏安全区与胶囊避让。
+- **3 槽本地自动存档与世界还原**：基于 `wx.setStorageSync` / `wx.getStorageSync` 同步落盘，支持空槽开启新程、已有槽跳过开场过场直入 3D 场景并完整还原角色位姿、已听线索进度（`X / 10`）、风暴后雨夜天气、教堂常开大门与七星状态；支持原地无浮层删档。
+- **第三人称 3D 漫步与实时光影**：左摇杆按镜头朝向移动、右侧滑动环绕视角；连续凸体碰撞与贴墙滑动、镜头避障；200 根骨骼持伞待机与三段行走动画平滑切换；深度感知体积雾、煤气灯雨夜灯光、雷雨驱雾过场与教堂七星点亮过场。
+- **空间声场与线索叙事**：28 路腾讯云 COS 空间音频（街巷环境、10 条叙事线索、风暴与教堂过场、祈祷厅室内底噪）+ 6 路包内雨声与脚步短 WAV，触发第 5 线索风暴驱雾与第 7 线索教堂开启事件。
+- **过场影像与统一离屏 2D HUD**：使用 `wx.createVideo({ underGameView: true })` 承载开场/终章过场与后台串行静默预热；全游戏 UI 通过离屏 2D Canvas → `THREE.CanvasTexture` 正交叠加层按需重绘，配合全局防穿透触摸路由。
+- **轻量单主包 + COS 持久化缓存**：打包产物约 `1.95 MB`（远低于微信小游戏 `4 MB` 主包上限）；GLB 3D 模型、MP4 过场视频与空间音频全部经腾讯云 COS 分发并缓存至 `wx.env.USER_DATA_PATH`（带版本、字节数与 MD5 校验及 `.part` 清理）。
 
-## 当前进度
+## 目录结构
 
-项目使用原生微信小程序 Canvas 与 Three.js。当前可运行内容是持伞奥黛丽在贝克兰德街景中的第三人称漫游：
+- `character-minigame/`：当前唯一活跃的微信小游戏工程（源码、构建配置、静态资源、16 套 Node 自动化单测与验证报告）。
+- `art-source/`：角色建模、街景、教堂、过场影像与音频制作源工程（大型未提交中间素材保留在本地）。
+- `threejs-miniprogram/`：早期历史适配库源码参考（保留原始 LICENSE，不参与当前构建）。
+- `MINIGAME_DEVELOPMENT_LOG.md`：小游戏阶段完整开发日志、包体审计与真机/模拟器验收记录。
 
-- 左摇杆按镜头朝向移动，右侧拖动环绕镜头。
-- 主要沿线障碍碰撞、贴墙滑动与镜头避障。
-- 根据碰撞后的实际位移，切换站立与三段持伞行走动画。
+> 注：早期微信小程序历史工程（`character-miniprogram/`）已归档并移出远端仓库主线，项目全面以 `character-minigame/` 微信小游戏形态维护。
 
-角色与街景资产、操控和主要沿线碰撞已接入；生产构建、浏览器检查及微信模拟器加载已通过。模型已切换到腾讯云 COS，实际请求、渲染和动画验证通过，用户已确认本次跨网验收成功。手机型号、逐项操控验收和性能数据尚未记录。
+## 快速开始
 
-故事设定已确定，梦境叙事、循声调查、黄黑浓雾、雨景与声音尚待实现；当前画面中的灯光和薄雾用于漫游验证。
-
-## 目录
-
-- `character-miniprogram/`：当前小程序源码、锁文件、构建配置、Walk 资产和验证报告。
-- `art-source/adurey-hall/`：原始静态角色、Blender 源文件、参考图和素材署名。
-- `art-source/audrey-umbrella/`：独立雨伞及基础 Idle / Walk 持伞工程。
-- `art-source/audrey-walk-variants/`：当前三段持伞行走成品、制作脚本和验收报告。
-- `art-source/Backlund/`：贝克兰德街景、六机位预览、来源与验证报告。
-- `threejs-miniprogram/`：保留作参考的旧版适配库源码，与当前项目依赖分开使用。
-- `server_setup.yaml`：Ubuntu Blender 建模服务器初始化配置，不含连接密码。
-
-## 运行
+### 1. 安装依赖、测试与构建
 
 ```bash
-cd character-miniprogram
+cd character-minigame
 npm ci
+npm run typecheck
+npm test
 npm run build
-# 或 npm run dev，持续监听修改
+# 开发监听模式：npm run dev
 ```
 
-在微信开发者工具中导入 `character-miniprogram/` 根目录，默认打开 `pages/index/index`。`project.config.json` 已设置 `miniprogramRoot: "dist/"`。
+### 2. 在微信开发者工具中运行
 
-默认构建首次从腾讯云 COS 下载角色与街景，校验后保存版本化本地文件，后续冷启动优先复用；不依赖本机模型服务，GLB 不打入小程序代码包。微信后台须将 `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com` 加入 **downloadFile 合法域名**。下载流程、缓存与历史 4G/5G 验收见 [COS 接入说明](character-miniprogram/COS_DEPLOYMENT.md)。
+1. 先执行 `npm run build` 生成 `character-minigame/dist/`。
+2. 在微信开发者工具中选择**小游戏**模式，**直接导入构建产物目录 `character-minigame/dist/`**（不要导入外层目录）。
+3. 在微信公众平台小游戏后台 **开发管理 → 开发设置 → 服务器域名** 中，将远程资源域名加入 `downloadFile` 合法域名：
+   - `https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com`
 
-需要临时切回同 Wi-Fi 局域网模型联调时，在 `character-miniprogram/` 运行：
+### 3. 模拟器与真机验证说明
 
-```bash
-npm run roam:lan
-```
+- 非视频页面与交互（主标题三页、交互式雾雨、3 槽存档读写与还原、3D 街景/教堂漫步、HUD、终章定格页）可在桌面微信开发者工具模拟器中直接验收。
+- 涉及原生 `wx.createVideo({ underGameView: true })` 的开场/终章过场播放、顶层「跳过」按钮透出与销毁切回 3D 场景，需使用手机真机预览实测（桌面模拟器原生视频层存在宿主置顶与销毁残留黑屏限制）。
 
-该命令会覆盖本次构建的模型地址为局域网 URL；之后重新执行普通 `npm run build` 可恢复 COS 默认地址。本机浏览器资产预览仍可通过 `npm run model:serve` 启动，详见 [行走验证说明](character-miniprogram/WALK_PREVIEW.md)。
+## 固定依赖与验收基线
 
-## 固定依赖与验证状态
+- **核心依赖**（以 [character-minigame/package-lock.json](character-minigame/package-lock.json) 为准）：
+  - `three@0.172.0` / `@types/three@0.172.0`
+  - `@minisheep/three-platform-adapter@2.0.4`（小游戏入口 `@minisheep/three-platform-adapter/wechat-game`）
+  - `@minisheep/mini-program-polyfill-core@1.1.4`
+  - `vite@6.4.6`、`typescript@5.7.3`、`vite-plugin-glsl@1.3.1`
+- **验收状态**：
+  - `npm run typecheck`：0 报错
+  - `npm test`：16 套自动化单测 **158 / 158 PASS**
+  - `npm run build`：单主包 `dist/` 共 12 个文件，总计 **`1,954.35 KB`**（`dist/game.js` `1,039.45 KB`、`0` 个 `.glb/.mp4/.mp3` 入包、`urlCheck: true`）
+  - 已完成微信开发者工具模拟器非视频全流程实屏验收，以及 Android 真机 WebGL2 漫步、空间音频、视频过场与 HUD 状态机核心链路实测（详见 [MINIGAME_DEVELOPMENT_LOG.md](MINIGAME_DEVELOPMENT_LOG.md)）。
 
-Three.js / 类型 0.172.0、`@minisheep/three-platform-adapter` 2.0.4、polyfill 1.1.4、分包插件 1.0.2、weapp-vite 2.1.4；精确安装结果以 `character-miniprogram/package-lock.json` 为准。
+## 致谢与许可
 
-生产构建通过；当前 GLB 有 200 根骨骼、原 Idle 和三段 2 秒行走，glTF Validator 为 0 错误、0 警告。Blender 回导、Three.js 轮播及微信模拟器已验证；约 60 FPS 为 Mac 模拟器结果，真机性能未测。当前制作流程、动画调整、哈希与验证边界见 [三段持伞行走说明](art-source/audrey-walk-variants/README.md)。
-
-角色为同人制作；模型、贴图和参考图来源及许可见 [素材署名](art-source/adurey-hall/SOURCES.md)。当前小程序基于 [微羊 weapp-vite 模板](https://github.com/minisheeep/threejs-miniprogram-template/tree/weapp-vite)，上游提交 `169b4e5247df8144dec205f548fbe9c8315f8aac`；旧适配库源自 [wechat-miniprogram/threejs-miniprogram](https://github.com/wechat-miniprogram/threejs-miniprogram)，保留其 LICENSE。
+- 特别致谢微羊（[@minisheep](https://three.minisheep.cn/)）提供的 Three.js 微信小游戏适配层与构建插件支持（参考模板：[threejs-miniprogram-template / wechat-game-ts](https://github.com/minisheeep/threejs-miniprogram-template/tree/wechat-game-ts)）。
+- 早期历史参考适配库源自 [wechat-miniprogram/threejs-miniprogram](https://github.com/wechat-miniprogram/threejs-miniprogram)，保留其原有许可协议。
+- 角色与场景美术素材来源及署可见 [art-source/adurey-hall/SOURCES.md](art-source/adurey-hall/SOURCES.md)。
+- 本项目源码基于 [MIT License](LICENSE) 开源。

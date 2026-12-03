@@ -146,6 +146,24 @@ export class StormCutscene {
     return true;
   }
 
+  /** Restore post-storm rain-only weather state directly from a save slot without replaying the cutscene. */
+  restoreCompleted(): void {
+    this.weatherMode = 'rain-only';
+    this.phase = 'complete';
+    this.triggered = true;
+    this.elapsed = STORM_TIMELINE.cutBackSec;
+    this.postRainElapsed = STORM_TIMELINE.umbrellaFadeSec;
+    this.firedOracle = true;
+    this.firedWind = true;
+    this.firedThunder = true;
+    this.peakFlashEmitted = true;
+    this.rainRecenteredForMainStreet = true;
+    this.rainRecenteredForPlayer = true;
+    this.lastFlashIntensity = 0;
+    this.lastClearFrontX = 200;
+    this.lastRainIntensity = 1;
+  }
+
   step(dt: number, insideCathedral: boolean): StormCutsceneFrame {
     const safeDt = Math.max(0, Math.min(dt, 0.1));
     const audioCues: StormAudioCue[] = [];

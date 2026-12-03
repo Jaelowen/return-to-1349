@@ -13,7 +13,9 @@ import { VideoCutsceneStage } from './video/video-cutscene-stage';
 import { OverlayHud } from './hud/overlay-hud';
 import { HUD_COPY, type HudViewState } from './hud/hud-layout';
 import { GameApp } from './game/game-app';
+import { SaveStore, type SaveSlotId, type SaveSlotWriteInput } from './game/save-store';
 import { registerTitleScreen, getRegisteredTitleScreen } from './game/title-slot';
+import { TitleScreen } from './title/title-screen';
 
 const handle = wechatGame.useCanvas();
 const winInfo = wx.getWindowInfo();
@@ -33,6 +35,15 @@ renderer.setPixelRatio(dpr);
 renderer.setSize(curWidth, curHeight, false);
 
 const sharedCache = new LocalFileCache();
+const saveStore = new SaveStore();
+const defaultTitleScreen = new TitleScreen({
+  width: curWidth,
+  height: curHeight,
+  saveStore,
+  logoPath: 'static/wenjue-game-logo.png',
+});
+registerTitleScreen(defaultTitleScreen);
+
 const overlayHud = new OverlayHud({
   width: curWidth,
   height: curHeight,
@@ -66,6 +77,7 @@ const app = new GameApp({
   renderer,
   cache: sharedCache,
   hud: overlayHud,
+  saveStore,
   width: curWidth,
   height: curHeight,
   createVideoStage: cb =>
@@ -107,6 +119,9 @@ const app = new GameApp({
       },
       onFps: fps => {
         cb.onFps(fps);
+      },
+      onSaveTrigger: reason => {
+        cb.onSaveTrigger?.(reason);
       },
       onError: message => {
         console.error('[Phase4 Roam] error:', message);
@@ -172,7 +187,9 @@ interface ValidationCommand {
   y?: number;
   dx?: number;
   dy?: number;
+  steps?: number;
   time?: number;
+  saves?: Array<{ slotId: SaveSlotId; data: SaveSlotWriteInput }>;
 }
 
 function consumeValidationCommand(): ValidationCommand | null {
@@ -297,6 +314,55 @@ function executeValidationCommand(cmd: ValidationCommand): boolean {
   }
   if (cmd.action === 'seek-video') {
     app.videoStage.seek(cmd.time ?? 0);
+    persistReport();
+    return true;
+  }
+  if (cmd.action === 'seed-saves') {
+    saveStore.clearAll();
+    if (Array.isArray(cmd.saves)) {
+      for (const item of cmd.saves) {
+        saveStore.saveSlot(item.slotId, item.data);
+      }
+    }
+    overlayHud.invalidateTitle();
+    app.stepFrame(16);
+    persistReport();
+    return true;
+  }
+  if (cmd.action === 'clear-saves') {
+    saveStore.clearAll();
+    overlayHud.invalidateTitle();
+    app.stepFrame(16);
+    persistReport();
+    return true;
+  }
+  if (cmd.action === 'swipe-bg') {
+    const sx = cmd.x ?? Math.round(curWidth * 0.25);
+    const sy = cmd.y ?? Math.round(curHeight * 0.45);
+    const dx = cmd.dx ?? Math.round(curWidth * 0.48);
+    const dy = cmd.dy ?? -24;
+    const steps = Math.max(2, Math.min(20, Math.round(cmd.steps ?? 8)));
+    const id = 418;
+    app.handleTouch('touchstart', {
+      touches: [{ identifier: id, clientX: sx, clientY: sy }],
+      changedTouches: [{ identifier: id, clientX: sx, clientY: sy }],
+    });
+    app.stepFrame(16);
+    for (let i = 1; i <= steps; i++) {
+      const t = i / steps;
+      const cx = sx + dx * t;
+      const cy = sy + dy * t;
+      app.handleTouch('touchmove', {
+        touches: [{ identifier: id, clientX: cx, clientY: cy }],
+        changedTouches: [{ identifier: id, clientX: cx, clientY: cy }],
+      });
+      app.stepFrame(16);
+    }
+    app.handleTouch('touchend', {
+      touches: [],
+      changedTouches: [{ identifier: id, clientX: sx + dx, clientY: sy + dy }],
+    });
+    app.stepFrame(16);
     persistReport();
     return true;
   }

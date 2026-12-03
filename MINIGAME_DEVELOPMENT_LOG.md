@@ -617,3 +617,60 @@
 ### 4. 分支收口与下一步
 - 已将纯净 `feat/phase4-hud-gameapp` 合入 `main`，已删除临时真机验证分支 `verify/phase4-device`，并刷新微信开发者工具 `character-minigame/dist/`。
 - **未验证 / 后续可选**：真机补测一次「再入旧梦」按钮实操、iOS 真机全链路抽检、以及后续正式主标题美术通过 `src/game/title-slot.ts` 接入与微信小游戏提审前性能/合规终检。
+
+
+---
+
+## 2026-12-03T17:07:30+08:00 · Phase 4 终章收口：实现交互式雾雨主标题系统（三独立页）与 3 槽本地自动存档并完成模拟器实屏验收
+
+### 1. 用户目标与完成的改动
+
+- **主标题视觉与 Logo 合规资产处理**：
+  - 按用户要求采用新上传的立体浮雕古铜金「文珏游戏」PNG 原图（`2000×666` RGBA）：执行去绿边溢色（清除全部 `1,289` 像素绿色色键残边至 `0` 残留）、紧裁透明边距并 Lanczos 下采样至 `512×111` 透明 PNG，母版存至 `art-source/return-to-1349/logo-wenjue-game-embossed.png`，小游戏静态资源写入 `character-minigame/static/wenjue-game-logo.png`（`81.76 KB`）；
+  - 按用户要求将 `HOME` 页 Logo 展示尺寸调整为原方案的 **1/2**（`maxW: 176, maxH: 44`，横屏 `923×412` 下实绘 `176×38`）；`ENDING_STILL` 终章定格页保持原 `static/return-to-1349-logo.png`（`50.33 KB`）不变。
+- **模块 1：交互式 WebGL2 雾雨氛围层（`src/title/title-atmosphere.ts`）**：
+  - 实现 0 外部模型/贴图、0 FBO 的底层全屏氛围渲染：`#06080b → #0c1218` 暗夜底幕 + 双层低速流动 FBM 1349 黄黑雾霭 + 远景低透明度煤气灯古铜金 `#d0b378` 呼吸晕光（仅光晕无灯具）+ 电影级暗角与暗部胶片颗粒；叠加 `144` 条分视差半透明斜雨丝（`THREE.LineSegments`）与 `36` 颗慢速飘移雾尘微粒（`THREE.Points`）；
+  - 维护 `8` 槽 `vec4(uv.x, uv.y, strength, radius)` 触摸轨迹环，仅响应 `TouchRouter` 透传的空白区触控（命中按钮的手指严格拦截不透传），在触点半径内平滑压低雾密度、施加径向外推扰动并排斥淡化附近雨丝与微粒，松手后在约 `1.8–2.5s` 内指数衰减合拢；切离 `TITLE` 时立即停止渲染并释放 GPU 资源。
+- **模块 2：三独立全屏页面（`src/title/title-layout.ts`、`src/title/title-screen.ts`）**：
+  - 严格遵守维多利亚暗黑古铜金细线体系（`2px` 微圆角、双层细线框、微菱形 `◆`、宽字距宋体、无毛玻璃/无光球/无扫光/无弹窗抽屉），动态适配横屏 `safeArea` 与右上角微信胶囊避让；
+  - `HOME`：仅居中 1/2 尺寸浮雕「文珏游戏」Logo + 左右对称双键（`◆ 步入梦境 ◆` 切 `ARCHIVE`、`关于作品` 切 `ABOUT`），无副标题、无版本号、无健康游戏忠告；
+  - `ARCHIVE`：左上安全区 `← 返回` + 居中页眉 `梦境档案` + 横向三列等宽 `档案 Ⅰ / Ⅱ / Ⅲ`（空槽 `◇ 空白梦境 / 轻触开启新程`，已有槽双金框 + 最近槽 `◆` + 阶段自动映射 + `MM-DD HH:mm` + `调查进度 X / 10` 及 `2px` 古铜金进度条）；原地无浮层删档（`抹去` → `确认抹去 #d48c78 / 取消`，点空白/返回自动取消确认态）；
+  - `ABOUT`：双栏典籍排版（左栏作品与作者信息 + 中文避头点换行；中线 `1px` 古铜金竖线；右栏技术致谢 + `GitHub` / `Email` 细线可点复制行，调用 `wx.setClipboardData` 与 `wx.showToast`）；
+  - 震动边界：仅 `TITLE` 域全部有效按钮调用 `wx.vibrateShort({ type: 'light', fail: () => {} })`（外包 `try/catch`），游戏内（`CG_PLAYING` / `ROAM` / `ENDING_STILL`）0 震动且不新增按钮。
+- **模块 3 & 4：3 槽同步自动存档、世界状态完整还原与底层管线扩展**：
+  - 新增 `src/game/save-store.ts`（`return_to_1349_saves_v1`，支持注入存储适配器、严格 schema/坐标/`NaN`/未知线索校验与损坏 JSON 安全降级）；
+  - 补齐 `StormCutscene.restoreCompleted()`、`CathedralController.restoreUnlockedOpen()`、`CathedralCutscene.restoreCompleted()`、`SceneAudio.onClueConfirmed / exportProgress / restoreProgress` 与 `RoamScene` / `RoamStage` 的 `exportWorldSnapshot` / `applyWorldSnapshot` 及移动/停步/里程碑自动存盘触发；
+  - 最小化扩展 `src/game/touch-router.ts`（`onBackgroundTouch`）、`src/game/title-slot.ts`、`src/hud/overlay-hud.ts`（`transparentBackground` 透出与 `invalidateTitle()`）、`src/game/game-app.ts`（激活槽位管理、空槽播 `OPENING_CG` vs 已有槽跳过开场 CG 直入 `ROAM` 还原世界、三重同步落盘、终章三键联动）与 `src/game.ts`（冷启动默认注册 `TitleScreen`）。
+- **新增 2 套 Node 单元测试并接入 `npm test`**：`scripts/test-save-store.mjs`（5/5）、`scripts/test-title-screen.mjs`（6/6）。
+
+### 2. 依赖、包体体积审计与可复现命令
+
+- 依赖变化：无新增或升级 npm 依赖。
+- 可复现校验命令（`character-minigame/`）：
+  ```bash
+  npm run typecheck
+  npm test
+  npm run build
+  ```
+- 实测结果：
+  - `tsc --noEmit`：PASS（0 错误）；
+  - `npm test`：**16 套单测 158/158 PASS**；
+  - `vite build`：单主包 `dist/` 共 `12` 文件，总计 **`1,954.35 KB`**（`2,001,253 B`，远低于 `4,096 KB` 主包上限）；其中 `dist/game.js` `1,039.45 KB`、`dist/static/wenjue-game-logo.png` `81.76 KB`、`dist/static/return-to-1349-logo.png` `50.33 KB`；`0` 个 `.glb/.mp4/.mp3` 入包；`urlCheck: true`，无 `minigameRoot` / `miniprogramRoot`。
+
+### 3. 微信开发者工具模拟器实屏验收结果（无 `wx.createVideo` 链路）
+
+- 在微信开发者工具（`character-minigame/dist/`，基础库 `3.18.1`，WebGL2，`923×412`）完成全流程实屏截图人工读图与运行时快照核查：
+  1. `validation/title-01-home.jpg`：`HOME` 初始页——1/2 尺寸浮雕古铜金「文珏游戏」Logo 清晰无绿边、无副标题无版本号无健康忠告、对称双键与底层雾雨氛围层次自然、右上角完整避让微信胶囊；静态帧 `redrawCount` 保持恒定（0 空转重绘）；
+  2. `validation/title-02-home-swipe.jpg`：空白区划动触发雾霭拨散与雨丝局域淡化，无霓虹光圈，不触发任何按钮；
+  3. `validation/title-03-archive.jpg`：`ARCHIVE` 3 槽页——`档案 Ⅰ`（`教堂已启`、`调查进度 7 / 10`、进度条、右上 `◆`）、`档案 Ⅱ`（`浓雾街巷`、`调查进度 4 / 10`）与 `档案 Ⅲ`（`◇ 空白梦境`）三列均衡，顶部避让胶囊；
+  4. `validation/title-04-archive-delete-confirm.jpg`：点击 `抹去` 后原地切换 `确认抹去`（`#d48c78`）与 `取消`，无弹窗遮罩；
+  5. `validation/title-05-about.jpg`：`ABOUT` 双栏独立页——中轴细金竖线、左栏中文标点无行首孤字、右栏 `GitHub` / `Email` 复制行排布整洁；
+  6. `validation/title-06-roam-restored.jpg` & `validation/title-06b-ending-still.jpg`：从 `ARCHIVE` 点击已有进度 `档案 Ⅰ` 成功跳过 `OPENING_CG`（`videoState: "idle"`）直入 `ROAM` 并完整还原圣坛坐标 `[0, 1.12, -71.2]`、`weatherMode: "rain-only"`、`fogEnabled: false`、`rainIntensity: 1`、`doorMode: "always-open"`、`litStars: 7`、`heardClueCount: 7` 与 `◆ 凝视圣坛 ◆`（`45 FPS`）；随后进入 `ENDING_STILL` 确认仍使用原 `static/return-to-1349-logo.png`，且左上角 `返回标题` 正常返回 `HOME` 并将 `档案 Ⅰ` 更新为 `终章余响`；
+  - 控制台错误检索结果为空（0 红错），全流程 `glError === 0`、`partFiles: []`。
+
+### 4. 未验证边界与下一步
+
+- **留待手机真机手测的边界**：
+  1. 实体 Android / iOS 手机上 `wx.vibrateShort({ type: 'light' })` 在主标题域内的实际触感强度与静音/系统震动开关表现；
+  2. 实体手机上通过微信小游戏隐私协议配置后的 `wx.setClipboardData` / `wx.showToast` 实际弹出体验；
+  3. 实体手机真机完整闭环：空槽开新档播放真实 `OPENING_CG`（`wx.createVideo` + `underGameView: true`）→ 漫步自动存盘 → 切后台/强杀重进后从 `ARCHIVE` 读档跳过 OP 直入 `ROAM` → 圣坛触发 `ENDING_CG` → `ENDING_STILL` 三键联动（含「返回标题」与「再入旧梦」重置当前槽位）。

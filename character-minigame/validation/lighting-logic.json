@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-03T05:38:18.757Z",
+  "testedAt": "2026-12-03T09:03:16.613Z",
   "checks": [
     "Every light aligns with an actual GLB mantle",
     "Window positions use the current GLB",

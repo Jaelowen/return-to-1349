@@ -370,6 +370,27 @@ export class CathedralController {
     }
   }
 
+  /** Restore unlocked permanently-open cathedral doors and all 7 star lights directly from a save slot. */
+  restoreUnlockedOpen() {
+    this.setCutsceneOverride(null, null);
+    this.doorMode = 'always-open';
+    this.state.doorMode = 'always-open';
+    this.doorTargetOpen = true;
+    this.activeClip = 'open';
+    this.openProgress = 1;
+    if (this.closeAction) this.closeAction.stop();
+    if (this.openAction) {
+      this.openAction.reset();
+      this.openAction.time = this.clipDuration;
+      this.openAction.play();
+    }
+    this.mixer?.update(0);
+    this.world?.setCathedralDoorsOpen(true);
+    this.state.doorState = 'open';
+    this.state.doorOpen = true;
+    this.setAllStarLightsNormalized(1.0);
+  }
+
   private inDoorThreshold(pos: THREE.Vector3): boolean {
     return Math.abs(pos.x) < 2.25 && pos.z <= -46.35 && pos.z >= -47.90;
   }

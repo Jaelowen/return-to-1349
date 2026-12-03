@@ -37,6 +37,9 @@ Thumbs.db
 *.blend1
 *.blend2
 
+# Archived legacy miniprogram (replaced by character-minigame/)
+character-miniprogram/
+
 # Local instructions and development journals
 cofig.txt
 agents.md

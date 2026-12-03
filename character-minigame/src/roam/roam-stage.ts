@@ -6,6 +6,18 @@ import { RoamScene, releaseObject } from './roam-scene';
 import type { Finger } from './roam-input';
 import { RoamAudio } from './roam-audio';
 import { SceneAudio } from './scene-audio';
+import type { WorldSnapshot } from '../game/save-store';
+
+export type SaveTriggerReason =
+  | 'ready'
+  | 'clue'
+  | 'storm'
+  | 'cathedral'
+  | 'stop'
+  | 'walk-interval'
+  | 'hide'
+  | 'return-title'
+  | 'ending';
 
 export interface RoamProgress {
   stage: string;
@@ -24,6 +36,7 @@ export interface RoamStageOptions {
   onProgress?: (progress: RoamProgress) => void;
   onZoneChange?: (zone: RoamZoneUpdate) => void;
   onFps?: (fps: number) => void;
+  onSaveTrigger?: (reason: SaveTriggerReason) => void;
   onError?: (message: string) => void;
 }
 
@@ -44,6 +57,7 @@ export class RoamStage {
   private readonly onProgress?: (progress: RoamProgress) => void;
   private readonly onZoneChange?: (zone: RoamZoneUpdate) => void;
   private readonly onFps?: (fps: number) => void;
+  private readonly onSaveTrigger?: (reason: SaveTriggerReason) => void;
   private readonly onError?: (message: string) => void;
 
   readonly runtime = new RoamScene();
@@ -65,6 +79,9 @@ export class RoamStage {
   private lastFpsAt = Date.now();
   private fps = 0;
   private lastZone: RoamZoneUpdate = { insideCathedral: false, nearAltar: false };
+  private lastSaveTriggerAt = 0;
+  private continuousWalkMs = 0;
+  private wasMoving = false;
 
   constructor(options: RoamStageOptions) {
     this.renderer = options.renderer;
@@ -73,6 +90,7 @@ export class RoamStage {
     this.onProgress = options.onProgress;
     this.onZoneChange = options.onZoneChange;
     this.onFps = options.onFps;
+    this.onSaveTrigger = options.onSaveTrigger;
     this.onError = options.onError;
   }
 
@@ -96,7 +114,11 @@ export class RoamStage {
     return { ...this.lastZone };
   }
 
-  async initialize(width: number, height: number): Promise<void> {
+  get isCutsceneActive(): boolean {
+    return this.runtime.cutsceneActive;
+  }
+
+  async initialize(width: number, height: number, initialSnapshot?: WorldSnapshot): Promise<void> {
     if (this.disposed) return;
     try {
       this.configureRendererOpaque();
@@ -163,6 +185,10 @@ export class RoamStage {
       if (this.disposed) return;
       this.wireRuntimeCallbacks();
 
+      if (initialSnapshot) {
+        this.applyWorldSnapshot(initialSnapshot);
+      }
+
       this.ready = true;
       this.emitProgress('循声穿行，直至钟楼尽头', '左侧摇杆移动 · 右侧滑动视角', 100);
       this.configureRendererOpaque();
@@ -198,8 +224,20 @@ export class RoamStage {
     this.runtime.onHallLoopOverride = gain => this.sceneAudio?.setHallLoopOverride(gain);
     this.runtime.onRainVolumes = (street, umbrella) => this.audio?.setVolumes(street, umbrella);
     this.runtime.onCutsceneStateChange = active => this.sceneAudio?.setCluesSuspended(active);
+    this.runtime.onStormCompleted = () => {
+      this.lastSaveTriggerAt = Date.now();
+      this.onSaveTrigger?.('storm');
+    };
+    this.runtime.onCathedralCompleted = () => {
+      this.lastSaveTriggerAt = Date.now();
+      this.onSaveTrigger?.('cathedral');
+    };
 
     if (this.sceneAudio) {
+      this.sceneAudio.onClueConfirmed = () => {
+        this.lastSaveTriggerAt = Date.now();
+        this.onSaveTrigger?.('clue');
+      };
       this.sceneAudio.onStormCutsceneTrigger = clueId => {
         this.runtime.triggerStormCutscene(clueId);
       };
@@ -270,6 +308,7 @@ export class RoamStage {
       // Phase 1 proved useFrame passes deltaMs; clamp spikes (e.g. background return) to <= 0.1s.
       const clampedMs = Number.isFinite(rawDeltaMs) && rawDeltaMs >= 0 ? Math.min(rawDeltaMs, 100) : 16.67;
       this.runtime.tick(clampedMs / 1000);
+      this.checkMovementAutoSave(clampedMs);
       this.renderOnce();
       this.frames++;
       this.fpsFrames++;
@@ -347,6 +386,61 @@ export class RoamStage {
   cancelEndingTransition(): void {
     this.inputLocked = false;
     this.sceneAudio?.setHallLoopOverride(null);
+  }
+
+  private checkMovementAutoSave(dtMs: number): void {
+    if (this.runtime.cutsceneActive) {
+      this.wasMoving = false;
+      this.continuousWalkMs = 0;
+      return;
+    }
+    const movingNow = this.runtime.controller.moving;
+    if (movingNow) {
+      this.continuousWalkMs += dtMs;
+      if (this.continuousWalkMs >= 8000) {
+        this.continuousWalkMs = 0;
+        this.lastSaveTriggerAt = Date.now();
+        this.onSaveTrigger?.('walk-interval');
+      }
+    } else if (this.wasMoving) {
+      this.continuousWalkMs = 0;
+      const now = Date.now();
+      if (now - this.lastSaveTriggerAt >= 3000) {
+        this.lastSaveTriggerAt = now;
+        this.onSaveTrigger?.('stop');
+      }
+    }
+    this.wasMoving = movingNow;
+  }
+
+  exportWorldSnapshot(): WorldSnapshot {
+    const audioProgress = this.sceneAudio?.exportProgress();
+    return {
+      pose: this.runtime.exportPoseSnapshot(),
+      heardClues: audioProgress?.heardClues ?? [],
+      stormCompleted: this.runtime.storm.mode === 'rain-only',
+      cathedralUnlocked:
+        this.runtime.cathedralCutscene.isCompleted ||
+        this.runtime.cathedral.report().doorMode === 'always-open',
+    };
+  }
+
+  applyWorldSnapshot(snapshot: WorldSnapshot): void {
+    this.sceneAudio?.restoreProgress({
+      heardClues: snapshot.heardClues,
+      stormTriggered: snapshot.stormCompleted,
+      cathedralTriggered: snapshot.cathedralUnlocked,
+    });
+    const zone = this.runtime.applyWorldState({
+      pose: snapshot.pose,
+      stormCompleted: snapshot.stormCompleted,
+      cathedralUnlocked: snapshot.cathedralUnlocked,
+    });
+    this.lastZone = { insideCathedral: zone.insideCathedral, nearAltar: zone.nearAltar };
+    this.sceneAudio?.setInsideCathedral(zone.insideCathedral);
+    if (!snapshot.stormCompleted) {
+      this.audio?.setVolumes(0, 0);
+    }
   }
 
   toggleCathedralDoors(): boolean {
