@@ -1,0 +1,197 @@
+{
+  "testedAt": "2026-12-03T04:07:45.236Z",
+  "kind": "Headless actual GLB keyframes/skinning and production scene, plus mocked wx lifecycle; native audio separately verified in simulator",
+  "checks": [
+    "All three real Walk clips share shoe contact frames 20/44 followed by a planted sole",
+    "Remake character loads all 33 primitive meshes (29 SkinnedMeshes, 26 materials, 200 bones), UmbrellaSocket_R, frustumCulled=false & grounded soles",
+    "Remake hair cards use MASK (alphaTest=0.25, opaque depthWrite) and brows/lashes/eye-wet keep single-pass BLEND renderOrder>=1",
+    "Actual displacement and 2.4x mixer gait generate alternating contacts at landing phases",
+    "Release stops both animation contacts and movement",
+    "Fully blocked wall produces no in-place footstep",
+    "Sliding along wall advances actual gait and steps",
+    "Camera orbit leaves world rain positions unchanged",
+    "Rain recycles the same buffer; all values remain finite",
+    "Repeated resume creates only one pair of rain loops; samples rotate 1–4",
+    "Background pauses rain and all footsteps",
+    "Foreground reuses original contexts",
+    "Unload destroys all contexts and cannot restart them",
+    "Volume pass does not add global distance fog or planar fog geometry",
+    "Near-camera fade preserves close face inspection, fades smoothly inside 0.72m, and restores all material flags cleanly",
+    "Dispose clears character stats and releases scene cleanly"
+  ],
+  "soles": {
+    "Walk_Lift": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ],
+    "Walk_Outward": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ],
+    "Walk_Swing": [
+      {
+        "frame": 19,
+        "left": 0.008899665708762137,
+        "right": 0.0008476425572318557
+      },
+      {
+        "frame": 20,
+        "left": 0.0014679637840760045,
+        "right": 0.0008476060860578153
+      },
+      {
+        "frame": 21,
+        "left": 0.000847547517480552,
+        "right": 0.008194007640772478
+      },
+      {
+        "frame": 43,
+        "left": 0.0008476549824065907,
+        "right": 0.008897689632343891
+      },
+      {
+        "frame": 44,
+        "left": 0.0008476232365990503,
+        "right": 0.00148264828689512
+      },
+      {
+        "frame": 45,
+        "left": 0.008158477841239329,
+        "right": 0.0008476182737390319
+      }
+    ]
+  },
+  "events": [
+    {
+      "foot": "left",
+      "speed": 3.0000000000000426,
+      "phase": 0.8400000000000002
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000426,
+      "phase": 1.840000000000001
+    },
+    {
+      "foot": "left",
+      "speed": 3.0000000000000426,
+      "phase": 0.8400000000000003
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000426,
+      "phase": 1.8400000000000007
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999999
+    },
+    {
+      "foot": "right",
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999954
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999963
+    },
+    {
+      "foot": "right",
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999919
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999963
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000027,
+      "phase": 1.8399999999999928
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999996,
+      "phase": 0.8399999999999999
+    },
+    {
+      "foot": "right",
+      "speed": 3.0000000000000027,
+      "phase": 1.8400000000000016
+    },
+    {
+      "foot": "left",
+      "speed": 2.9999999999999893,
+      "phase": 0.8399999999999999
+    },
+    {
+      "foot": "right",
+      "speed": 2.9999999999999893,
+      "phase": 1.8399999999999963
+    },
+    {
+      "foot": "left",
+      "speed": 2.1213203435596384,
+      "phase": 0.8485281374238549
+    }
+  ]
+}
