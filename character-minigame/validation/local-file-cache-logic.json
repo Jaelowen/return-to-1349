@@ -1,0 +1,33 @@
+{
+  "testedAt": "2026-12-03T04:07:43.389Z",
+  "results": [
+    {
+      "name": "Manifest sizes, MD5 and versions match all 3 GLBs, 2 MP4s and 28 audio manifest invariants",
+      "passed": true
+    },
+    {
+      "name": "Unified cache persists assets/, audio/, video/ atomically via .part and hits cache on relaunch",
+      "passed": true
+    },
+    {
+      "name": "Stale versions of same ID are removed after persisting a new version",
+      "passed": true
+    },
+    {
+      "name": "Cross-realm ArrayBuffers become local ArrayBuffers for GLTFLoader",
+      "passed": true
+    },
+    {
+      "name": "Corrupt, truncated, non-200 or unreadable downloads/cache entries are rejected and replaced",
+      "passed": true
+    },
+    {
+      "name": "Write-failure fallback returns valid data/tempPath and cleans .part without leaving stale staging",
+      "passed": true
+    },
+    {
+      "name": "dispose() aborts active downloads and removes any active .part files",
+      "passed": true
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+{
+  "testedAt": "2026-12-03T04:07:43.632Z",
+  "total": 7,
+  "checks": [
+    {
+      "name": "Android depth-0 data-shaped src is never overwritten via defineProperty and preserves native loads",
+      "passed": true
+    },
+    {
+      "name": "Prototype-chain src getter/setter (depth 1 & depth 2) intercepts blob URLs and defines naturalWidth when absent",
+      "passed": true
+    },
+    {
+      "name": "Patched ImageLoader resolves blob URL to data URL before setting native src without writing temp files",
+      "passed": true
+    },
+    {
+      "name": "Patched ImageLoader falls back to _tex_cache temp file when data: URL fails and cleans up on load/error",
+      "passed": true
+    },
+    {
+      "name": "parseDataUrl parses valid base64 image data URLs and rejects invalid inputs",
+      "passed": true
+    },
+    {
+      "name": "installMinigameImagePatch replaces THREEGlobals.Image/HTMLImageElement and preserves Android raw image",
+      "passed": true
+    },
+    {
+      "name": "patchDefaultFramebufferDrawBuffers skips redundant default-FB [gl.BACK] and forwards FBO drawBuffers",
+      "passed": true
+    }
+  ]
+}

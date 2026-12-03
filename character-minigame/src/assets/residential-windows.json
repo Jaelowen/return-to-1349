@@ -1,0 +1,482 @@
+{
+  "sourceSha256": "9b94e16bbd18587a1a00ffeba088dc2ac20dcc5ded3ce149640cfd6eb402af93",
+  "method": "Connected dark-glass surfaces, road-facing axis and clear line-of-sight raycast against the real street; selected at street intervals where the facade has clear line of sight",
+  "windows": [
+    {
+      "position": [
+        -5.647,
+        1.91,
+        22.095
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.195,
+      "zone": "south",
+      "side": -1,
+      "id": "resident-south-1"
+    },
+    {
+      "position": [
+        -5.647,
+        1.91,
+        37.445
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.195,
+      "zone": "south",
+      "side": -1,
+      "id": "resident-south-2"
+    },
+    {
+      "position": [
+        -5.647,
+        1.91,
+        52.795
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.195,
+      "zone": "south",
+      "side": -1,
+      "id": "resident-south-3"
+    },
+    {
+      "position": [
+        -5.647,
+        4.76,
+        52.795
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 0.895,
+      "zone": "south",
+      "side": -1,
+      "id": "resident-south-4"
+    },
+    {
+      "position": [
+        4.437,
+        5.16,
+        14.765
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "south",
+      "side": 1,
+      "id": "resident-south-5"
+    },
+    {
+      "position": [
+        2.977,
+        5.16,
+        29.815
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "south",
+      "side": 1,
+      "id": "resident-south-6"
+    },
+    {
+      "position": [
+        2.977,
+        5.16,
+        45.165
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "south",
+      "side": 1,
+      "id": "resident-south-7"
+    },
+    {
+      "position": [
+        2.977,
+        5.16,
+        60.515
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "south",
+      "side": 1,
+      "id": "resident-south-8"
+    },
+    {
+      "position": [
+        -5.647,
+        1.91,
+        -31.905
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.195,
+      "zone": "north",
+      "side": -1,
+      "id": "resident-north-9"
+    },
+    {
+      "position": [
+        -5.647,
+        4.76,
+        -31.905
+      ],
+      "normal": [
+        1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 0.895,
+      "zone": "north",
+      "side": -1,
+      "id": "resident-north-10"
+    },
+    {
+      "position": [
+        4.437,
+        5.16,
+        -9.135
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "north",
+      "side": 1,
+      "id": "resident-north-11"
+    },
+    {
+      "position": [
+        2.977,
+        5.16,
+        -24.185
+      ],
+      "normal": [
+        -1,
+        0,
+        0
+      ],
+      "width": 0.595,
+      "height": 1.095,
+      "zone": "north",
+      "side": 1,
+      "id": "resident-north-12"
+    },
+    {
+      "position": [
+        11.215,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "east",
+      "side": -1,
+      "id": "resident-east-13"
+    },
+    {
+      "position": [
+        33.165,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "east",
+      "side": -1,
+      "id": "resident-east-14"
+    },
+    {
+      "position": [
+        48.515,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "east",
+      "side": -1,
+      "id": "resident-east-15"
+    },
+    {
+      "position": [
+        63.865,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "east",
+      "side": -1,
+      "id": "resident-east-16"
+    },
+    {
+      "position": [
+        13.365,
+        4.71,
+        4.987
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.495,
+      "height": 0.795,
+      "zone": "east",
+      "side": 1,
+      "id": "resident-east-17"
+    },
+    {
+      "position": [
+        31.015,
+        4.71,
+        4.987
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.495,
+      "height": 0.795,
+      "zone": "east",
+      "side": 1,
+      "id": "resident-east-18"
+    },
+    {
+      "position": [
+        46.365,
+        4.71,
+        4.987
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.495,
+      "height": 0.795,
+      "zone": "east",
+      "side": 1,
+      "id": "resident-east-19"
+    },
+    {
+      "position": [
+        61.715,
+        4.71,
+        4.987
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.495,
+      "height": 0.795,
+      "zone": "east",
+      "side": 1,
+      "id": "resident-east-20"
+    },
+    {
+      "position": [
+        -21.185,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "west",
+      "side": -1,
+      "id": "resident-west-21"
+    },
+    {
+      "position": [
+        -31.185,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "west",
+      "side": -1,
+      "id": "resident-west-22"
+    },
+    {
+      "position": [
+        -46.535,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "west",
+      "side": -1,
+      "id": "resident-west-23"
+    },
+    {
+      "position": [
+        -61.885,
+        2.21,
+        -5.997
+      ],
+      "normal": [
+        0,
+        0,
+        1
+      ],
+      "width": 1.455,
+      "height": 1.675,
+      "zone": "west",
+      "side": -1,
+      "id": "resident-west-24"
+    },
+    {
+      "position": [
+        -14.135,
+        2.16,
+        8.587
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.895,
+      "height": 1.295,
+      "zone": "west",
+      "side": 1,
+      "id": "resident-west-25"
+    },
+    {
+      "position": [
+        -29.485,
+        2.16,
+        8.587
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.895,
+      "height": 1.295,
+      "zone": "west",
+      "side": 1,
+      "id": "resident-west-26"
+    },
+    {
+      "position": [
+        -44.835,
+        2.16,
+        8.587
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.895,
+      "height": 1.295,
+      "zone": "west",
+      "side": 1,
+      "id": "resident-west-27"
+    },
+    {
+      "position": [
+        -57.335,
+        4.71,
+        4.987
+      ],
+      "normal": [
+        0,
+        0,
+        -1
+      ],
+      "width": 0.495,
+      "height": 0.795,
+      "zone": "west",
+      "side": 1,
+      "id": "resident-west-28"
+    }
+  ]
+}

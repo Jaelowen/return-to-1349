@@ -1,0 +1,21 @@
+{
+  "testedAt": "2026-12-03T04:07:48.123Z",
+  "total": 15,
+  "checks": [
+    "Pre-7 cathedral starts locked with 7 dark stars, zero shafts, and full exterior moonlight preserved (86 / 12.5)",
+    "Pushing locked cathedral door (straight & diagonal pushZ < -0.05) triggers D02 voice guide with 11.0s cooldown, ignores turning away, and keeps door closed",
+    "Clues 1-6 (including storm cutscene at clue 5) keep cathedral locked, stars dark, and cathedralTriggerState idle",
+    "7th clue ignores unconfirmed brush-past, then confirms mid-playback & arms without interrupting dialogue",
+    "Beat 0 keeps player camera and uninterrupted outdoor street/umbrella rain while suspending controls & clues",
+    "Beat 1 cuts to plaza establishing shot, recenters rain to (0,0.16,-40), keeps street rain 0.55 and fades umbrella rain to 0",
+    "Beat 2 opens doors at t=2.35s with D01 cutscene fixed gain 0.88 (unaffected by 99m distance) and warm candlelight ~0.28",
+    "Beat 3 glides safely through nave, switches acoustics at threshold (0.55->0.154 + H01 0.58), lights 7 stars strictly left-to-right with 2-slot H02 overlap & stepwise bounce",
+    "Beat 4 triggers H03 at t=9.35s and holds 7 steady stars (emissive 1.75) with full sanctuary bounce",
+    "Cutback at t=12.65s precisely restores Audrey pose/camera, rain center, street/umbrella rain, fades H01 out, and sets cathedral always-open + 7 stars steady lit",
+    "After 7th cutscene, player freely walks through permanently open doors into the prayer hall & sanctuary",
+    "8th+ clues never re-trigger the one-time cathedral cutscene",
+    "Extreme plaza coord (z < -30) hides actor during plaza/nave shots, restores actor on cutback, and onHide/onShow freezes & resumes without duplicate cues",
+    "Single-track download failure (H02/D02) logs error safely without blocking cutscene finish, door unlock, or control return",
+    "nearAltar enforces always-open interior gating and 3.2m enter / 3.8m exit hysteresis"
+  ]
+}

@@ -1,0 +1,169 @@
+{
+  "testedAt": "2026-12-03T04:07:45.928Z",
+  "checks": [
+    "All 28 active runtime audio files match catalog byteLength & MD5",
+    "All 10 clues spaced >= 15m apart, C01/C09 >= 20m, and zero C-clues near Cathedral/Plaza",
+    "All 28 runtime audio assets download, verify MD5, and cache cleanly",
+    "C01 is a normal clue and stays silent at spawn (36.5m away)",
+    "Walking spawn -> cathedral triggers C01 exactly once at loud clear volume",
+    "Normal clue C05 triggers loudly (>= 0.84) right at 6.5m edge",
+    "Leaving and returning to a clue allows replay",
+    "Relocated C10 at far South Alley triggers cleanly",
+    "Saint Samuel Plaza silences C01 and blocks all C-series clues",
+    "D01 fires exactly once per actual door opening transition at full volume near door",
+    "Entering cathedral ramps H01 loop up and silences A09 wind",
+    "Returning outdoors fades H01 to 0 and restores A09 north-lane wind",
+    "Hide suspends loops & repeated resume avoids duplicate trigger",
+    "Dispose closes WebAudio, destroys all InnerAudioContext slots, and blocks restart"
+  ],
+  "finalReport": {
+    "baseUrl": "https://return-to-1349-assets-1534205321.cos.ap-beijing.myqcloud.com/audio",
+    "active": false,
+    "disposed": true,
+    "insideCathedral": false,
+    "assetCount": 28,
+    "loopBackend": "closed",
+    "loops": {
+      "A09": {
+        "loaded": false,
+        "started": true,
+        "gain": 0.2469,
+        "targetGain": 0
+      },
+      "H01": {
+        "loaded": false,
+        "started": true,
+        "gain": 0,
+        "targetGain": 0
+      }
+    },
+    "activeClue": null,
+    "activeClueVolume": 0,
+    "activeClueValidListenSec": 0,
+    "activeClueConfirmed": false,
+    "heardClues": [
+      "C01"
+    ],
+    "heardClueCount": 1,
+    "stormTriggerThreshold": 5,
+    "stormTriggerState": "idle",
+    "armedClueId": null,
+    "cathedralTriggerThreshold": 7,
+    "cathedralTriggerState": "idle",
+    "armedCathedralClueId": null,
+    "cluesSuspended": false,
+    "stormPlays": {
+      "S01": 0,
+      "S02": 0,
+      "S03": 0
+    },
+    "activeStormTracks": [],
+    "doorPlaying": false,
+    "doorVolume": 0,
+    "doorOpenPlays": 1,
+    "doorLockedPlays": 0,
+    "doorLockedCooldown": 0,
+    "starChimePlays": 0,
+    "starActiveSlots": 0,
+    "altarResonancePlays": 0,
+    "altarResonancePlaying": false,
+    "hallLoopOverride": null,
+    "cluePlays": 7,
+    "ambientPlays": 10,
+    "activeAmbients": [],
+    "daisyBeacon": {
+      "distance": 21.12,
+      "bearingDeg": 32,
+      "audibility": 0
+    },
+    "clueHistory": [
+      {
+        "id": "C01",
+        "dist": 6.5,
+        "time": 12.1
+      },
+      {
+        "id": "C05",
+        "dist": 6.4,
+        "time": 29.2
+      },
+      {
+        "id": "C05",
+        "dist": 0.7,
+        "time": 39.4
+      },
+      {
+        "id": "C10",
+        "dist": 0,
+        "time": 49.4
+      },
+      {
+        "id": "C01",
+        "dist": 0,
+        "time": 59.6
+      },
+      {
+        "id": "C01",
+        "dist": 5.79,
+        "time": 81
+      },
+      {
+        "id": "C09",
+        "dist": 0,
+        "time": 87
+      }
+    ],
+    "ambientHistory": [
+      {
+        "id": "A05",
+        "dist": 8.72
+      },
+      {
+        "id": "A06",
+        "dist": 8.82
+      },
+      {
+        "id": "A10",
+        "dist": 14.92
+      },
+      {
+        "id": "A01",
+        "dist": 8.11
+      },
+      {
+        "id": "A04",
+        "dist": 3.92
+      },
+      {
+        "id": "A05",
+        "dist": 6.4
+      },
+      {
+        "id": "A06",
+        "dist": 8.63
+      },
+      {
+        "id": "A10",
+        "dist": 6.8
+      },
+      {
+        "id": "A10",
+        "dist": 13.21
+      },
+      {
+        "id": "A05",
+        "dist": 10.25
+      }
+    ],
+    "cache": {
+      "totalTracked": 28,
+      "ready": 28,
+      "failed": 0,
+      "downloads": 28,
+      "saved": 28,
+      "cacheHits": 0,
+      "failedItems": []
+    },
+    "errors": []
+  }
+}
