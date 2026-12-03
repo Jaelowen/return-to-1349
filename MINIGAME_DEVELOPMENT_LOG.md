@@ -545,3 +545,35 @@
   - `main`（`5c5b749`）：Phase 2.5B 真机通过基线；
   - `wip/phase3-video`（当前 HEAD）：纯净 Phase 3 正式代码（待下一会话切出 `verify/phase3-device` 完成真机全链路打点验收后合入 `main`）；
   - `exp/video-ghost`（`b44a4f0`）：归档的 5.4 KB 模拟器实验证据分支（待 Phase 3 合入后可一并删除）。
+
+
+---
+
+## 2026-12-03T14:48:00+08:00 · Phase 3 Android 真机全链路打点验收通过、纯净合入 `main` 与临时分支清理
+
+### 1. 目标与验收执行
+- 遵循 `AGENTS.md` 真机视频验收规范，从纯净 `wip/phase3-video`（`49df071`）切出临时验收分支 `verify/phase3-device`（`28917fa`），加入单行结构化打点 `[PHASE3_VERIFY]` 与 2 个临时真机触控按钮（`ROAM` 右侧「测终章」、`ENDING_CG` 左上角「跳尾声」），在 Android 实体真机（微信基础库 `3.18.1`，`1164×777`，`dpr=1.5`，WebGL2）完成全链路实测。
+
+### 2. Android 真机日志与实屏截屏核验结果（全部通过）
+- **真机控制台日志**：`on_devices_log/console-phase3.log`（全程 0 JS 红错、0 WebGL 报错、0 着色器报错）
+  1. **OP 缓存命中与起播（L199、L212、L239、L271）**：`opening-cg-1349` 命中沙箱缓存（`37 ms`），`CreateVideo` 校验通过并起播（`underGameView: true`、`hasVideoInstance: true`、`glError: 0`）。
+  2. **OP 后台严格串行静默预热（L272–L282）**：精确按 `saint-samuel-cathedral`（`20 ms`）→ `ending-cg-1349`（`25 ms`）→ `audrey-walk-variants`（`39 ms`）→ `backlund-street`（`90 ms`）顺序执行，并发数全程 `active: 1` / `maxConc: 1`，`done: 4`、`failed: 0`。
+  3. **OP 跳过销毁与切入 `ROAM`（L291–L293、L318–L319）**：`tap_skip` 后执行纯净 `off*` → `video.stop()` → `video.destroy()`，`video_exit` 确认 `reason: "skipped"`、`hasVideoInstance: false`、`partFiles: []`、`glError: 0`；随后 `roam_ready` 确认 `street=true, cathedral=true, character=true, skyLoaded=true, meshes=33, skinned=29, bones=200, glError=0, partFiles=[]`。
+  4. **Ending 起播、快进自然 `onEnded` 销毁与回归 `ROAM`（L323–L345）**：点击「测终章」命中 `ending-cg-1349` 缓存（`31 ms`）起播（`underGameView: true, glError: 0`）；点击「跳尾声」成功 `seekTo: 32`（`ok: true`），约 2 秒后触发自然 `onEnded`，`video_exit` 确认 `reason: "ended"`、`hasVideoInstance: false`、`partFiles: []`、`glError: 0`；`roam_resumed` 与 `roam_post_ending_frame` 确认 `ROAM` 立即恢复活跃渲染（`frames: 466, glError: 0, partFiles: []`），且随后再次触发 Ending 仍正常起播。
+- **Android 手机系统截屏目视核验**：
+  - `on_devices_log/Phase3_3.jpg`：OP 全屏正常播放，左上角「跳过」清晰透出（无「跳尾声」）；
+  - `on_devices_log/Phase3_2.jpg`：OP 跳过切入 `ROAM` 后 3D 雨夜街景、体积雾、持伞奥黛丽与圣赛缪尔教堂正常渲染，无黑屏残留，右侧临时「测终章」按钮清晰可见；
+  - `on_devices_log/Phase3_1.jpg`：Ending 教堂穹顶七星与红月画面正常播放，左上角「跳过」与「跳尾声」双顶层按钮清晰透出。
+
+### 3. 纯净合入 `main`、构建校验与分支清理
+- 已将**纯净 `wip/phase3-video`（`49df071`，不含任何临时 `[PHASE3_VERIFY]` 打点或临时测试按钮）**合并至 `main`（`0af13eb`）。
+- 已删除临时分支 `verify/phase3-device` 与 `exp/video-ghost`。
+- 在纯净 `main` 上复验：
+  - `npm run typecheck`：PASS；
+  - `npm test`：11 套 Node 单测 133/133 PASS；
+  - `npm run build`：单主包 `dist/` 总计 `1,795.06 KB`（`dist/game.js` `985.01 KB`，上限 `4,096 KB`），`0` `.glb/.mp4/.mp3` 入包，`urlCheck: true`，无 `minigameRoot`/`miniprogramRoot`。
+- 依赖变化：无新增/升级依赖。
+
+### 4. 未验证内容与下一步
+- **未验证**：Phase 4 正式 UI（`OverlayHud`、加载进度页、黑金「跳过」/「凝视圣坛」、450ms/350ms 黑场淡入淡出、纯黑 `ENDING_STILL`、`TouchRouter`、`GameApp` 与 `TitleSlot`）尚未开发。
+- **下一步（停点 A2）**：等待用户回复“继续 Phase 4”后，切出 `feat/phase4-hud-gameapp` 分支进入阶段 B1。
