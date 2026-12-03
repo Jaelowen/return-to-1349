@@ -221,22 +221,23 @@ export class VideoCutsceneStage {
     this.width = Math.max(1, Math.round(width));
     this.height = Math.max(1, Math.round(height));
 
-    const stageLabel = kind === 'opening' ? '正在加载开场过场影像' : '正在加载终章过场影像';
-    this.emitProgress(stageLabel, '下载并校验 720p 过场视频', 0);
+    const stageLabel = kind === 'opening' ? '正在步入 1349 年末的雨夜' : '浓雾散尽之时';
+    const initialDetail = kind === 'opening' ? '准备开场影像 · 首次加载将缓存至本地' : '准备终章影像';
+    this.emitProgress(stageLabel, initialDetail, 0);
 
     try {
       const localPath = await this.cache.ensureLocalPath(asset, 'video', percent => {
         if (this.disposed || this.sessionId !== session) return;
         this.emitProgress(
           stageLabel,
-          percent < 100 ? `下载并校验 ${percent}%` : '准备播放过场影像',
+          percent < 100 ? `下载并校验影像 ${percent}%` : (kind === 'opening' ? '即将开启梦境' : '即将步入终章'),
           percent,
         );
       });
 
       if (this.disposed || this.sessionId !== session) return;
       this.localPath = localPath;
-      this.emitProgress(stageLabel, '正在起播', 100);
+      this.emitProgress(stageLabel, kind === 'opening' ? '即将开启梦境' : '即将步入终章', 100);
 
       // Clear main WebGL2 canvas transparently before mounting underGameView video.
       this.clearCanvasTransparent();

@@ -108,37 +108,37 @@ export class RoamStage {
       };
 
       this.resize(width, height);
-      this.emitProgress('正在准备雨夜天空与街景', '加载阴夜全景与体积雾', 4);
+      this.emitProgress('正在重构雾夜街巷', '加载雨夜天空与体积雾', 4);
       await this.runtime.loadSky();
       if (this.disposed) return;
 
-      this.emitProgress('正在加载贝克兰德街景（约 43 MiB）', '首次加载将持久缓存至本地沙箱', 8);
+      this.emitProgress('正在重构雾夜街巷', '加载雨夜天空与街区灯光', 8);
       const street = await this.loadGlb(MODEL_ASSETS.street, p => {
         this.emitProgress(
-          '正在加载贝克兰德街景（约 43 MiB）',
-          p < 100 ? `下载并校验 ${p}%` : '解析街景网格与灯光',
+          '正在重构雾夜街巷',
+          p < 100 ? `加载街区灯光与轮廓 ${p}%` : '解析街巷网格与灯光',
           Math.round(8 + p * 0.5),
         );
       });
       if (this.disposed) return;
       this.runtime.addStreet(street);
 
-      this.emitProgress('正在加载圣赛缪尔教堂（约 6.2 MiB）', '准备教堂大门与七星祈祷厅', 60);
+      this.emitProgress('正在点亮旧城教堂', '加载厅堂架构与钟声空间', 60);
       const cathedral = await this.loadGlb(MODEL_ASSETS.cathedral, p => {
         this.emitProgress(
-          '正在加载圣赛缪尔教堂（约 6.2 MiB）',
-          p < 100 ? `下载并校验 ${p}%` : '解析教堂架构与触发区',
+          '正在点亮旧城教堂',
+          p < 100 ? `加载厅堂架构与钟声空间 ${p}%` : '解析教堂架构与触发区',
           Math.round(60 + p * 0.14),
         );
       });
       if (this.disposed) return;
       this.runtime.addCathedral(cathedral);
 
-      this.emitProgress('正在加载奥黛丽与持伞动作', '准备南巷雨夜出生点', 75);
+      this.emitProgress('正在唤醒执伞旅人', '准备南巷雨夜起点', 75);
       const character = await this.loadGlb(MODEL_ASSETS.character, p => {
         this.emitProgress(
-          '正在加载奥黛丽与持伞动作',
-          p < 100 ? `下载并校验 ${p}%` : '初始化骨骼蒙皮与步态动画',
+          '正在唤醒执伞旅人',
+          p < 100 ? `准备南巷雨夜起点 ${p}%` : '初始化骨骼与步态动作',
           Math.round(75 + p * 0.2),
         );
       });
@@ -164,7 +164,7 @@ export class RoamStage {
       this.wireRuntimeCallbacks();
 
       this.ready = true;
-      this.emitProgress('南巷 → 街角 → 圣赛缪尔教堂', '左侧摇杆移动 · 右侧拖动视角', 100);
+      this.emitProgress('循声穿行，直至钟楼尽头', '左侧摇杆移动 · 右侧滑动视角', 100);
       this.configureRendererOpaque();
       this.renderOnce();
       this.resume();
