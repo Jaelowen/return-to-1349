@@ -577,3 +577,43 @@
 ### 4. 未验证内容与下一步
 - **未验证**：Phase 4 正式 UI（`OverlayHud`、加载进度页、黑金「跳过」/「凝视圣坛」、450ms/350ms 黑场淡入淡出、纯黑 `ENDING_STILL`、`TouchRouter`、`GameApp` 与 `TitleSlot`）尚未开发。
 - **下一步（停点 A2）**：等待用户回复“继续 Phase 4”后，切出 `feat/phase4-hud-gameapp` 分支进入阶段 B1。
+
+
+---
+
+## 2026-12-03T15:24:30+08:00 · Phase 4 正式 UI（`OverlayHud`）、防穿透触摸路由（`TouchRouter`）、`GameApp` 状态机与双轨验收合入 `main`
+
+### 1. 目标与完成的改动
+- 在 `feat/phase4-hud-gameapp`（`475e641`）完整实现 Phase 4 正式 UI 与顶层状态机架构，随后合入 `main`（`f1f9bde`）：
+  1. **统一离屏 2D 正交 HUD（`src/hud/hud-layout.ts`、`src/hud/overlay-hud.ts`）**：
+     - 采用黑金衬线视觉体系（`#000000` / `#D0B378` / `#EFE4CC`，跨端手绘字距），基于二次离屏 2D Canvas（兼容探测 `wx.createOffscreenCanvas` → `wx.createCanvas()`）→ `THREE.CanvasTexture`（`depthTest: false`、`depthWrite: false`、`toneMapped: false`），严格按需重绘并在更新时替换纹理立即释放旧纹理；450ms/350ms 黑场淡入淡出使用独立零重绘正交遮罩；
+     - 承接全部正式 UI：去 IP 化仅主标题加载进度页（移除副标题与临时 `wx.showLoading`）、CG 左上角黑金细线「跳过」/ 阻塞兜底「轻触继续」/ 异常「重试 / 跳过」（删除临时 `src/video/temp-skip-overlay.ts`）、`ROAM` 右下角极淡 FPS + 圣坛双金线 `◆ 凝视圣坛 ◆`（确认左上角无 Logo）、纯黑极致留白 `ENDING_STILL`（居中 `static/return-to-1349-logo.png` + 对称「留在梦中」「再入旧梦」，仅注册外部主标题时展示「返回标题」）；
+     - 同步将 `RoamStage` 与 `VideoCutsceneStage` 的加载提示文案替换为去商业 IP 专有名词的独立叙事主文案。
+  2. **全局防穿透触摸路由（`src/game/touch-router.ts`）**：统一接管 `wx.onTouchStart/Move/End/Cancel`，按逻辑坐标先命中活跃 HUD 按钮并独占消费该 `fingerId` 全周期（支持多指并行隔离与按下态高亮），未命中且处于可操作 `ROAM` 态时透传 `RoamStage`，淡入淡出及加载期自动拦截输入。
+  3. **顶层状态机与可插拔主标题插槽（`src/game/game-app.ts`、`src/game/title-slot.ts`、`src/game.ts`）**：
+     - 统一编排 `TITLE`（默认未注册直跳）→ `OPENING_CG` → `ROAM` → `ENDING_CG`（保活 `ROAM`）→ `ENDING_STILL`；
+     - 「留在梦中」秒回圣坛原位（复用原 `RoamStage` 实例、零重载），「再入旧梦」彻底 `dispose()` 后重开 `OPENING_CG` 命中缓存；统一托管 `wx.onShow` / `wx.onHide` / `wx.onWindowResize`。
+  4. **新增 3 套 Node 单测并接入 `npm test`**：`scripts/test-overlay-hud.mjs`（5/5）、`scripts/test-touch-router.mjs`（5/5）、`scripts/test-game-app.mjs`（4/4）。
+
+### 2. 依赖、包体审计与可复现命令
+- 依赖变化：无新增/升级依赖。
+- 在纯净 `main`（`character-minigame/`）执行 `npm run typecheck && npm test && npm run build`：
+  - `tsc --noEmit`：PASS（0 错误）；
+  - `npm test`：**14 套单测 147/147 PASS**；
+  - `vite build`：单主包 `dist/` 总计 **`1,823.36 KB`**（`1,867,124 B`，`dist/game.js` `1,013.99 KB`，远低于 `4,096 KB` 上限），`0` `.glb/.mp4/.mp3` 入包，`urlCheck: true`，无 `minigameRoot`/`miniprogramRoot`。
+
+### 3. 双轨实测结果
+- **桌面微信开发者工具模拟器（全部非视频 UI/交互，未创建原生 `wx.createVideo`）**：
+  - 人工逐张核验 7 张实屏截图：`character-minigame/validation/phase4-01-loading.jpg`（仅主标题加载页）、`phase4-02-cg-hud-static.jpg`（黑金「跳过」+「轻触继续」静态排版）、`phase4-03-cg-error-static.jpg`（异常「重试 / 跳过」）、`phase4-04-roam-spawn.jpg`（ROAM 出生点、右下角 `24 FPS`、无左上角 Logo）、`phase4-05-altar-prompt.jpg`（教堂圣坛 `◆ 凝视圣坛 ◆`）、`phase4-06-ending-still.jpg`（纯黑居中 Logo + 对称双按钮无副题无返回标题）、`phase4-07-stay-dream-roam.jpg`（「留在梦中」秒回圣坛原位 `samePose: true`、`45 FPS`）；
+  - 圣坛按钮防穿透拖动手势实测：`penetrated: false`（`[0, 1.12, -71.2]`、`yaw=0`、`pitch=0.08` 零偏移）；
+  - 控制台 0 红错，全流程 `glError === 0`、`partFiles: []`。
+- **Android 实体真机（临时分支 `verify/phase4-device` `e2a0ba6`，日志 `on_devices_log/Phase4.log`，微信基础库 `3.18.1`，`1164×777` WebGL2）**：
+  - L199/L238/L243/L282–287：冷启动直进 `OPENING_CG` 播放（`underGameView: true, glError: 0`）→ 点击黑金「跳过」正常销毁并进入 `ROAM`（`hasVideo: false, partFiles: [], glError: 0`）；
+  - L286–331：去 IP 化加载进度流转正常，`roam_ready` 确认 `roamSeq: 1, street=true, cathedral=true, character=true, skyLoaded=true, topLeftLogo=false, glError=0, partFiles=[]`；
+  - L335–350：进入圣坛触发 `nearAltar: true, altarBtn: true` → 点击「◆ 凝视圣坛 ◆」保活 `ROAM`（`hasRoam: true, roamSeq: 1`）并切入 `ENDING_CG`（`underGameView: true, glError: 0`）→ 自然播完（`reason: "ended"`）进入 `ENDING_STILL`（`logoLoaded: true, showReturnTitle: false, glError: 0, partFiles: []`）；
+  - L351–353：点击「留在梦中」秒回圣坛原位（复用 `roamSeq: 1`, `pos: [-0.21, 1.12, -72.12]`, `yaw: 0.04`, `glError: 0`）。
+  - 备注观察：OP 跳过销毁瞬间（L289–290）`WAGame.js` 出现 1 次非阻断内部 Promise 警告 `updateVideoPlayer:fail:got 'null' when get view by the given viewId`（不影响渲染与后续流转，`glError` 始终为 `0`，Ending 自然结束时无此警告）；本次真机日志止于「留在梦中」回位，「再入旧梦」彻底 `dispose()` + 重开 OP 链路已由 `scripts/test-game-app.mjs` 单测覆盖。
+
+### 4. 分支收口与下一步
+- 已将纯净 `feat/phase4-hud-gameapp` 合入 `main`，已删除临时真机验证分支 `verify/phase4-device`，并刷新微信开发者工具 `character-minigame/dist/`。
+- **未验证 / 后续可选**：真机补测一次「再入旧梦」按钮实操、iOS 真机全链路抽检、以及后续正式主标题美术通过 `src/game/title-slot.ts` 接入与微信小游戏提审前性能/合规终检。
