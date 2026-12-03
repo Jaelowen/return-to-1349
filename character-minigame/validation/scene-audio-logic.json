@@ -1,5 +1,5 @@
 {
-  "testedAt": "2026-12-03T04:07:45.928Z",
+  "testedAt": "2026-12-03T05:38:20.137Z",
   "checks": [
     "All 28 active runtime audio files match catalog byteLength & MD5",
     "All 10 clues spaced >= 15m apart, C01/C09 >= 20m, and zero C-clues near Cathedral/Plaza",
