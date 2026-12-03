@@ -518,3 +518,30 @@
 - **待用户决策**：
   1. 直接使用当前已构建并刷新好的 `character-minigame/dist/` 在 **Android / iOS 真机**实测一次，核实 `underGameView: true` 起播、透明透出、预热与 `video.destroy()` 后是否完全正常（若真机正常，则确认属 macOS 微信开发者工具桌面模拟器的已知原生视频层缺陷）；
   2. 若真机同样复现起播失败或黑屏遮挡，再根据真机日志定位是否需调整 `await video.stop()` 后再 `video.destroy()`、尺寸置零隐藏或其他原生视频参数。
+
+---
+
+## 2026-12-03T14:29:07+08:00 · 桌面模拟器视频黑屏“幽灵”定性与 `AGENTS.md` 真机视频验证新规范确立
+
+### 1. 实证结论（Android 真机日志 + `exp/video-ghost` 5.4 KB 纯原生对照实验）
+
+- **Android 实体真机初测通过（`on_devices_log/console-1796277162180.log`）**：
+  - L238–L240：`CreateVideo 检查通过, 可以播放 wxfile://usr/video/opening-cg-1349-41537ccf1aa40ca5.mp4` → `[Phase3 Video] playing: opening (underGameView=true)`；
+  - L280：`[Phase3 Video] complete: kind=opening, reason=skipped`（真机上视频正确置底，左上角「跳过」按钮可见且响应点击）；
+  - L305：`[Phase3 Roam] ready: street=true, cathedral=true, character=true (meshes=33, skinned=29, bones=200), glError=0`，全程 0 报错，用户目视真机视觉通过。
+- **独立纯原生实验分支 `exp/video-ghost`（提交 `b44a4f0`，零 Three.js / 零 `minisheep` / 零二次 Canvas，仅 5.40 KB `game.js`）对照实证**：
+  - 基线绿屏正常（`exp-01-baseline-green.jpg`）；
+  - 桌面模拟器下 `underGameView: true` 仍把视频画在不透明 WebGL2 画布上方（`exp-09-after-foreground.jpg`）；
+  - `await video.stop()` + `video.destroy()` 后，桌面模拟器外层黑色视频壳不从视口移除（`exp-10-after-case5-destroy-blue.jpg`：外围已变宝蓝，中央 `462×247` 黑框与 `00:00` 控件仍残留）；全屏视频时该黑框将正常渲染的 3D 场景完全遮成纯黑；
+  - 仅在销毁前额外移出视口缩零（`x=-9999, width=0`）黑框才在模拟器消失（`exp-11-shrink-destroy-gold.jpg`），证实 100% 为桌面微信开发者工具模拟器原生视频宿主层缺陷，与业务代码、Three.js 及 `minisheep` 无关。
+
+### 2. 规范更新与分支交接状态
+
+- **更新 `AGENTS.md`**：在「游戏 UI 与触摸分发规范」与「视频过场规范（`wx.createVideo`）与模拟器/真机验证分工」明确确立：
+  1. 严禁为桌面模拟器缺陷向正式代码添加 `devtools` 绕过或移出视口 hack；
+  2. 所有涉及原生 `wx.createVideo({ underGameView: true })` 播放、顶层 UI 叠加与销毁切回 3D 的验收，一律通过独立临时真机验收分支（打点监控日志 + 临时触控触发 + 手机系统截屏 + 真机控制台日志）在手机真机完成，通过后仅将纯净功能分支合并至 `main`；
+  3. 不涉及原生 `wx.createVideo` 的全部 UI 与交互（主标题页、加载进度页、ROAM HUD、圣坛按钮、纯黑 `ENDING_STILL`、触摸防穿透路由、视频顶层按钮的无视频静态排版）继续在微信开发者工具模拟器完成实屏截图验收。
+- **当前分支状态（已恢复 `wip/phase3-video` 工作区并重构建 `dist/`）**：
+  - `main`（`5c5b749`）：Phase 2.5B 真机通过基线；
+  - `wip/phase3-video`（当前 HEAD）：纯净 Phase 3 正式代码（待下一会话切出 `verify/phase3-device` 完成真机全链路打点验收后合入 `main`）；
+  - `exp/video-ghost`（`b44a4f0`）：归档的 5.4 KB 模拟器实验证据分支（待 Phase 3 合入后可一并删除）。
