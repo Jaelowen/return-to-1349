@@ -1,0 +1,26 @@
+{
+  "testedAt": "2026-12-03T07:14:18.342Z",
+  "total": 5,
+  "checks": [
+    {
+      "name": "OverlayHud draws strictly on demand and updates fadeAlpha with zero 2D canvas redraws",
+      "passed": true
+    },
+    {
+      "name": "CG_PLAYING & CG_ERROR layouts expose exact top-left skip, tap-continue, and retry/skip buttons",
+      "passed": true
+    },
+    {
+      "name": "ROAM HUD has zero top-left logo, shows bottom-right FPS, and toggles altar button cleanly",
+      "passed": true
+    },
+    {
+      "name": "ENDING_STILL draws centered logo, symmetric stay/reenter buttons, and optional return-title only when enabled",
+      "passed": true
+    },
+    {
+      "name": "OverlayHud material enforces transparent orthographic HUD flags (depthTest=false, depthWrite=false, toneMapped=false)",
+      "passed": true
+    }
+  ]
+}

@@ -12,6 +12,9 @@
     "test:cache": "node scripts/test-local-file-cache.mjs",
     "test:image-patch": "node scripts/test-image-patch.mjs",
     "test:video": "node scripts/test-video-cutscene.mjs",
+    "test:hud": "node scripts/test-overlay-hud.mjs",
+    "test:touch": "node scripts/test-touch-router.mjs",
+    "test:game-app": "node scripts/test-game-app.mjs",
     "test:roam": "node scripts/test-roam.mjs",
     "test:sky-fog": "node scripts/test-sky-fog.mjs",
     "test:lighting": "node scripts/test-lighting.mjs",
@@ -20,7 +23,7 @@
     "test:scene-audio": "node scripts/test-scene-audio.mjs",
     "test:storm": "node scripts/test-storm-cutscene.mjs",
     "test:cathedral": "node scripts/test-cathedral-cutscene.mjs",
-    "test": "npm run test:cache && npm run test:image-patch && npm run test:video && npm run test:roam && npm run test:sky-fog && npm run test:lighting && npm run test:night && npm run test:rain-audio && npm run test:scene-audio && npm run test:storm && npm run test:cathedral"
+    "test": "npm run test:cache && npm run test:image-patch && npm run test:video && npm run test:hud && npm run test:touch && npm run test:game-app && npm run test:roam && npm run test:sky-fog && npm run test:lighting && npm run test:night && npm run test:rain-audio && npm run test:scene-audio && npm run test:storm && npm run test:cathedral"
   },
   "dependencies": {
     "@minisheep/mini-program-polyfill-core": "1.1.4",

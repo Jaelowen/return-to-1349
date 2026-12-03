@@ -1,0 +1,26 @@
+{
+  "testedAt": "2026-12-03T07:08:02.379Z",
+  "total": 5,
+  "checks": [
+    {
+      "name": "HUD button tap consumes entire fingerId gesture lifecycle and never leaks to ROAM",
+      "passed": true
+    },
+    {
+      "name": "Sliding finger off captured HUD button cancels tap and still never leaks drag to ROAM camera",
+      "passed": true
+    },
+    {
+      "name": "Multi-touch isolates HUD finger while keeping active ROAM joystick finger uninterrupted",
+      "passed": true
+    },
+    {
+      "name": "Input blocking during fade/loading ignores all touches and resets pressed state",
+      "passed": true
+    },
+    {
+      "name": "Non-button tap in non-ROAM state triggers onBackgroundTap without forwarding to ROAM",
+      "passed": true
+    }
+  ]
+}

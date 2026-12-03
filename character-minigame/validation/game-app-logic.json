@@ -1,0 +1,22 @@
+{
+  "testedAt": "2026-12-03T07:08:02.599Z",
+  "total": 4,
+  "checks": [
+    {
+      "name": "Full default loop: cold start OPENING_CG -> ROAM -> altar 450ms fade -> ENDING_CG -> ENDING_STILL -> stay in dream (keeps ROAM alive) -> reenter dream (disposes ROAM)",
+      "passed": true
+    },
+    {
+      "name": "Pluggable TitleScreen slot enters TITLE on cold start and exposes \"返回标题\" in ENDING_STILL",
+      "passed": true
+    },
+    {
+      "name": "Autoplay stall surfaces \"轻触继续\" after threshold and CG_ERROR offers retry & skip recovery",
+      "passed": true
+    },
+    {
+      "name": "onHide freezes active video/ROAM and fade timers; onShow resumes cleanly",
+      "passed": true
+    }
+  ]
+}
