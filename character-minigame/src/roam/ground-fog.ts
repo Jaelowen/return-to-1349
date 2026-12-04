@@ -1,18 +1,33 @@
 import * as THREE from '../helpers/three-setup';
 import { buildNoiseTexture } from './fog-noise';
-import { fullscreenVertex, fogFragment, compositeFragment } from './fog-shaders';
+import { fullscreenVertex, fogFragment, compositeFragment, blitFragment } from './fog-shaders';
 import { STREET_ATMOSPHERE } from './street-atmosphere-settings';
 import { NIGHT } from './rainy-night-settings';
 
 const settings = STREET_ATMOSPHERE.fog;
 
-function makeTargets(width: number, height: number, fogWidth: number, fogHeight: number, type: THREE.TextureDataType) {
-  const options = { type, minFilter: THREE.NearestFilter, magFilter: THREE.NearestFilter,
-    colorSpace: THREE.LinearSRGBColorSpace, generateMipmaps: false, stencilBuffer: false };
-  const scene = new THREE.WebGLRenderTarget(width, height, { ...options,
-    depthTexture: new THREE.DepthTexture(width, height, THREE.UnsignedIntType) });
-  const fog = new THREE.WebGLRenderTarget(fogWidth, fogHeight, { ...options, depthBuffer: false });
-  return { scene, fog };
+function makeSceneTarget(width: number, height: number, type: THREE.TextureDataType) {
+  return new THREE.WebGLRenderTarget(width, height, {
+    type,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    colorSpace: THREE.LinearSRGBColorSpace,
+    generateMipmaps: false,
+    stencilBuffer: false,
+    depthTexture: new THREE.DepthTexture(width, height, THREE.UnsignedIntType),
+  });
+}
+
+function makeFogTarget(fogWidth: number, fogHeight: number, type: THREE.TextureDataType) {
+  return new THREE.WebGLRenderTarget(fogWidth, fogHeight, {
+    type,
+    minFilter: THREE.NearestFilter,
+    magFilter: THREE.NearestFilter,
+    colorSpace: THREE.LinearSRGBColorSpace,
+    generateMipmaps: false,
+    stencilBuffer: false,
+    depthBuffer: false,
+  });
 }
 
 export class GroundFog {
@@ -47,8 +62,10 @@ export class GroundFog {
   private readonly postCamera = new THREE.Camera();
   private readonly volume = this.material(fogFragment, false);
   private readonly composite = this.material(compositeFragment, true);
+  private readonly blit = this.material(blitFragment, true);
   private readonly triangle = new THREE.Mesh(new THREE.BufferGeometry(), this.volume);
-  private targets?: ReturnType<typeof makeTargets>;
+  private sceneTarget?: THREE.WebGLRenderTarget;
+  private fogTarget?: THREE.WebGLRenderTarget;
   private byteOnly = false;
   private densityScale = 1;
   private gustBoost = 0;
@@ -88,7 +105,7 @@ export class GroundFog {
     const nowCleared = this.densityScale <= 0.0005;
     if (nowCleared && !this.cleared) {
       this.cleared = true;
-      this.releaseTargets();
+      this.releaseFogOnly();
     } else if (!nowCleared) {
       this.cleared = false;
     }
@@ -145,29 +162,66 @@ export class GroundFog {
     this.syncUniforms();
   }
 
+  private resolveTargetType(renderer: THREE.WebGLRenderer): THREE.TextureDataType {
+    const halfFloat = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
+    return !this.byteOnly && halfFloat ? THREE.HalfFloatType : THREE.UnsignedByteType;
+  }
+
+  private ensureSceneTarget(renderer: THREE.WebGLRenderer) {
+    const { x: w, y: h } = renderer.getDrawingBufferSize(this.size);
+    if (this.sceneTarget && this.sceneTarget.width === w && this.sceneTarget.height === h) {
+      return this.sceneTarget;
+    }
+    this.releaseSceneTarget();
+    const gl = renderer.getContext();
+    let type = this.resolveTargetType(renderer);
+    for (;;) {
+      const target = makeSceneTarget(w, h, type);
+      this.sceneTarget = target;
+      renderer.setRenderTarget(target);
+      if (gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE) {
+        this.uniforms.sceneDepth.value = target.depthTexture;
+        this.uniforms.sceneColor.value = target.texture;
+        return target;
+      }
+      renderer.setRenderTarget(null);
+      this.releaseSceneTarget();
+      if (type === THREE.UnsignedByteType) throw new Error('街景渲染目标或深度纹理不可用');
+      this.byteOnly = true;
+      this.releaseFogTarget();
+      type = THREE.UnsignedByteType;
+    }
+  }
+
   private ensureTargets(renderer: THREE.WebGLRenderer) {
-    const {x: w, y: h} = renderer.getDrawingBufferSize(this.size);
-    const fw = Math.max(1, Math.floor(w*settings.resolutionScale));
-    const fh = Math.max(1, Math.floor(h*settings.resolutionScale));
-    const current = this.targets;
-    if (current?.scene.width === w && current.scene.height === h && current.fog.width === fw && current.fog.height === fh) return current;
+    const { x: w, y: h } = renderer.getDrawingBufferSize(this.size);
+    const fw = Math.max(1, Math.floor(w * settings.resolutionScale));
+    const fh = Math.max(1, Math.floor(h * settings.resolutionScale));
+    if (
+      this.sceneTarget?.width === w &&
+      this.sceneTarget.height === h &&
+      this.fogTarget?.width === fw &&
+      this.fogTarget.height === fh
+    ) {
+      return { scene: this.sceneTarget, fog: this.fogTarget };
+    }
     this.releaseTargets();
     const gl = renderer.getContext();
-    const halfFloat = renderer.extensions.has('EXT_color_buffer_float') || renderer.extensions.has('EXT_color_buffer_half_float');
-    let type: THREE.TextureDataType = !this.byteOnly && halfFloat
-      ? THREE.HalfFloatType : THREE.UnsignedByteType;
+    let type = this.resolveTargetType(renderer);
     for (;;) {
-      const targets = makeTargets(w, h, fw, fh, type);
-      this.targets = targets;
-      const complete = [targets.scene, targets.fog].every(target => {
+      const scene = makeSceneTarget(w, h, type);
+      const fog = makeFogTarget(fw, fh, type);
+      this.sceneTarget = scene;
+      this.fogTarget = fog;
+      const complete = [scene, fog].every(target => {
         renderer.setRenderTarget(target);
         return gl.checkFramebufferStatus(gl.FRAMEBUFFER) === gl.FRAMEBUFFER_COMPLETE;
       });
       if (complete) {
-        this.uniforms.sceneDepth.value = targets.scene.depthTexture;
-        this.uniforms.sceneColor.value = targets.scene.texture;
-        this.uniforms.fogLayer.value = targets.fog.texture;
-        return targets;
+        this.uniforms.sceneDepth.value = scene.depthTexture;
+        this.uniforms.sceneColor.value = scene.texture;
+        this.uniforms.fogLayer.value = fog.texture;
+        return { scene, fog };
       }
       renderer.setRenderTarget(null);
       this.releaseTargets();
@@ -178,12 +232,23 @@ export class GroundFog {
   }
 
   render(renderer: THREE.WebGLRenderer, scene: THREE.Scene, camera: THREE.PerspectiveCamera) {
-    // Once city fog density reaches zero, bypass the volumetric render passes completely.
+    const previous = renderer.getRenderTarget();
+    // Once city fog density reaches zero, skip volumetric raymarching & fog upsampling,
+    // while keeping the 24-bit DepthTexture scene FBO + lightweight blit so 16-bit
+    // default-framebuffer mobile hosts (e.g. Android MagicBrush) stay free of Z-fighting.
     if (this.cleared || this.uniforms.density.value <= 0) {
-      renderer.render(scene, camera);
+      try {
+        const sceneTarget = this.ensureSceneTarget(renderer);
+        renderer.setRenderTarget(sceneTarget);
+        renderer.render(scene, camera);
+        renderer.setRenderTarget(previous);
+        this.triangle.material = this.blit;
+        renderer.render(this.post, this.postCamera);
+      } finally {
+        if (renderer.getRenderTarget() !== previous) renderer.setRenderTarget(previous);
+      }
       return;
     }
-    const previous = renderer.getRenderTarget();
     try {
       const targets = this.ensureTargets(renderer);
       this.uniforms.noiseField.value ??= buildNoiseTexture();
@@ -204,7 +269,8 @@ export class GroundFog {
   }
 
   report() {
-    const t = this.targets;
+    const s = this.sceneTarget;
+    const f = this.fogTarget;
     return {
       time: this.uniforms.fogTime.value,
       steps: this.uniforms.steps.value,
@@ -221,18 +287,34 @@ export class GroundFog {
       rollTime: +this.rollTime.toFixed(4),
       alongPhase: +this.alongPhase.toFixed(4),
       color: settings.color,
-      format: t ? (t.scene.texture.type === THREE.HalfFloatType ? 'RGBA16F' : 'RGBA8') : null,
-      resolution: t && [t.fog.width, t.fog.height],
-      sceneResolution: t && [t.scene.width, t.scene.height],
+      format: s ? (s.texture.type === THREE.HalfFloatType ? 'RGBA16F' : 'RGBA8') : null,
+      resolution: f && [f.width, f.height],
+      sceneResolution: s && [s.width, s.height],
       coverage: { center: this.center.toArray(), halfSize: this.halfSize.toArray(), edgeFade: settings.edgeFade },
     };
   }
 
+  private releaseSceneTarget() {
+    this.sceneTarget?.dispose(); // r172 also releases its owned depth texture.
+    this.sceneTarget = undefined;
+    this.uniforms.sceneDepth.value = this.uniforms.sceneColor.value = null;
+  }
+
+  private releaseFogTarget() {
+    this.fogTarget?.dispose();
+    this.fogTarget = undefined;
+    this.uniforms.fogLayer.value = null;
+  }
+
+  private releaseFogOnly() {
+    this.releaseFogTarget();
+    this.uniforms.noiseField.value?.dispose();
+    this.uniforms.noiseField.value = null;
+  }
+
   private releaseTargets() {
-    this.targets?.scene.dispose(); // r172 also releases its owned depth texture.
-    this.targets?.fog.dispose();
-    this.targets = undefined;
-    this.uniforms.sceneDepth.value = this.uniforms.sceneColor.value = this.uniforms.fogLayer.value = null;
+    this.releaseSceneTarget();
+    this.releaseFogTarget();
   }
 
   dispose() {
@@ -241,6 +323,7 @@ export class GroundFog {
     this.uniforms.noiseField.value = null;
     this.volume.dispose();
     this.composite.dispose();
+    this.blit.dispose();
     this.triangle.geometry.dispose();
     this.post.clear();
   }

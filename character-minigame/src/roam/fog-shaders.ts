@@ -158,3 +158,14 @@ void main() {
   #include <tonemapping_fragment>
   #include <colorspace_fragment>
 }`;
+
+export const blitFragment = `
+in vec2 screenUv;
+out vec4 fragColor;
+#define gl_FragColor fragColor
+uniform sampler2D sceneColor;
+void main() {
+  fragColor = vec4(texture(sceneColor, screenUv).rgb, 1.);
+  #include <tonemapping_fragment>
+  #include <colorspace_fragment>
+}`;

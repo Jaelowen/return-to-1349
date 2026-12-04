@@ -720,3 +720,45 @@
 ### 5. 未验证边界与下一步
 
 - **待真机终验**：请在华为 Mate 60（`BRA-AL00` / `Maleoon 910`）真机上使用当前刷新好的 `character-minigame/dist/` 扫码预览一次，确认保留新胶片颗粒与新哈希后的正式修复版在真机上无左下角闪烁框、全屏雾气正常显示且划动拨雾顺畅。
+
+---
+
+## 2026-12-04 15:36 (+08:00)｜修复小米真机雨夜无雾场景 16-bit 默认帧缓冲 Z-fighting（复用 24-bit 离屏 FBO）
+
+### 1. 用户目标与根因定位实证
+
+- **现象**：小米真机（`Xiaomi 25091RP04C` / Android 17 / `Adreno (TM) 830` / 微信基础库 `3.18.1`）在暴雨散雾后的雨夜无雾场景中，亮灯暖色窗户、暗窗横档与远处墙脚出现近细远粗的斜向黑白光栅条纹（[on_devices_log/render/render1.jpg](on_devices_log/render/render1.jpg) ~ `render4.jpg`），桌面微信开发者工具模拟器未复现。
+- **临时实验分支实证（`exp/xiaomi-zfighting`，已清理）**：
+  - **实验 1（基线诊断）**：[on_devices_log/render/console-1.log](on_devices_log/render/console-1.log) 实测小米真机主屏默认帧缓冲 `depthBits: 16`、`stencilBits: 0`、`contextAttrs: { depth: true, stencil: false, antialias: false, alpha: true }`、`glError: 0`；桌面模拟器为 `depthBits: 24`。有雾阶段 `GroundFog` 渲染到带 24-bit `THREE.DepthTexture(..., THREE.UnsignedIntType)` 的离屏 FBO 故正常；暴雨散雾后切回 16-bit 默认帧缓冲即暴露 Z-fighting。
+  - **实验 2（A/B 单一变量实测）**：同机位、同 `camera.near = 0.06`、无 `polygonOffset` 下实时切换默认 16-bit 帧缓冲（[on_devices_log/render/renderA.jpg](on_devices_log/render/renderA.jpg)，`59 FPS`，亮窗与暗窗横档布满条纹）与自建 24-bit FBO + 轻量全屏 blit（[on_devices_log/render/renderB.jpg](on_devices_log/render/renderB.jpg)，`62 FPS`，条纹与噪点 100% 消失），[on_devices_log/render/console-2.log](on_devices_log/render/console-2.log) 全程 `glError: 0`。
+
+### 2. 完成的改动（仅实施主修复于 `main`）
+
+- **`character-minigame/src/roam/fog-shaders.ts`**：新增极简 `blitFragment`（采样 `sceneColor` 并执行 `#include <tonemapping_fragment>` 与 `#include <colorspace_fragment>`）。
+- **`character-minigame/src/roam/ground-fog.ts`**：
+  - 将 `targets` 拆分为独立的 `sceneTarget`（含 24-bit `DepthTexture`）与 `fogTarget`；
+  - 暴雨散雾后（`cleared === true` 或 `density <= 0`）释放不再使用的低分辨率 `fogTarget` 与 3D `noiseField` 纹理，跳过体积雾光线步进与双边上采样，仅保留 `sceneTarget` + 轻量 `blitFragment` 输出至屏幕，确保 16-bit 默认帧缓冲机型全场景保持 24-bit 深度精度；
+  - `dispose()` 同步释放 `blit` 材质与两个目标。
+- **`character-minigame/scripts/test-storm-cutscene.mjs`**：更新第 10 项断言，校验散雾后跳过体积雾 Pass、释放 `fogTarget`（`resolution === undefined`），同时保留 24-bit `DepthTexture` 场景 FBO + blit 2-pass 输出。
+
+### 3. 依赖、包体审计与可复现命令
+
+- **依赖变化**：无新增或修改 npm 依赖。
+- **可复现校验命令（`character-minigame/`）**：
+  ```bash
+  npm run typecheck
+  npm test
+  npm run build
+  ```
+- **产物审计（`character-minigame/dist/`）**：
+  - 共 `12` 个文件，单主包合计 **`1,956.37 KB`**（`2,003,323 B` ≤ `4,096 KB` 主包上限），其中 `dist/game.js` `1,041.47 KB`（`1,066,468 B`）；`.glb`/`.mp4`/`.mp3` 入包数量为 **`0`**。
+
+### 4. 实际检查结果
+
+- **类型检查与构建**：`npm run typecheck` 0 错误；`npm run build` 退出码 0（耗时 `812 ms`）。
+- **全量 16 套 Node 单元测试**：全部 PASS（含 `test:sky-fog` 10/10 PASS 与更新后的 `test:storm` 19/19 PASS）。
+- **微信开发者工具导入**：已通过 CLI 打开 `character-minigame/dist/`，便于直接预览与上传。
+
+### 5. 未验证边界与下一步
+
+- 正式纯净构建 `character-minigame/dist/` 与实验 2 的 FBO 路径渲染核心一致，可直接由开发者在小米真机做快速复核或提审上传；暂未单独测试渲染器 `stencil: true` 是否可使宿主主屏升级为 `DEPTH24_STENCIL8`（当前 24-bit 离屏 FBO 方案不依赖宿主默认帧缓冲行为，已覆盖全机型）。

@@ -507,7 +507,7 @@ try {
   s3.dispose();
   sa3.dispose();
 
-  // 10. GroundFog skips volumetric render passes completely once cleared
+  // 10. GroundFog skips volumetric raymarching once cleared, retaining only the 24-bit DepthTexture scene FBO + lightweight blit
   const fog = new GroundFog();
   const scenePass = new THREE.Scene();
   const view = new THREE.PerspectiveCamera(55, 2, 0.06, 200);
@@ -519,15 +519,23 @@ try {
     setRenderTarget: t => { bound = t; },
     extensions: { has: () => true },
     getContext: () => ({ FRAMEBUFFER: 1, FRAMEBUFFER_COMPLETE: 2, checkFramebufferStatus: () => 2 }),
-    render(sc) { calls.push({ direct: sc === scenePass && bound === null, target: bound }); },
+    render(sc) { calls.push({ isScene: sc === scenePass, target: bound }); },
   };
   fog.render(fakeRenderer, scenePass, view);
   const activePasses = calls.length;
   calls.length = 0;
   fog.setStormClearing(200, 0, 0);
   fog.render(fakeRenderer, scenePass, view);
-  check('GroundFog bypasses volumetric targets and renders scene directly once city fog reaches 0',
-    activePasses === 3 && calls.length === 1 && calls[0].direct === true && fog.report().renderSkipped === true && fog.report().format === null);
+  check('GroundFog skips volumetric fog pass once cleared while keeping 24-bit scene FBO + blit',
+    activePasses === 3 &&
+    calls.length === 2 &&
+    calls[0].isScene === true &&
+    calls[0].target?.depthTexture?.isDepthTexture === true &&
+    calls[1].isScene === false &&
+    calls[1].target === null &&
+    fog.report().renderSkipped === true &&
+    fog.report().resolution === undefined &&
+    fog.report().format !== null);
   fog.dispose();
 
   // 11. Low-FPS mobile check (15 FPS, dt = 0.067s) still guarantees at least one peak lightning frame
