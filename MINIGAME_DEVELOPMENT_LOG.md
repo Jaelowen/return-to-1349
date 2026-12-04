@@ -674,3 +674,49 @@
   1. 实体 Android / iOS 手机上 `wx.vibrateShort({ type: 'light' })` 在主标题域内的实际触感强度与静音/系统震动开关表现；
   2. 实体手机上通过微信小游戏隐私协议配置后的 `wx.setClipboardData` / `wx.showToast` 实际弹出体验；
   3. 实体手机真机完整闭环：空槽开新档播放真实 `OPENING_CG`（`wx.createVideo` + `underGameView: true`）→ 漫步自动存盘 → 切后台/强杀重进后从 `ARCHIVE` 读档跳过 OP 直入 `ROAM` → 圣坛触发 `ENDING_CG` → `ENDING_STILL` 三键联动（含「返回标题」与「再入旧梦」重置当前槽位）。
+
+
+---
+
+## 2026-12-04T10:29:42+08:00 · 修复华为 Maleoon 910（FP16 `mediump`）主标题页左下角高频闪烁框 Bug
+
+### 1. 故障定位与真机实证
+
+- **现象**：仅在华为手机（Mate 60 `BRA-AL00` / HarmonyOS 4.x 微信，GPU `Maleoon 910`）主标题页左下角出现高频闪烁矩形框，且框外整屏背景呈纯黑 `[0, 0, 0]`；小米 Android（Adreno）与微信开发者工具模拟器（即使选华为机型，底层仍为桌面 GPU FP32）均不复现。
+- **源码级根因**：`character-minigame/src/title/title-atmosphere.ts` 是全工程唯一手动声明 `precision mediump float;` 的着色器（覆盖了 Three.js 默认注入的 `highp`）；在 `FOG_FRAGMENT_SHADER` 第 171 行将大像素坐标传入 `hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 100.0)` 后，内部 `p * vec2(123.34, 456.21)` 在 `Maleoon 910` 实际 FP16 管线（上限 `65504.0`）下溢出为 `+Inf → fract(+Inf) = NaN → clamp(col + NaN) = 0`，仅左下角 `x < 531.08 - c`、`y < 143.58 - c` 存活渲染出原雾底，并随 `c = fract(uTime * 17.3) * 100.0` 以 `17.3 Hz` 高频伸缩闪烁。
+- **临时分支 `exp/harmony-title-probe` 真机实验实证（已删除临时分支）**：
+  - 保留 `precision mediump float;` 不动，仅将 L171 `grain = 0.0` 后，华为真机实拍 [on_devices_log/huawei.jpg](on_devices_log/huawei.jpg) 左下角闪烁框完全消失、全屏纯黑占比由 `91.5%–98.5%` 归零至 `0.0%`、完整雾底恢复；
+  - [on_devices_log/console-huawei.log](on_devices_log/console-huawei.log)（L199、L213）实测 `glRenderer: "Maleoon 910"`、`buf: "1242x562"`（与用 FP16 上限 `65504.0` 反推的 `1244×562` 仅差 2 像素 / `0.16%`）、首帧 `glError: 0`；同时实证该机驱动虚报 `medF: ["127","127","23"]` 且微信上报 `platform: "android", system: "Android 12"`，确认必须走全平台通用着色器修复，而非平台/精度探测特判。
+
+### 2. 完成的改动（直接修复于 `main`）
+
+- **`character-minigame/src/title/title-atmosphere.ts`**：
+  1. 移除 `FOG_FRAGMENT_SHADER`、`RAIN_FRAGMENT_SHADER`、`MOTE_FRAGMENT_SHADER` 三处多余的 `precision mediump float;` 覆盖声明，恢复与全项目一致的 Three.js 默认 `highp`；
+  2. 将 `hash21` 替换为小乘数、有界中间值的 FP16 安全哈希（`vec3(0.1031, 0.1030, 0.0973)` + `19.19`）；
+  3. 将胶片颗粒改为与 `src/roam/fog-shaders.ts` 同源的 **Interleaved Gradient Noise (IGN)** 并先用 `mod(gl_FragCoord.xy, 256.0)` 折叠像素坐标，使全部中间值 `< 275.0`（即使在纯 FP16 硬件上亦距 `65504` 有 >200 倍安全裕量）。
+- **`character-minigame/scripts/test-title-screen.mjs`**：
+  - 新增第 7 项回归单测，锁定 `title-atmosphere.ts` 不得重新引入 `precision mediump float` 或未折叠的 `hash21(gl_FragCoord...)`。
+
+### 3. 依赖、包体审计与可复现命令
+
+- **依赖变化**：无新增或修改 npm 依赖。
+- **可复现校验命令（`character-minigame/`）**：
+  ```bash
+  npm run typecheck
+  npm test
+  npm run build
+  ```
+- **产物审计（`character-minigame/dist/`）**：
+  - 共 `12` 个文件，单主包合计 **`1,954.75 KB`**（`2,001,668 B` ≤ `4,096 KB` 主包上限），其中 `dist/game.js` `1,039.86 KB`（`1,064,813 B`）；`.glb`/`.mp4`/`.mp3` 入包数量为 **`0`**。
+
+### 4. 实际检查结果
+
+- **类型检查与构建**：`npm run typecheck` 0 错误；`npm run build` 退出码 0（耗时 `744 ms`）；`git diff --check` 通过。
+- **全量 16 套 Node 单元测试（159/159 PASS）**：含新增的 `test:title-screen` 第 7 项 FP16 防溢出回归测试（`7/7 PASS`）。
+- **微信开发者工具模拟器实测（打开 `character-minigame/dist/`）**：
+  - 实屏截图人工读图核验：全屏 1349 黄黑雾霭、煤气灯微晕、斜雨丝、浮雕「文珏游戏」Logo 与双按钮完整清晰，无黑块无色带；
+  - 控制台错误检索返回空（0 红错）；沙箱 `phase4-report.json` 实测 `mode: "TITLE"`, `isWebGL2: true`, `glError: 0`, `redrawCount: 1`。
+
+### 5. 未验证边界与下一步
+
+- **待真机终验**：请在华为 Mate 60（`BRA-AL00` / `Maleoon 910`）真机上使用当前刷新好的 `character-minigame/dist/` 扫码预览一次，确认保留新胶片颗粒与新哈希后的正式修复版在真机上无左下角闪烁框、全屏雾气正常显示且划动拨雾顺畅。

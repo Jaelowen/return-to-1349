@@ -1,6 +1,6 @@
 {
-  "testedAt": "2026-12-03T09:03:15.554Z",
-  "total": 6,
+  "testedAt": "2026-12-04T02:27:37.058Z",
+  "total": 7,
   "checks": [
     {
       "name": "HOME page renders only Wenjue logo + 2 symmetric buttons (no subtitle/version/health notice) and avoids WeChat capsule",
@@ -24,6 +24,10 @@
     },
     {
       "name": "Blank-area touches drive TitleAtmosphere fog-rain interaction and decay; button touches NEVER leak to atmosphere",
+      "passed": true
+    },
+    {
+      "name": "TitleAtmosphere shaders avoid mediump FP16 downgrade and large-multiplier gl_FragCoord hash overflow",
       "passed": true
     }
   ]

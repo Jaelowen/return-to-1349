@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import { writeFileSync, unlinkSync } from 'node:fs';
+import { readFileSync, writeFileSync, unlinkSync } from 'node:fs';
 import { build } from 'esbuild';
 
 const output = new URL('../.title-screen-test.mjs', import.meta.url);
@@ -626,6 +626,22 @@ try {
     assert.equal(atm.report().maxTouchStrength, 0);
 
     h.app.dispose();
+  });
+
+  await test('TitleAtmosphere shaders avoid mediump FP16 downgrade and large-multiplier gl_FragCoord hash overflow', async () => {
+    const src = readFileSync(new URL('../src/title/title-atmosphere.ts', import.meta.url), 'utf8');
+    assert.ok(
+      !/precision\s+mediump\s+float/.test(src),
+      'TitleAtmosphere shaders must not downgrade Three.js highp precision to mediump (FP16)',
+    );
+    assert.ok(
+      !src.includes('hash21(gl_FragCoord'),
+      'Film grain must not pass unwrapped gl_FragCoord into hash21',
+    );
+    assert.ok(
+      src.includes('mod(gl_FragCoord.xy, 256.0)'),
+      'Film grain must wrap gl_FragCoord.xy to keep intermediate values bounded even on strict FP16 GPUs',
+    );
   });
 
   writeFileSync(

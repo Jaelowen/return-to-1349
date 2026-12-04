@@ -49,18 +49,18 @@ const FOG_VERTEX_SHADER = /* glsl */ `
 `;
 
 const FOG_FRAGMENT_SHADER = /* glsl */ `
-  precision mediump float;
-
   uniform float uTime;
   uniform float uAspect;
   uniform vec4 uTouches[${MAX_TOUCH_POINTS}];
 
   varying vec2 vUv;
 
+  // FP16-safe hash (small multipliers + bounded intermediate values) so even strict
+  // half-float mobile GPUs (e.g. Huawei Maleoon / ARM Mali) never overflow to Inf/NaN.
   float hash21(vec2 p) {
-    p = fract(p * vec2(123.34, 456.21));
-    p += dot(p, p + 45.32);
-    return fract(p.x * p.y);
+    vec3 p3 = fract(vec3(p.xyx) * vec3(0.1031, 0.1030, 0.0973));
+    p3 += dot(p3, p3.yzx + 19.19);
+    return fract((p3.x + p3.y) * p3.z);
   }
 
   float vnoise(vec2 p) {
@@ -167,8 +167,10 @@ const FOG_FRAGMENT_SHADER = /* glsl */ `
     float vig = 1.0 - smoothstep(0.32, 0.96, length(vigPos));
     col *= mix(0.46, 1.0, vig);
 
-    // 6. Subtle dark film grain to eliminate 8-bit mobile banding
-    float grain = (hash21(gl_FragCoord.xy + fract(uTime * 17.3) * 100.0) - 0.5) * 0.015;
+    // 6. Subtle dark film grain (wrapped Interleaved Gradient Noise: safe in highp and FP16)
+    vec2 grainPos = mod(gl_FragCoord.xy, 256.0) + fract(uTime * 17.3) * 19.0;
+    float grainVal = fract(52.9829189 * fract(dot(grainPos, vec2(0.06711056, 0.00583715))));
+    float grain = (grainVal - 0.5) * 0.015;
     col = clamp(col + grain, 0.0, 1.0);
 
     gl_FragColor = vec4(col, 1.0);
@@ -185,7 +187,6 @@ const RAIN_VERTEX_SHADER = /* glsl */ `
 `;
 
 const RAIN_FRAGMENT_SHADER = /* glsl */ `
-  precision mediump float;
   varying float vAlpha;
   void main() {
     vec3 silverRain = vec3(0.70, 0.75, 0.80);
@@ -205,7 +206,6 @@ const MOTE_VERTEX_SHADER = /* glsl */ `
 `;
 
 const MOTE_FRAGMENT_SHADER = /* glsl */ `
-  precision mediump float;
   varying float vAlpha;
   void main() {
     float d = length(gl_PointCoord - vec2(0.5));
